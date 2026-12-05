@@ -1,9 +1,856 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <title></title>
-  </head>
-  <body>
-  </body>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>回声洞 · CZYZ腾骧一班</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pcl-blue: #1b8df2;
+      --pcl-bg: #eef2f6;
+      --pcl-card: rgba(255, 255, 255, 0.85);
+      --pcl-text: #2c3e50;
+      --pcl-text-dim: #7f8c8d;
+      --pcl-radius: 14px;
+    }
+
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background-color: var(--pcl-bg);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(27, 141, 242, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(27, 141, 242, 0.05), transparent 25%);
+      color: var(--pcl-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 80px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: pclEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--pcl-blue);
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(27, 141, 242, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    h1 span { font-size: 28px; opacity: 0.7; }
+
+    .subtitle {
+      color: var(--pcl-text-dim);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .notice-container {
+      width: 100%;
+      margin-bottom: 24px;
+      min-height: 46px;
+    }
+
+    .custom-notice {
+      width: 100%;
+      background: rgba(27, 141, 242, 0.05);
+      border-left: 4px solid var(--pcl-blue);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--pcl-text);
+      line-height: 1.6;
+      animation: pclCardEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .echo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 200px;
+    }
+
+    .echo-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--pcl-card);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--pcl-radius);
+      padding: 20px 22px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      animation: pclCardEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      position: relative;
+      transform: translateY(0);
+    }
+
+    .echo-card:hover {
+      transform: translateY(-5px) scale(1.01);
+      border-color: var(--pcl-blue);
+      background: #fff;
+      box-shadow: 0 15px 30px rgba(27, 141, 242, 0.10), 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .echo-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(to bottom, var(--pcl-blue), #8ec5ff);
+      opacity: 0.5;
+      transition: opacity 0.3s, width 0.2s;
+    }
+
+    .echo-card:hover::before {
+      opacity: 1;
+      width: 6px;
+    }
+
+    .echo-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .echo-text {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--pcl-text);
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .echo-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--pcl-text-dim);
+      flex-wrap: wrap;
+    }
+
+    .echo-author {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--pcl-blue);
+    }
+
+    .echo-author .avatar-icon {
+      display: inline-flex;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #d4e7ff;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--pcl-blue);
+      font-weight: 700;
+    }
+
+    .echo-time {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.7;
+    }
+
+    .echo-tag {
+      background: #eef6ff;
+      color: var(--pcl-blue);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+      border: 1px solid #d0e2fc;
+      letter-spacing: 0.3px;
+    }
+
+    /* 悬浮按钮组 */
+    .fab-group {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 100;
+    }
+
+    .fab {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      border: none;
+    }
+
+    .fab-home { background: linear-gradient(135deg, #6a9cf5, #1b8df2); animation: pulse-blue 2s infinite; }
+    .fab-home:hover { transform: scale(1.15) rotate(-8deg); }
+    .fab-submit { background: linear-gradient(135deg, #43e97b, #38f9d7); animation: pulse-green 2s infinite; }
+    .fab-submit:hover { transform: scale(1.15) rotate(8deg); }
+    .fab:active { transform: scale(0.9); }
+
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(67, 233, 123, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(67, 233, 123, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(67, 233, 123, 0); }
+    }
+
+    /* ====== 提交面板 ====== */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 30, 45, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+      animation: fadeIn 0.25s ease both;
+    }
+    .modal-mask.open { display: flex; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalEnter {
+      0% { opacity: 0; transform: translateY(30px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 18px;
+      padding: 26px 26px 22px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+      animation: modalEnter 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      position: relative;
+    }
+
+    .modal h2 {
+      font-size: 20px;
+      color: var(--pcl-blue);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal .modal-desc {
+      font-size: 13px;
+      color: var(--pcl-text-dim);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #f0f4f8;
+      color: #7f8c8d;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .modal-close:hover { background: #e3eaf2; color: #c62828; transform: rotate(90deg); }
+
+    .form-group {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pcl-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .form-group label .req { color: #e53935; font-size: 12px; }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      border: 2px solid #e3eaf2;
+      border-radius: 10px;
+      background: #fafcfe;
+      color: var(--pcl-text);
+      outline: none;
+      transition: all 0.2s;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--pcl-blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(27, 141, 242, 0.12);
+    }
+    .form-group textarea { min-height: 90px; line-height: 1.6; }
+
+    .form-row {
+      display: flex;
+      gap: 12px;
+    }
+    .form-row .form-group { flex: 1; }
+
+    .json-preview {
+      margin-top: 8px;
+      background: #f6f8fb;
+      border: 1px solid #e3eaf2;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12.5px;
+      color: #2c3e50;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .json-preview .kv-key { color: #1976d2; }
+    .json-preview .kv-str { color: #2e7d32; }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+      color: #0b3d2e;
+      box-shadow: 0 4px 14px rgba(67, 233, 123, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(67, 233, 123, 0.45); }
+    .btn-primary:active { transform: translateY(0) scale(0.98); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-ghost {
+      background: #f0f4f8;
+      color: var(--pcl-text);
+    }
+    .btn-ghost:hover { background: #e3eaf2; }
+
+    .copy-tip {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--pcl-text-dim);
+      line-height: 1.6;
+      background: #f0f8ff;
+      border-left: 3px solid var(--pcl-blue);
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .loading {
+      text-align: center;
+      color: var(--pcl-blue);
+      padding: 40px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .loading::after {
+      content: "";
+      display: block;
+      width: 32px;
+      height: 32px;
+      border: 3px solid #d4e7ff;
+      border-top-color: var(--pcl-blue);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes pclEnter {
+      0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes pclCardEnter {
+      0% { opacity: 0; transform: translateX(-20px) scale(0.95); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes pulse-blue {
+      0% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(79, 172, 254, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0); }
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e0; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a0aec0; }
+
+    .empty-state {
+      text-align: center;
+      color: var(--pcl-text-dim);
+      padding: 60px 20px;
+      background: var(--pcl-card);
+      border-radius: var(--pcl-radius);
+      border: 2px dashed #dde7f0;
+      font-size: 15px;
+    }
+
+    @media (max-width: 500px) {
+      body { padding: 30px 14px 70px; }
+      h1 { font-size: 28px; }
+      .echo-card { padding: 16px 18px; }
+      .echo-text { font-size: 15px; }
+      .fab { width: 48px; height: 48px; font-size: 24px; }
+      .modal { padding: 22px 18px 18px; }
+      .form-row { flex-direction: column; gap: 0; }
+      .modal-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>
+        <span>🕳️</span>
+        回声洞
+        <span>🌊</span>
+      </h1>
+      <p class="subtitle">每一句回声，都值得被听见 · 一班专属</p>
+    </div>
+
+    <div class="notice-container" id="notice-container">
+      <div class="custom-notice" id="custom-notice">
+        正在连接回声洞，请稍候... (´･ω･`)
+      </div>
+    </div>
+
+    <div class="echo-list" id="echo-list">
+      <div class="loading">正在读取本地回声...</div>
+    </div>
+  </div>
+
+  <!-- 右下角悬浮按钮组 -->
+  <div class="fab-group">
+    <button class="fab fab-submit" id="fab-submit" title="提交一条回声">✍️</button>
+    <a href="index.html" class="fab fab-home" title="返回主页">🏠</a>
+  </div>
+
+  <!-- 提交弹窗 -->
+  <div class="modal-mask" id="modal-mask">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="关闭">✕</button>
+      <h2 id="modal-title">✍️ 提交一条回声</h2>
+      <p class="modal-desc">
+        填写内容后，点击下方按钮会跳转到 GitHub 新建文件页面，把自动生成的内容粘贴进去提交即可。管理员审核合并后，你的回声就会出现在这里啦。
+      </p>
+
+      <div class="form-group">
+        <label>回声内容 <span class="req">*</span></label>
+        <textarea id="input-text" placeholder="说点什么吧…… 支持多行，最多 500 字" maxlength="500"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>昵称</label>
+          <input type="text" id="input-author" placeholder="留空则显示匿名" maxlength="30">
+        </div>
+        <div class="form-group">
+          <label>标签</label>
+          <input type="text" id="input-tag" placeholder="如：日常、吐槽" maxlength="20">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>生成的内容预览</label>
+        <div class="json-preview" id="json-preview"><span style="color:#aab4c0;">填写内容后这里会显示自动生成的 JSON 片段</span></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btn-go-github" disabled>🚀 前往 GitHub 提交</button>
+        <button class="btn btn-ghost" id="btn-copy">📋 复制 JSON</button>
+      </div>
+
+      <div class="copy-tip">
+        💡 提示：如果只想本地测试，可以复制 JSON 片段手动粘贴到 <code>echo.json</code> 数组里，刷新页面即可看到。
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ===== 配置 =====
+      const ECHO_FILE = "echo.json";
+
+      // GitHub 仓库信息（提交跳转用）
+      const GITHUB_USER = "morcggy";
+      const GITHUB_REPO = "tengsoar";
+      const GITHUB_BRANCH = "main";
+      const GITHUB_FILE_PATH = "echo.json"; // 在仓库中的路径
+
+      const DEFAULT_NOTICE = "📢 欢迎来到回声洞！这里记录着一班的声音与趣事~";
+
+      const echoList = document.getElementById('echo-list');
+      const noticeContainer = document.getElementById('notice-container');
+
+      // 弹窗相关
+      const modalMask = document.getElementById('modal-mask');
+      const fabSubmit = document.getElementById('fab-submit');
+      const modalClose = document.getElementById('modal-close');
+      const inputText = document.getElementById('input-text');
+      const inputAuthor = document.getElementById('input-author');
+      const inputTag = document.getElementById('input-tag');
+      const jsonPreview = document.getElementById('json-preview');
+      const btnGoGithub = document.getElementById('btn-go-github');
+      const btnCopy = document.getElementById('btn-copy');
+
+      // ===== 工具函数 =====
+      function renderNotice(text) {
+        noticeContainer.innerHTML = ''; 
+        const div = document.createElement('div');
+        div.className = 'custom-notice';
+        div.textContent = text;
+        noticeContainer.appendChild(div); 
+      }
+
+      function formatTime(timestamp) {
+        if (!timestamp) return '';
+        try {
+          const date = new Date(timestamp);
+          if (isNaN(date.getTime())) return timestamp;
+          return date.toLocaleString('zh-CN', {
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit'
+          });
+        } catch (e) { return timestamp; }
+      }
+
+      function escapeHTML(str) {
+        if (typeof str !== 'string') return '';
+        return str.replace(/[&<>"]/g, function(m) {
+          if (m === '&') return '&amp;';
+          if (m === '<') return '&lt;';
+          if (m === '>') return '&gt;';
+          if (m === '"') return '&quot;';
+          return m;
+        }).replace(/'/g, '&#39;');
+      }
+
+      // 获取当前时间字符串 "YYYY-MM-DD HH:mm"
+      function nowString() {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      // ===== 渲染回声 =====
+      function renderEchoes(data) {
+        echoList.innerHTML = '';
+
+        if (!Array.isArray(data) || data.length === 0) {
+          echoList.innerHTML = '<div class="empty-state">🫧 回声洞还静悄悄的，快来留下第一条回声吧~</div>';
+          renderNotice(DEFAULT_NOTICE);
+          return;
+        }
+
+        const items = data.map(item => {
+          if (typeof item === 'string') {
+            return { text: item, author: '匿名', time: '', tag: '' };
+          }
+          return {
+            text: item.text || item.content || item.message || '',
+            author: item.author || item.name || '匿名',
+            time: item.time || item.timestamp || item.date || '',
+            tag: item.tag || item.category || ''
+          };
+        }).filter(item => item.text.trim() !== '');
+
+        if (items.length === 0) {
+          echoList.innerHTML = '<div class="empty-state">🫧 回声洞还静悄悄的，快来留下第一条回声吧~</div>';
+          renderNotice(DEFAULT_NOTICE);
+          return;
+        }
+
+        items.forEach((item, index) => {
+          const card = document.createElement('div');
+          card.className = 'echo-card';
+          card.style.animationDelay = `${index * 0.06}s`;
+
+          const authorInitial = (item.author || '匿').charAt(0).toUpperCase();
+          
+          card.innerHTML = `
+            <div class="echo-content">
+              <div class="echo-text">${escapeHTML(item.text)}</div>
+              <div class="echo-meta">
+                <span class="echo-author">
+                  <span class="avatar-icon">${escapeHTML(authorInitial)}</span>
+                  ${escapeHTML(item.author)}
+                </span>
+                ${item.time ? `<span class="echo-time">🕒 ${escapeHTML(formatTime(item.time))}</span>` : ''}
+                ${item.tag ? `<span class="echo-tag"># ${escapeHTML(item.tag)}</span>` : ''}
+              </div>
+            </div>
+          `;
+          echoList.appendChild(card);
+        });
+
+        renderNotice(`✨ 回声洞已收录 ${items.length} 条回声，慢慢读哦~`);
+      }
+
+      function parseTextEchoes(text) {
+        const lines = text.split(/\r?\n/).filter(line => line.trim() !== '');
+        return lines.map(line => {
+          const match = line.match(/^([^:：]+)[:：]\s*(.+)$/);
+          if (match) {
+            return { author: match[1].trim(), text: match[2].trim(), time: '', tag: '' };
+          }
+          return { text: line.trim(), author: '匿名', time: '', tag: '' };
+        });
+      }
+
+      async function fetchEchoes() {
+        try {
+          const url = `${ECHO_FILE}?t=${Date.now()}`;
+          const response = await fetch(url, { cache: 'no-store' });
+          if (!response.ok) throw new Error(`HTTP ${response.status} ${response.statusText}`);
+
+          const rawText = await response.text();
+          let data;
+
+          try {
+            data = JSON.parse(rawText);
+          } catch (parseError) {
+            console.warn('JSON 解析失败，尝试按文本格式解析', parseError);
+            data = parseTextEchoes(rawText);
+          }
+
+          if (data && typeof data === 'object' && !Array.isArray(data)) {
+            if (Array.isArray(data.echoes)) data = data.echoes;
+            else if (Array.isArray(data.data)) data = data.data;
+            else if (Array.isArray(data.items)) data = data.items;
+            else data = [data];
+          }
+
+          if (!Array.isArray(data)) data = [];
+          renderEchoes(data);
+
+        } catch (error) {
+          console.error('获取回声失败:', error);
+          echoList.innerHTML = `
+            <div class="empty-state" style="border-color: #f5c6c6; color: #c62828;">
+              ⚠️ 回声获取失败<br>
+              <span style="font-size: 13px; opacity: 0.8;">${escapeHTML(error.message || '请确认 echo.json 是否已部署到同一目录')}</span>
+            </div>
+          `;
+          renderNotice("⚠️ 回声洞暂时无法连接，请检查 echo.json 是否已上传~");
+        }
+      }
+
+      // ===== 提交弹窗逻辑 =====
+      function buildEchoObject() {
+        const text = inputText.value.trim();
+        if (!text) return null;
+        const author = inputAuthor.value.trim() || '匿名';
+        const tag = inputTag.value.trim();
+        const time = nowString();
+        const obj = { text, author, time };
+        if (tag) obj.tag = tag;
+        return obj;
+      }
+
+      function updatePreview() {
+        const obj = buildEchoObject();
+        if (!obj) {
+          jsonPreview.innerHTML = '<span style="color:#aab4c0;">填写内容后这里会显示自动生成的 JSON 片段</span>';
+          btnGoGithub.disabled = true;
+          return;
+        }
+        // 高亮显示 JSON
+        const jsonStr = JSON.stringify(obj, null, 2);
+        const highlighted = jsonStr
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"([^"]+)":/g, '<span class="kv-key">"$1"</span>:')
+          .replace(/: "([^"]*)"/g, ': <span class="kv-str">"$1"</span>');
+        jsonPreview.innerHTML = highlighted;
+        btnGoGithub.disabled = false;
+      }
+
+      function openModal() {
+        modalMask.classList.add('open');
+        // 自动聚焦
+        setTimeout(() => inputText.focus(), 100);
+      }
+
+      function closeModal() {
+        modalMask.classList.remove('open');
+      }
+
+      // 生成跳转到 GitHub 新建文件的 URL
+      function buildGithubNewFileUrl() {
+        const obj = buildEchoObject();
+        if (!obj) return null;
+
+        // GitHub 新建文件页面，带文件名和初始内容（初始内容为提示模板，让用户粘贴）
+        // 由于新建文件无法直接预填完整 JSON（会覆盖原文件），
+        // 我们跳转到编辑页并附带说明：让用户手动粘贴 JSON 片段到数组末尾
+        // 更稳妥的方案：跳转到仓库文件编辑页，用户手动编辑
+        const editUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/edit/${GITHUB_BRANCH}/${GITHUB_FILE_PATH}`;
+        return editUrl;
+      }
+
+      // 点击前往 GitHub
+      btnGoGithub.addEventListener('click', () => {
+        const obj = buildEchoObject();
+        if (!obj) return;
+
+        // 复制 JSON 到剪贴板，方便用户粘贴
+        const jsonStr = JSON.stringify(obj, null, 2);
+        copyToClipboard(jsonStr).then(() => {
+          // 跳转到 GitHub 编辑页
+          const url = buildGithubNewFileUrl();
+          if (url) {
+            window.open(url, '_blank', 'noopener');
+            // 更新提示
+            renderNotice("📋 JSON 已复制到剪贴板！请在 GitHub 页面把内容粘贴到 echo.json 数组的末尾（注意逗号）。");
+          }
+        }).catch(() => {
+          // 复制失败也跳转
+          const url = buildGithubNewFileUrl();
+          if (url) window.open(url, '_blank', 'noopener');
+          renderNotice("⚠️ 复制失败，请手动复制预览框中的 JSON 并粘贴到 GitHub。");
+        });
+      });
+
+      // 复制按钮
+      btnCopy.addEventListener('click', () => {
+        const obj = buildEchoObject();
+        if (!obj) {
+          renderNotice("⚠️ 请先填写回声内容~");
+          return;
+        }
+        const jsonStr = JSON.stringify(obj, null, 2);
+        copyToClipboard(jsonStr).then(() => {
+          renderNotice("📋 JSON 已复制！可以粘贴到 echo.json 数组里了。");
+          btnCopy.textContent = '✅ 已复制';
+          setTimeout(() => { btnCopy.textContent = '📋 复制 JSON'; }, 1500);
+        }).catch(() => {
+          renderNotice("⚠️ 复制失败，请手动选中预览框内容复制。");
+        });
+      });
+
+      // 剪贴板工具（兼容非 HTTPS 本地环境）
+      function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        // 降级方案
+        return new Promise((resolve, reject) => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            ok ? resolve() : reject(new Error('execCommand copy failed'));
+          } catch (e) {
+            document.body.removeChild(ta);
+            reject(e);
+          }
+        });
+      }
+
+      // 事件绑定
+      fabSubmit.addEventListener('click', openModal);
+      modalClose.addEventListener('click', closeModal);
+      modalMask.addEventListener('click', (e) => {
+        if (e.target === modalMask) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalMask.classList.contains('open')) closeModal();
+      });
+
+      // 实时预览
+      inputText.addEventListener('input', updatePreview);
+      inputAuthor.addEventListener('input', updatePreview);
+      inputTag.addEventListener('input', updatePreview);
+
+      // ===== 初始化 =====
+      fetchEchoes();
+    })();
+  </script>
+</body>
 </html>
