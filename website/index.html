@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CZYZ腾骧一班非官方主页</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --pcl-blue: #1b8df2;
+      --pcl-bg: #eef2f6;
+      --pcl-card: rgba(255, 255, 255, 0.85);
+      --pcl-text: #2c3e50;
+      --pcl-text-dim: #7f8c8d;
+      --pcl-radius: 14px;
+    }
+
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background-color: var(--pcl-bg);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(27, 141, 242, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(27, 141, 242, 0.05), transparent 25%);
+      color: var(--pcl-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px 80px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* 顶部标题 */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+      animation: pclEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--pcl-blue);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(27, 141, 242, 0.15);
+    }
+
+    .subtitle { color: var(--pcl-text-dim); font-size: 14px; font-weight: 500; }
+
+    /* 搜索框 */
+    .search-wrap {
+      position: relative; width: 100%; margin-bottom: 24px;
+      animation: pclEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+    }
+    .search-wrap input {
+      width: 100%; padding: 16px 24px 16px 52px; font-size: 16px;
+      border: 2px solid transparent; border-radius: var(--pcl-radius);
+      background: var(--pcl-card); backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); outline: none;
+      transition: all 0.3s ease;
+    }
+    .search-wrap input:focus { border-color: var(--pcl-blue); background: #fff; transform: translateY(-2px); }
+    .search-wrap::before {
+      content: "🔍"; position: absolute; left: 18px; top: 50%;
+      transform: translateY(-50%); font-size: 18px; opacity: 0.4;
+    }
+
+    /* 分类栏 */
+    .tabs {
+      display: flex; gap: 8px; margin-bottom: 24px;
+      background: rgba(255, 255, 255, 0.5); padding: 6px;
+      border-radius: var(--pcl-radius); backdrop-filter: blur(10px);
+      width: fit-content; flex-wrap: wrap;
+      animation: pclEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+    }
+    .tab-btn {
+      padding: 8px 18px; font-size: 14px; font-weight: 600; color: var(--pcl-text-dim);
+      background: transparent; border: none; border-radius: 10px; cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .tab-btn:hover { color: var(--pcl-blue); }
+    .tab-btn.active { background: #fff; color: var(--pcl-blue); box-shadow: 0 2px 8px rgba(27,141,242,0.15); }
+
+    /* 卡片列表 */
+    .card-list { display: flex; flex-direction: column; gap: 16px; min-height: 200px; }
+
+    .card {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--pcl-card); backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.9); border-radius: var(--pcl-radius);
+      padding: 18px 24px; text-decoration: none; color: inherit;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      animation: pclCardEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .card:hover { transform: translateY(-4px) scale(1.015); border-color: var(--pcl-blue); background: #fff; }
+    .card:active { transform: translateY(0) scale(0.98); transition: all 0.1s ease; }
+
+    .card-text { display: flex; flex-direction: column; gap: 6px; }
+    .card-text h2 { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .card-text p { font-size: 13px; color: var(--pcl-text-dim); }
+
+    /* 动态标签颜色 */
+    .badge { font-size: 12px; padding: 3px 10px; border-radius: 8px; font-weight: 600; }
+    .badge-blue { background: #e3f2fd; color: #1976d2; border: 1px solid #bbdefb; }
+    .badge-purple { background: #f3e5f5; color: #8e24aa; border: 1px solid #e1bee7; }
+    .badge-green { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+    .badge-orange { background: #fff3e0; color: #e65100; border: 1px solid #ffe0b2; }
+    .badge-red { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+    .badge-teal { background: #e0f2f1; color: #00695c; border: 1px solid #b2dfdb; }
+
+    .arrow {
+      display: flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 50%; background: #f0f4f8;
+      color: #b0bec5; transition: all 0.3s;
+    }
+    .card:hover .arrow { background: var(--pcl-blue); color: #fff; transform: translateX(4px); }
+
+    /* 右下角彩蛋按钮 */
+    .easter-egg-btn {
+      position: fixed; right: 24px; bottom: 24px; width: 56px; height: 56px;
+      background: linear-gradient(135deg, #ff7e5f, #feb47b); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 126, 95, 0.4);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 100;
+      animation: pulse 2s infinite;
+    }
+    .easter-egg-btn:hover { transform: scale(1.15) rotate(10deg); }
+    .easter-egg-btn:active { transform: scale(0.9); }
+
+    /* 加载动画 */
+    .loading { text-align: center; color: var(--pcl-blue); padding: 40px; font-weight: 600; }
+
+    @keyframes pclEnter { 0% { opacity: 0; transform: translateY(30px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes pclCardEnter { 0% { opacity: 0; transform: translateX(-20px) scale(0.95); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(255, 126, 95, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>CZYZ腾骧一班非官方主页</h1>
+      <p class="subtitle">班级资源自动同步 · 快乐学习每一天</p>
+    </div>
+
+    <!-- 搜索框 -->
+    <div class="search-wrap">
+      <input type="text" id="search-input" placeholder="搜索你要的科目或课件（如：数学、U4、试卷）...">
+    </div>
+
+    <!-- 动态分类栏 -->
+    <div class="tabs" id="tabs-container">
+      <button class="tab-btn active" data-cat="all">全部资源</button>
+      <!-- 其他科目分类会在加载后自动生成 -->
+    </div>
+
+    <!-- 资源列表 -->
+    <div class="card-list" id="card-list">
+      <div class="loading">正在从 GitHub 获取最新班级资源...</div>
+    </div>
+  </div>
+
+  <!-- 右下角彩蛋按钮 -->
+  <a href="https://spinningrat.online/" target="_blank" class="easter-egg-btn" title="千万不要点！">
+    🎁
+  </a>
+
+  <script>
+    const GITHUB_USER = "morcggy"; 
+    const GITHUB_REPO = "tengsoar"; 
+    const BRANCH = "main"; // 如果你用的是 main 分支就写 main
+    
+    // 科目配置
+    const SUBJECTS = [
+      { id: 'english', name: '英语', keywords: ['英', 'english', 'en'], color: 'badge-blue' },
+      { id: 'chinese', name: '语文', keywords: ['语', 'chinese', 'ch'], color: 'badge-red' },
+      { id: 'math', name: '数学', keywords: ['数', 'math', 'ma'], color: 'badge-green' },
+      { id: 'physics', name: '物理', keywords: ['物', 'physics', 'ph'], color: 'badge-purple' },
+      { id: 'chemistry', name: '化学', keywords: ['化', 'chemistry', 'che'], color: 'badge-orange' },
+      { id: 'biology', name: '生物', keywords: ['生', 'biology', 'bi'], color: 'badge-teal' }
+    ];
+
+    let allFiles = [];
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    const cardList = document.getElementById('card-list');
+    const tabsContainer = document.getElementById('tabs-container');
+    const searchInput = document.getElementById('search-input');
+
+    // 获取 GitHub 文件列表
+    async function fetchFiles() {
+      try {
+        // 注意：如果你的文件都在 files 文件夹里，这里要加上 /contents/files
+        // 从你之前的截图看，文件都在 files 里，所以我这里加了 /files
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/files`;
+        const response = await fetch(apiUrl);
+        if (!response.ok) throw new Error("网络请求失败，请检查仓库名或文件夹名是否正确");
+        
+        const data = await response.json();
+        
+        // 过滤出需要显示的文件
+        allFiles = data
+          .filter(file => 
+            file.name !== 'index.html' && 
+            file.name !== '0upload.bat' && 
+            !file.name.startsWith('.') &&
+            (file.name.endsWith('.html') || file.name.endsWith('.pdf') || file.name.endsWith('.mp3') || file.name.endsWith('.docx') || file.name.endsWith('.pptx') || file.name.endsWith('.xlsx') || file.name.endsWith('.zip') || file.name.endsWith('.rar'))
+          )
+          .map(file => {
+            // 为了保留后缀名，我们这里处理一下显示的名称
+            let name = file.name.replace('.html', '');
+            let subject = SUBJECTS.find(s => s.keywords.some(k => name.toLowerCase().includes(k)));
+            
+            return {
+              name: name,
+              rawName: file.name, // 原始文件名，带后缀
+              // 核心修改：拼接成 GitHub 的绝对链接
+              url: `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/blob/${BRANCH}/files/${file.name}`,
+              subjectId: subject ? subject.id : 'other',
+              subjectName: subject ? subject.name : '其他',
+              colorClass: subject ? subject.color : 'badge-blue'
+            };
+          });
+
+        // 动态生成分类标签
+        const activeSubjects = new Set(allFiles.map(f => f.subjectId));
+        SUBJECTS.forEach(sub => {
+          if (activeSubjects.has(sub.id)) {
+            const btn = document.createElement('button');
+            btn.className = 'tab-btn';
+            btn.dataset.cat = sub.id;
+            btn.textContent = sub.name;
+            tabsContainer.appendChild(btn);
+          }
+        });
+
+        renderCards();
+      } catch (error) {
+        cardList.innerHTML = `<div class="loading" style="color:#c62828">获取失败：${error.message}<br><br>请检查仓库名和目录结构。</div>`;
+      }
+    }
+
+    // 渲染卡片
+    function renderCards() {
+      cardList.innerHTML = '';
+      
+      const filtered = allFiles.filter(file => {
+        const matchCat = currentCategory === 'all' || file.subjectId === currentCategory;
+        const matchSearch = file.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        cardList.innerHTML = '<div class="loading">没有找到相关资源哦，换个词试试？</div>';
+        return;
+      }
+
+      filtered.forEach((file, index) => {
+        const a = document.createElement('a');
+        a.className = 'card';
+        a.href = file.url;
+        
+        // 强制在新标签页打开 GitHub
+        a.target = '_blank'; 
+        
+        a.style.animationDelay = `${index * 0.05}s`; 
+        
+        let fileType = "点击前往 GitHub 查看";
+        let icon = "→";
+        if (file.rawName.endsWith('.pdf') || file.rawName.endsWith('.docx')) {
+          fileType = "点击前往 GitHub 下载文档";
+          icon = "⬇";
+        } else if (file.rawName.endsWith('.mp3')) {
+          fileType = "点击前往 GitHub 下载音频";
+          icon = "🎵";
+        }
+
+        a.innerHTML = `
+          <div class="card-text">
+            <h2>${file.name} <span class="badge ${file.colorClass}">${file.subjectName}</span></h2>
+            <p>${fileType}</p>
+          </div>
+          <span class="arrow">${icon}</span>
+        `;
+        cardList.appendChild(a);
+      });
+    }
+
+    // 事件监听
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderCards();
+    });
+
+    tabsContainer.addEventListener('click', (e) => {
+      if (e.target.classList.contains('tab-btn')) {
+        document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+        e.target.classList.add('active');
+        currentCategory = e.target.dataset.cat;
+        renderCards();
+      }
+    });
+
+    fetchFiles();
+  </script>
+</body>
+</html>
