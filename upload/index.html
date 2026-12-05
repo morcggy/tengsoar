@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CZYZ腾骧一班非官方主页</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --pcl-blue: #1b8df2;
+      --pcl-bg: #eef2f6;
+      --pcl-card: rgba(255, 255, 255, 0.85);
+      --pcl-text: #2c3e50;
+      --pcl-text-dim: #7f8c8d;
+      --pcl-radius: 14px;
+    }
+
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background-color: var(--pcl-bg);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(27, 141, 242, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(27, 141, 242, 0.05), transparent 25%);
+      color: var(--pcl-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px 80px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* 顶部标题 */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+      animation: pclEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--pcl-blue);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(27, 141, 242, 0.15);
+    }
+
+    .subtitle { color: var(--pcl-text-dim); font-size: 14px; font-weight: 500; }
+
+    /* 搜索框 */
+    .search-wrap {
+      position: relative; width: 100%; margin-bottom: 24px;
+      animation: pclEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+    }
+    .search-wrap input {
+      width: 100%; padding: 16px 24px 16px 52px; font-size: 16px;
+      border: 2px solid transparent; border-radius: var(--pcl-radius);
+      background: var(--pcl-card); backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); outline: none;
+      transition: all 0.3s ease;
+    }
+    .search-wrap input:focus { border-color: var(--pcl-blue); background: #fff; transform: translateY(-2px); }
+    .search-wrap::before {
+      content: "🔍"; position: absolute; left: 18px; top: 50%;
+      transform: translateY(-50%); font-size: 18px; opacity: 0.4;
+    }
+
+    /* 分类栏 */
+    .tabs {
+      display: flex; gap: 8px; margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.5); padding: 6px;
+      border-radius: var(--pcl-radius); backdrop-filter: blur(10px);
+      width: fit-content; flex-wrap: wrap;
+      animation: pclEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+    }
+    .tab-btn {
+      padding: 8px 18px; font-size: 14px; font-weight: 600; color: var(--pcl-text-dim);
+      background: transparent; border: none; border-radius: 10px; cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .tab-btn:hover { color: var(--pcl-blue); }
+    .tab-btn.active { background: #fff; color: var(--pcl-blue); box-shadow: 0 2px 8px rgba(27,141,242,0.15); }
+
+    /* 💡 提示框容器（新增的容器，用来包裹动态生成的提示框） */
+    .notice-container {
+      width: 100%;
+      margin-bottom: 20px;
+      /* 预留最小高度防止布局抖动 */
+      min-height: 46px; 
+    }
+
+    /* 提示框本体（使用卡片一样的入场动画） */
+    .custom-notice {
+      width: 100%;
+      background: rgba(27, 141, 242, 0.05);
+      border-left: 4px solid var(--pcl-blue);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--pcl-text);
+      line-height: 1.6;
+      /* 套用卡片的弹入动画 */
+      animation: pclCardEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    /* 卡片列表 */
+    .card-list { display: flex; flex-direction: column; gap: 16px; min-height: 200px; }
+
+    .card {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--pcl-card); backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.9); border-radius: var(--pcl-radius);
+      padding: 18px 24px; text-decoration: none; color: inherit;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      animation: pclCardEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .card:hover { transform: translateY(-4px) scale(1.015); border-color: var(--pcl-blue); background: #fff; }
+    .card:active { transform: translateY(0) scale(0.98); transition: all 0.1s ease; }
+
+    .card-text { display: flex; flex-direction: column; gap: 6px; }
+    .card-text h2 { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .card-text p { font-size: 13px; color: var(--pcl-text-dim); }
+
+    /* 动态标签颜色 */
+    .badge { font-size: 12px; padding: 3px 10px; border-radius: 8px; font-weight: 600; }
+    .badge-blue { background: #e3f2fd; color: #1976d2; border: 1px solid #bbdefb; }
+    .badge-purple { background: #f3e5f5; color: #8e24aa; border: 1px solid #e1bee7; }
+    .badge-green { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+    .badge-orange { background: #fff3e0; color: #e65100; border: 1px solid #ffe0b2; }
+    .badge-red { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+    .badge-teal { background: #e0f2f1; color: #00695c; border: 1px solid #b2dfdb; }
+
+    .arrow {
+      display: flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 50%; background: #f0f4f8;
+      color: #b0bec5; transition: all 0.3s;
+    }
+    .card:hover .arrow { background: var(--pcl-blue); color: #fff; transform: translateX(4px); }
+
+    /* 右下角悬浮按钮组 */
+    .fab-group {
+      position: fixed; right: 24px; bottom: 24px;
+      display: flex; flex-direction: column; gap: 16px; z-index: 100;
+    }
+    
+    .fab {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; cursor: pointer; text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+    
+    .fab-echo { background: linear-gradient(135deg, #4facfe, #00f2fe); animation: pulse-blue 2s infinite; }
+    .fab-echo:hover { transform: scale(1.15) rotate(-10deg); }
+    .fab-egg { background: linear-gradient(135deg, #ff7e5f, #feb47b); animation: pulse-orange 2s infinite; }
+    .fab-egg:hover { transform: scale(1.15) rotate(10deg); }
+    .fab:active { transform: scale(0.9); }
+
+    /* 加载动画 */
+    .loading { text-align: center; color: var(--pcl-blue); padding: 40px; font-weight: 600; }
+
+    @keyframes pclEnter { 0% { opacity: 0; transform: translateY(30px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes pclCardEnter { 0% { opacity: 0; transform: translateX(-20px) scale(0.95); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes pulse-orange { 0% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(255, 126, 95, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0); } }
+    @keyframes pulse-blue { 0% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(79, 172, 254, 0); } 100% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>CZYZ腾骧一班非官方主页</h1>
+      <p class="subtitle">班级资源自动同步 · 快乐学习每一天</p>
+    </div>
+
+    <!-- 搜索框 -->
+    <div class="search-wrap">
+      <input type="text" id="search-input" placeholder="搜索你要的科目或课件（如：数学、U4、试卷）...">
+    </div>
+
+    <!-- 动态分类栏 -->
+    <div class="tabs" id="tabs-container">
+      <button class="tab-btn active" data-cat="all">全部资源</button>
+    </div>
+
+    <!-- 💡 提示框容器（内容将由 JS 动态渲染） -->
+    <div class="notice-container" id="notice-container">
+      <!-- 初始提示框，加载时会自动播放动画 -->
+      <div class="custom-notice" id="custom-notice">
+        努力加载中， (゜-゜)つロ 干杯~
+      </div>
+    </div>
+
+    <!-- 资源列表 -->
+    <div class="card-list" id="card-list">
+      <div class="loading">正在从Github拉取最新班级资源ing...</div>
+    </div>
+  </div>
+
+  <!-- 右下角悬浮按钮组 -->
+  <div class="fab-group">
+    <a href="echo.html" class="fab fab-echo" title="回声洞">🕳️</a>
+    <a href="https://spinningrat.online/" target="_blank" class="fab fab-egg" title="千万不要点！">🎁</a>
+  </div>
+
+  <script>
+    const GITHUB_USER = "morcggy"; 
+    const GITHUB_REPO = "tengsoar"; 
+    const BRANCH = "main"; 
+    const CF_DOMAIN = "tengx.pages.dev"; 
+    
+    // 科目配置
+    const SUBJECTS = [
+      { id: 'chinese', name: '语文', keywords: ['语', 'chinese', 'ch'], color: 'badge-red', notice: "📖 语文：故事开始，你的语文课还剩20%" },
+      { id: 'math', name: '数学', keywords: ['数', 'math', 'ma'], color: 'badge-green', notice: "📐 数学：这是显然的" },
+      { id: 'english', name: '英语', keywords: ['英', 'english', 'en'], color: 'badge-blue', notice: "🌍 英语：我们有全死角的监控" },
+      { id: 'physics', name: '物理', keywords: ['物', 'physics', 'ph'], color: 'badge-purple', notice: "🔭 物理：臭水平，歇国拉倒了" },
+      { id: 'chemistry', name: '化学', keywords: ['化', 'chemistry', 'che'], color: 'badge-orange', notice: "🧪 化学：你同学说的就一定对吗" },
+      { id: 'biology', name: '生物', keywords: ['生', 'biology', 'bi'], color: 'badge-teal', notice: "🌿 生物：emm , 开发者目前还没想到" }
+    ];
+
+    const DEFAULT_NOTICE = "📢 欢迎来到一班资源站！咕咕嘎嘎！";
+
+    let allFiles = [];
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    const cardList = document.getElementById('card-list');
+    const tabsContainer = document.getElementById('tabs-container');
+    const searchInput = document.getElementById('search-input');
+    const noticeContainer = document.getElementById('notice-container'); // 获取容器
+
+    async function fetchFiles() {
+      try {
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/files`;
+        const response = await fetch(apiUrl);
+        if (!response.ok) throw new Error("获取文件列表失败，请稍后再试");
+        
+        const data = await response.json();
+        
+        allFiles = data
+          .filter(file => 
+            !file.name.startsWith('.') &&
+            (file.name.endsWith('.html') || file.name.endsWith('.pdf') || file.name.endsWith('.mp3') || file.name.endsWith('.docx') || file.name.endsWith('.pptx') || file.name.endsWith('.xlsx') || file.name.endsWith('.zip') || file.name.endsWith('.rar'))
+          )
+          .map(file => {
+            const originalName = file.name;
+            const nameWithoutExt = originalName.replace(/\.[^/.]+$/, "");
+            let subject = SUBJECTS.find(s => s.keywords.some(k => nameWithoutExt.toLowerCase().includes(k)));
+            
+            return {
+              name: originalName,
+              rawName: file.name,
+              downloadUrl: `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}@${BRANCH}/files/${file.name}`,
+              subjectId: subject ? subject.id : 'other',
+              subjectName: subject ? subject.name : '其他',
+              colorClass: subject ? subject.color : 'badge-blue'
+            };
+          });
+
+        allFiles.sort((a, b) => {
+          const idxA = SUBJECTS.findIndex(s => s.id === a.subjectId);
+          const idxB = SUBJECTS.findIndex(s => s.id === b.subjectId);
+          if (idxA !== idxB) return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+          return a.name.localeCompare(b.name);
+        });
+
+        const activeSubjects = new Set(allFiles.map(f => f.subjectId));
+        SUBJECTS.forEach(sub => {
+          if (activeSubjects.has(sub.id)) {
+            const btn = document.createElement('button');
+            btn.className = 'tab-btn';
+            btn.dataset.cat = sub.id;
+            btn.textContent = sub.name;
+            tabsContainer.appendChild(btn);
+          }
+        });
+
+        renderCards();
+      } catch (error) {
+        cardList.innerHTML = `<div class="loading" style="color:#c62828">获取失败：${error.message}</div>`;
+      }
+    }
+
+    function renderCards() {
+      cardList.innerHTML = '';
+      
+      const filtered = allFiles.filter(file => {
+        const matchCat = currentCategory === 'all' || file.subjectId === currentCategory;
+        const matchSearch = file.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        cardList.innerHTML = '<div class="loading">没有找到相关资源哦，换个词试试？</div>';
+        return;
+      }
+
+      filtered.forEach((file, index) => {
+        const a = document.createElement('a');
+        a.className = 'card';
+        a.style.animationDelay = `${index * 0.05}s`; 
+        
+        let fileType = "";
+        let icon = "→";
+
+        if (file.rawName.endsWith('.html')) {
+          fileType = "点击阅读";
+          icon = "📖";
+          const cfUrl = `https://${CF_DOMAIN}/files/${file.rawName}`;
+          a.href = cfUrl;
+          a.target = '_blank';
+        } else if (file.rawName.endsWith('.pdf') || file.rawName.endsWith('.docx') || file.rawName.endsWith('.pptx')) {
+          fileType = "点击下载";
+          icon = "⬇";
+          a.href = file.downloadUrl;
+          a.setAttribute('download', file.rawName);
+        } else if (file.rawName.endsWith('.mp3')) {
+          fileType = "点击欣赏";
+          icon = "🎵";
+          a.href = file.downloadUrl;
+          a.setAttribute('download', file.rawName);
+        } else {
+          fileType = "点击下载";
+          icon = "⬇";
+          a.href = file.downloadUrl;
+          a.setAttribute('download', file.rawName);
+        }
+
+        a.innerHTML = `
+          <div class="card-text">
+            <h2>${file.name} <span class="badge ${file.colorClass}">${file.subjectName}</span></h2>
+            <p>${fileType}</p>
+          </div>
+          <span class="arrow">${icon}</span>
+        `;
+        cardList.appendChild(a);
+      });
+    }
+
+    // 渲染提示框（通过销毁重建来触发入场动画）
+    function renderNotice(text) {
+      noticeContainer.innerHTML = ''; // 清空
+      const div = document.createElement('div');
+      div.className = 'custom-notice';
+      div.textContent = text;
+      noticeContainer.appendChild(div); // 重新塞入，触发动画
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderCards();
+    });
+
+    tabsContainer.addEventListener('click', (e) => {
+      if (e.target.classList.contains('tab-btn')) {
+        document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+        e.target.classList.add('active');
+        currentCategory = e.target.dataset.cat;
+        
+        // 💡 核心：调用 renderNotice 重建提示框，完美复用动画
+        const selectedSubject = SUBJECTS.find(s => s.id === currentCategory);
+        const newText = selectedSubject ? selectedSubject.notice : DEFAULT_NOTICE;
+        renderNotice(newText);
+
+        renderCards();
+      }
+    });
+
+    fetchFiles();
+  </script>
+</body>
+</html>

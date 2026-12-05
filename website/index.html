@@ -77,7 +77,7 @@
 
     /* 分类栏 */
     .tabs {
-      display: flex; gap: 8px; margin-bottom: 24px;
+      display: flex; gap: 8px; margin-bottom: 16px;
       background: rgba(255, 255, 255, 0.5); padding: 6px;
       border-radius: var(--pcl-radius); backdrop-filter: blur(10px);
       width: fit-content; flex-wrap: wrap;
@@ -90,6 +90,26 @@
     }
     .tab-btn:hover { color: var(--pcl-blue); }
     .tab-btn.active { background: #fff; color: var(--pcl-blue); box-shadow: 0 2px 8px rgba(27,141,242,0.15); }
+
+    /* 提示框容器 */
+    .notice-container {
+      width: 100%;
+      margin-bottom: 20px;
+      min-height: 46px; 
+    }
+
+    /* 提示框本体 */
+    .custom-notice {
+      width: 100%;
+      background: rgba(27, 141, 242, 0.05);
+      border-left: 4px solid var(--pcl-blue);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--pcl-text);
+      line-height: 1.6;
+      animation: pclCardEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
 
     /* 卡片列表 */
     .card-list { display: flex; flex-direction: column; gap: 16px; min-height: 200px; }
@@ -126,24 +146,33 @@
     }
     .card:hover .arrow { background: var(--pcl-blue); color: #fff; transform: translateX(4px); }
 
-    /* 右下角彩蛋按钮 */
-    .easter-egg-btn {
-      position: fixed; right: 24px; bottom: 24px; width: 56px; height: 56px;
-      background: linear-gradient(135deg, #ff7e5f, #feb47b); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 28px; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 126, 95, 0.4);
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 100;
-      animation: pulse 2s infinite;
+    /* 右下角悬浮按钮组 */
+    .fab-group {
+      position: fixed; right: 24px; bottom: 24px;
+      display: flex; flex-direction: column; gap: 16px; z-index: 100;
     }
-    .easter-egg-btn:hover { transform: scale(1.15) rotate(10deg); }
-    .easter-egg-btn:active { transform: scale(0.9); }
+    
+    .fab {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; cursor: pointer; text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+    
+    .fab-echo { background: linear-gradient(135deg, #4facfe, #00f2fe); animation: pulse-blue 2s infinite; }
+    .fab-echo:hover { transform: scale(1.15) rotate(-10deg); }
+    .fab-egg { background: linear-gradient(135deg, #ff7e5f, #feb47b); animation: pulse-orange 2s infinite; }
+    .fab-egg:hover { transform: scale(1.15) rotate(10deg); }
+    .fab:active { transform: scale(0.9); }
 
     /* 加载动画 */
     .loading { text-align: center; color: var(--pcl-blue); padding: 40px; font-weight: 600; }
 
     @keyframes pclEnter { 0% { opacity: 0; transform: translateY(30px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes pclCardEnter { 0% { opacity: 0; transform: translateX(-20px) scale(0.95); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(255, 126, 95, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0); } }
+    @keyframes pulse-orange { 0% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(255, 126, 95, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0); } }
+    @keyframes pulse-blue { 0% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(79, 172, 254, 0); } 100% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0); } }
   </style>
 </head>
 <body>
@@ -161,34 +190,44 @@
     <!-- 动态分类栏 -->
     <div class="tabs" id="tabs-container">
       <button class="tab-btn active" data-cat="all">全部资源</button>
-      <!-- 其他科目分类会在加载后自动生成 -->
+    </div>
+
+    <!-- 提示框容器 -->
+    <div class="notice-container" id="notice-container">
+      <div class="custom-notice" id="custom-notice">
+        努力加载中， (゜-゜)つロ 干杯~
+      </div>
     </div>
 
     <!-- 资源列表 -->
     <div class="card-list" id="card-list">
-      <div class="loading">正在从 GitHub 获取最新班级资源...</div>
+      <div class="loading">正在从 Github 拉取最新班级资源 ing...</div>
     </div>
   </div>
 
-  <!-- 右下角彩蛋按钮 -->
-  <a href="https://spinningrat.online/" target="_blank" class="easter-egg-btn" title="千万不要点！">
-    🎁
-  </a>
+  <!-- 右下角悬浮按钮组 -->
+  <div class="fab-group">
+    <a href="echo.html" class="fab fab-echo" title="回声洞">🕳️</a>
+    <a href="https://spinningrat.online/" target="_blank" class="fab fab-egg" title="千万不要点！">🎁</a>
+  </div>
 
   <script>
     const GITHUB_USER = "morcggy"; 
     const GITHUB_REPO = "tengsoar"; 
-    const BRANCH = "main"; // 如果你用的是 main 分支就写 main
+    const BRANCH = "main"; 
+    const CF_DOMAIN = "tengx.pages.dev"; 
     
-    // 科目配置
+    // 科目配置（生草文案已录入）
     const SUBJECTS = [
-      { id: 'english', name: '英语', keywords: ['英', 'english', 'en'], color: 'badge-blue' },
-      { id: 'chinese', name: '语文', keywords: ['语', 'chinese', 'ch'], color: 'badge-red' },
-      { id: 'math', name: '数学', keywords: ['数', 'math', 'ma'], color: 'badge-green' },
-      { id: 'physics', name: '物理', keywords: ['物', 'physics', 'ph'], color: 'badge-purple' },
-      { id: 'chemistry', name: '化学', keywords: ['化', 'chemistry', 'che'], color: 'badge-orange' },
-      { id: 'biology', name: '生物', keywords: ['生', 'biology', 'bi'], color: 'badge-teal' }
+      { id: 'chinese', name: '语文', keywords: ['语', 'chinese', 'ch'], color: 'badge-red', notice: "📖 语文：故事开始，你的语文课还剩20%" },
+      { id: 'math', name: '数学', keywords: ['数', 'math', 'ma'], color: 'badge-green', notice: "📐 数学：这是显然的" },
+      { id: 'english', name: '英语', keywords: ['英', 'english', 'en'], color: 'badge-blue', notice: "🌍 英语：我们有全死角的监控" },
+      { id: 'physics', name: '物理', keywords: ['物', 'physics', 'ph'], color: 'badge-purple', notice: "🔭 物理：臭水平，歇国拉倒了" },
+      { id: 'chemistry', name: '化学', keywords: ['化', 'chemistry', 'che'], color: 'badge-orange', notice: "🧪 化学：你同学说的就一定对吗" },
+      { id: 'biology', name: '生物', keywords: ['生', 'biology', 'bi'], color: 'badge-teal', notice: "🌿 生物：emm , 开发者目前还没想到" }
     ];
+
+    const DEFAULT_NOTICE = "📢 欢迎来到一班资源站！咕咕嘎嘎！";
 
     let allFiles = [];
     let currentCategory = 'all';
@@ -197,43 +236,52 @@
     const cardList = document.getElementById('card-list');
     const tabsContainer = document.getElementById('tabs-container');
     const searchInput = document.getElementById('search-input');
+    const noticeContainer = document.getElementById('notice-container');
 
-    // 获取 GitHub 文件列表
+    // 渲染提示框（通过销毁重建触发入场动画）
+    function renderNotice(text) {
+      noticeContainer.innerHTML = ''; 
+      const div = document.createElement('div');
+      div.className = 'custom-notice';
+      div.textContent = text;
+      noticeContainer.appendChild(div); 
+    }
+
     async function fetchFiles() {
       try {
-        // 注意：如果你的文件都在 files 文件夹里，这里要加上 /contents/files
-        // 从你之前的截图看，文件都在 files 里，所以我这里加了 /files
         const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/files`;
         const response = await fetch(apiUrl);
-        if (!response.ok) throw new Error("网络请求失败，请检查仓库名或文件夹名是否正确");
+        if (!response.ok) throw new Error("获取文件列表失败，请稍后再试");
         
         const data = await response.json();
         
-        // 过滤出需要显示的文件
         allFiles = data
           .filter(file => 
-            file.name !== 'index.html' && 
-            file.name !== '0upload.bat' && 
             !file.name.startsWith('.') &&
             (file.name.endsWith('.html') || file.name.endsWith('.pdf') || file.name.endsWith('.mp3') || file.name.endsWith('.docx') || file.name.endsWith('.pptx') || file.name.endsWith('.xlsx') || file.name.endsWith('.zip') || file.name.endsWith('.rar'))
           )
           .map(file => {
-            // 为了保留后缀名，我们这里处理一下显示的名称
-            let name = file.name.replace('.html', '');
-            let subject = SUBJECTS.find(s => s.keywords.some(k => name.toLowerCase().includes(k)));
+            const originalName = file.name;
+            const nameWithoutExt = originalName.replace(/\.[^/.]+$/, "");
+            let subject = SUBJECTS.find(s => s.keywords.some(k => nameWithoutExt.toLowerCase().includes(k)));
             
             return {
-              name: name,
-              rawName: file.name, // 原始文件名，带后缀
-              // 核心修改：拼接成 GitHub 的绝对链接
-              url: `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/blob/${BRANCH}/files/${file.name}`,
+              name: originalName, // 保留后缀
+              rawName: file.name,
+              downloadUrl: `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}@${BRANCH}/files/${file.name}`,
               subjectId: subject ? subject.id : 'other',
               subjectName: subject ? subject.name : '其他',
               colorClass: subject ? subject.color : 'badge-blue'
             };
           });
 
-        // 动态生成分类标签
+        allFiles.sort((a, b) => {
+          const idxA = SUBJECTS.findIndex(s => s.id === a.subjectId);
+          const idxB = SUBJECTS.findIndex(s => s.id === b.subjectId);
+          if (idxA !== idxB) return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+          return a.name.localeCompare(b.name);
+        });
+
         const activeSubjects = new Set(allFiles.map(f => f.subjectId));
         SUBJECTS.forEach(sub => {
           if (activeSubjects.has(sub.id)) {
@@ -245,13 +293,16 @@
           }
         });
 
+        // 💡 数据加载成功，立刻把提示框刷新为欢迎语
+        renderNotice(DEFAULT_NOTICE);
         renderCards();
+
       } catch (error) {
-        cardList.innerHTML = `<div class="loading" style="color:#c62828">获取失败：${error.message}<br><br>请检查仓库名和目录结构。</div>`;
+        cardList.innerHTML = `<div class="loading" style="color:#c62828">获取失败：${error.message}</div>`;
+        renderNotice("⚠️ 数据加载失败了，请检查网络或稍后再试~"); 
       }
     }
 
-    // 渲染卡片
     function renderCards() {
       cardList.innerHTML = '';
       
@@ -269,21 +320,32 @@
       filtered.forEach((file, index) => {
         const a = document.createElement('a');
         a.className = 'card';
-        a.href = file.url;
-        
-        // 强制在新标签页打开 GitHub
-        a.target = '_blank'; 
-        
         a.style.animationDelay = `${index * 0.05}s`; 
         
-        let fileType = "点击前往 GitHub 查看";
+        let fileType = "";
         let icon = "→";
-        if (file.rawName.endsWith('.pdf') || file.rawName.endsWith('.docx')) {
-          fileType = "点击前往 GitHub 下载文档";
+
+        if (file.rawName.endsWith('.html')) {
+          fileType = "点击阅读";
+          icon = "📖";
+          const cfUrl = `https://${CF_DOMAIN}/files/${file.rawName}`;
+          a.href = cfUrl;
+          a.target = '_blank';
+        } else if (file.rawName.endsWith('.pdf') || file.rawName.endsWith('.docx') || file.rawName.endsWith('.pptx')) {
+          fileType = "点击下载";
           icon = "⬇";
+          a.href = file.downloadUrl;
+          a.setAttribute('download', file.rawName);
         } else if (file.rawName.endsWith('.mp3')) {
-          fileType = "点击前往 GitHub 下载音频";
+          fileType = "点击欣赏";
           icon = "🎵";
+          a.href = file.downloadUrl;
+          a.setAttribute('download', file.rawName);
+        } else {
+          fileType = "点击下载";
+          icon = "⬇";
+          a.href = file.downloadUrl;
+          a.setAttribute('download', file.rawName);
         }
 
         a.innerHTML = `
@@ -297,7 +359,6 @@
       });
     }
 
-    // 事件监听
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value.trim();
       renderCards();
@@ -308,6 +369,11 @@
         document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
         e.target.classList.add('active');
         currentCategory = e.target.dataset.cat;
+        
+        const selectedSubject = SUBJECTS.find(s => s.id === currentCategory);
+        const newText = selectedSubject ? selectedSubject.notice : DEFAULT_NOTICE;
+        renderNotice(newText);
+
         renderCards();
       }
     });
