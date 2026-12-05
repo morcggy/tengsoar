@@ -16,6 +16,12 @@
       --pcl-radius: 14px;
     }
 
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
     body {
       font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
       background-color: var(--pcl-bg);
@@ -23,103 +29,136 @@
         radial-gradient(circle at 15% 50%, rgba(27, 141, 242, 0.08), transparent 25%),
         radial-gradient(circle at 85% 30%, rgba(27, 141, 242, 0.05), transparent 25%);
       color: var(--pcl-text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 40px 20px 80px;
-      overflow-x: hidden;
-      position: relative;
+      overflow: hidden;
+    }
+
+    /* ===== 顶部固定区域（标题 + 提示 + 按钮） ===== */
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      padding: 20px 20px 12px;
+      pointer-events: none;
     }
 
     .container {
       width: 100%;
       max-width: 820px;
-      position: relative;
-      z-index: 10;
+      margin: 0 auto;
+      pointer-events: none;
     }
 
     .header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 16px;
       animation: pclEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      pointer-events: auto;
     }
 
     h1 {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 800;
       color: var(--pcl-blue);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       letter-spacing: 1px;
-      text-shadow: 0 2px 4px rgba(27, 141, 242, 0.15);
+      text-shadow: 0 2px 8px rgba(238, 242, 246, 0.9), 0 1px 2px rgba(27, 141, 242, 0.15);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    h1 span { font-size: 28px; opacity: 0.7; }
+    h1 span { font-size: 26px; opacity: 0.7; }
 
     .subtitle {
       color: var(--pcl-text-dim);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
+      text-shadow: 0 1px 4px rgba(238, 242, 246, 0.9);
     }
 
     .notice-container {
       width: 100%;
-      margin-bottom: 24px;
-      min-height: 46px;
+      margin: 0 auto 10px;
+      min-height: 42px;
+      pointer-events: auto;
     }
 
     .custom-notice {
       width: 100%;
-      background: rgba(27, 141, 242, 0.05);
+      background: rgba(27, 141, 242, 0.08);
+      backdrop-filter: blur(8px);
       border-left: 4px solid var(--pcl-blue);
       border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 14px;
+      padding: 10px 16px;
+      font-size: 13.5px;
       color: var(--pcl-text);
       line-height: 1.6;
       animation: pclCardEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
-    .echo-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      min-height: 200px;
+    /* ===== 飞行卡片容器 ===== */
+    .echo-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+      /* 舞台本身不拦截鼠标，只有卡片拦截 */
+      pointer-events: none;
     }
 
     .echo-card {
+      position: absolute;
+      left: 0; top: 0;
+      width: 340px;
+      max-width: calc(100vw - 24px);
       display: flex;
       align-items: flex-start;
-      gap: 16px;
+      gap: 14px;
       background: var(--pcl-card);
       backdrop-filter: blur(12px);
       border: 2px solid rgba(255, 255, 255, 0.9);
       border-radius: var(--pcl-radius);
-      padding: 20px 22px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 8px rgba(0, 0, 0, 0.02);
-      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-      animation: pclCardEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-      position: relative;
-      transform: translateY(0);
+      padding: 16px 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.03);
+      pointer-events: auto;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      will-change: transform;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      /* 入场淡入 */
+      opacity: 0;
     }
 
-    .echo-card:hover {
-      transform: translateY(-5px) scale(1.01);
+    .echo-card.entered {
+      opacity: 1;
+      transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .echo-card.dragging {
+      cursor: grabbing;
+      z-index: 999 !important;
       border-color: var(--pcl-blue);
       background: #fff;
-      box-shadow: 0 15px 30px rgba(27, 141, 242, 0.10), 0 5px 15px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 20px 50px rgba(27, 141, 242, 0.18), 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .echo-card:not(.dragging):hover {
+      border-color: var(--pcl-blue);
+      background: #fff;
+      box-shadow: 0 15px 35px rgba(27, 141, 242, 0.12), 0 5px 15px rgba(0, 0, 0, 0.05);
     }
 
     .echo-card::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 16px;
-      bottom: 16px;
+      top: 14px;
+      bottom: 14px;
       width: 4px;
       border-radius: 0 4px 4px 0;
       background: linear-gradient(to bottom, var(--pcl-blue), #8ec5ff);
@@ -127,7 +166,8 @@
       transition: opacity 0.3s, width 0.2s;
     }
 
-    .echo-card:hover::before {
+    .echo-card:hover::before,
+    .echo-card.dragging::before {
       opacity: 1;
       width: 6px;
     }
@@ -136,43 +176,46 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
     }
 
     .echo-text {
-      font-size: 16px;
-      line-height: 1.7;
+      font-size: 15px;
+      line-height: 1.65;
       color: var(--pcl-text);
       word-break: break-word;
       white-space: pre-wrap;
+      pointer-events: none;
     }
 
     .echo-meta {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       font-size: 12px;
       color: var(--pcl-text-dim);
       flex-wrap: wrap;
+      pointer-events: none;
     }
 
     .echo-author {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-weight: 600;
       color: var(--pcl-blue);
     }
 
     .echo-author .avatar-icon {
       display: inline-flex;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: #d4e7ff;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--pcl-blue);
       font-weight: 700;
     }
@@ -189,13 +232,13 @@
       color: var(--pcl-blue);
       font-size: 11px;
       font-weight: 600;
-      padding: 2px 10px;
+      padding: 2px 9px;
       border-radius: 20px;
       border: 1px solid #d0e2fc;
       letter-spacing: 0.3px;
     }
 
-    /* 悬浮按钮组 */
+    /* ===== 右下角悬浮按钮组 ===== */
     .fab-group {
       position: fixed;
       right: 24px;
@@ -233,7 +276,13 @@
       100% { box-shadow: 0 0 0 0 rgba(67, 233, 123, 0); }
     }
 
-    /* ====== 提交面板 ====== */
+    @keyframes pulse-blue {
+      0% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(79, 172, 254, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0); }
+    }
+
+    /* ===== 提交面板 ===== */
     .modal-mask {
       position: fixed;
       inset: 0;
@@ -280,6 +329,14 @@
       color: var(--pcl-text-dim);
       margin-bottom: 18px;
       line-height: 1.6;
+    }
+    .modal .modal-desc code {
+      background: #e3f2fd;
+      color: #1976d2;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: "Consolas", "Courier New", monospace;
     }
 
     .modal-close {
@@ -338,10 +395,7 @@
     }
     .form-group textarea { min-height: 90px; line-height: 1.6; }
 
-    .form-row {
-      display: flex;
-      gap: 12px;
-    }
+    .form-row { display: flex; gap: 12px; }
     .form-row .form-group { flex: 1; }
 
     .json-preview {
@@ -393,10 +447,7 @@
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(67, 233, 123, 0.45); }
     .btn-primary:active { transform: translateY(0) scale(0.98); }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
-    .btn-ghost {
-      background: #f0f4f8;
-      color: var(--pcl-text);
-    }
+    .btn-ghost { background: #f0f4f8; color: var(--pcl-text); }
     .btn-ghost:hover { background: #e3eaf2; }
 
     .copy-tip {
@@ -408,6 +459,14 @@
       border-left: 3px solid var(--pcl-blue);
       padding: 8px 12px;
       border-radius: 6px;
+    }
+    .copy-tip code {
+      background: #e3f2fd;
+      color: #1976d2;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: "Consolas", "Courier New", monospace;
     }
 
     .loading {
@@ -444,59 +503,86 @@
       100% { opacity: 1; transform: translateX(0) scale(1); }
     }
 
-    @keyframes pulse-blue {
-      0% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.7); }
-      70% { box-shadow: 0 0 0 15px rgba(79, 172, 254, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0); }
-    }
-
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #cbd5e0; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #a0aec0; }
 
     .empty-state {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
       text-align: center;
       color: var(--pcl-text-dim);
-      padding: 60px 20px;
+      padding: 40px 30px;
       background: var(--pcl-card);
+      backdrop-filter: blur(10px);
       border-radius: var(--pcl-radius);
       border: 2px dashed #dde7f0;
       font-size: 15px;
+      z-index: 20;
+      max-width: 90vw;
     }
 
     @media (max-width: 500px) {
-      body { padding: 30px 14px 70px; }
-      h1 { font-size: 28px; }
-      .echo-card { padding: 16px 18px; }
-      .echo-text { font-size: 15px; }
+      .top-bar { padding: 14px 14px 8px; }
+      h1 { font-size: 26px; }
+      .echo-card { width: calc(100vw - 24px); padding: 14px 16px; }
       .fab { width: 48px; height: 48px; font-size: 24px; }
       .modal { padding: 22px 18px 18px; }
       .form-row { flex-direction: column; gap: 0; }
       .modal-actions { flex-direction: column; }
     }
+
+    /* 尊重“减少动态效果”偏好：不飞，改为静态网格列表 */
+    @media (prefers-reduced-motion: reduce) {
+      .echo-stage {
+        position: static;
+        pointer-events: auto;
+        padding: 180px 16px 100px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        overflow: visible;
+        align-items: center;
+      }
+      .echo-card {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        width: 100%;
+        max-width: 560px;
+        cursor: default;
+      }
+      body { overflow: auto; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>
-        <span>🕳️</span>
-        回声洞
-        <span>🌊</span>
-      </h1>
-      <p class="subtitle">每一句回声，都值得被听见 · 一班专属</p>
-    </div>
-
-    <div class="notice-container" id="notice-container">
-      <div class="custom-notice" id="custom-notice">
-        正在连接回声洞，请稍候... (´･ω･`)
+  <!-- 顶部固定栏 -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="header">
+        <h1>
+          <span>🕳️</span>
+          回声洞
+          <span>🌊</span>
+        </h1>
+        <p class="subtitle">每一句回声，都值得被听见 · 一班专属</p>
+      </div>
+      <div class="notice-container" id="notice-container">
+        <div class="custom-notice" id="custom-notice">
+          正在连接回声洞，请稍候... (´･ω･`)
+        </div>
       </div>
     </div>
+  </div>
 
-    <div class="echo-list" id="echo-list">
-      <div class="loading">正在读取本地回声...</div>
-    </div>
+  <!-- 飞行舞台 -->
+  <div class="echo-stage" id="echo-stage">
+    <div class="loading" id="loading" style="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);">正在读取本地回声...</div>
   </div>
 
   <!-- 右下角悬浮按钮组 -->
@@ -511,7 +597,7 @@
       <button class="modal-close" id="modal-close" aria-label="关闭">✕</button>
       <h2 id="modal-title">✍️ 提交一条回声</h2>
       <p class="modal-desc">
-        填写内容后，点击下方按钮会跳转到 GitHub 新建文件页面，把自动生成的内容粘贴进去提交即可。管理员审核合并后，你的回声就会出现在这里啦。
+        填写内容后，点击下方按钮会复制 JSON 并跳转到 GitHub 编辑页面，把内容粘贴到 <code>echo.json</code> 数组里提交即可。管理员审核合并后，你的回声就会出现在这里啦。
       </p>
 
       <div class="form-group">
@@ -541,7 +627,7 @@
       </div>
 
       <div class="copy-tip">
-        💡 提示：如果只想本地测试，可以复制 JSON 片段手动粘贴到 <code>echo.json</code> 数组里，刷新页面即可看到。
+        💡 提示：先复制json再编辑到Github的 <code>echo.json</code> 数组里，记得加逗号，记得加逗号，记得加逗号，记得加逗号，记得加逗号，记得加逗号，记得加逗号，记得加逗号，记得加逗号。
       </div>
     </div>
   </div>
@@ -550,19 +636,20 @@
     (function() {
       // ===== 配置 =====
       const ECHO_FILE = "echo.json";
-
-      // GitHub 仓库信息（提交跳转用）
       const GITHUB_USER = "morcggy";
       const GITHUB_REPO = "tengsoar";
       const GITHUB_BRANCH = "main";
-      const GITHUB_FILE_PATH = "echo.json"; // 在仓库中的路径
+      const GITHUB_FILE_PATH = "website/echo.json";
 
-      const DEFAULT_NOTICE = "📢 欢迎来到回声洞！这里记录着一班的声音与趣事~";
+      const DEFAULT_NOTICE = "📢 欢迎来到回声洞！卡片会在页面里随机飞行，按住可以拖动哦~";
+      const SPEED_MIN = 0.15;   // 最小速度 px/帧（约 9px/s @60fps）
+      const SPEED_MAX = 0.45;   // 最大速度 px/帧（约 27px/s @60fps）
 
-      const echoList = document.getElementById('echo-list');
+      const stage = document.getElementById('echo-stage');
+      const loadingEl = document.getElementById('loading');
       const noticeContainer = document.getElementById('notice-container');
 
-      // 弹窗相关
+      // 弹窗元素
       const modalMask = document.getElementById('modal-mask');
       const fabSubmit = document.getElementById('fab-submit');
       const modalClose = document.getElementById('modal-close');
@@ -573,13 +660,19 @@
       const btnGoGithub = document.getElementById('btn-go-github');
       const btnCopy = document.getElementById('btn-copy');
 
-      // ===== 工具函数 =====
+      // 飞行卡片状态
+      const cards = [];          // { el, x, y, vx, vy, w, h }
+      let rafId = null;
+      let lastTime = performance.now();
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // ===== 工具 =====
       function renderNotice(text) {
-        noticeContainer.innerHTML = ''; 
+        noticeContainer.innerHTML = '';
         const div = document.createElement('div');
         div.className = 'custom-notice';
         div.textContent = text;
-        noticeContainer.appendChild(div); 
+        noticeContainer.appendChild(div);
       }
 
       function formatTime(timestamp) {
@@ -605,19 +698,233 @@
         }).replace(/'/g, '&#39;');
       }
 
-      // 获取当前时间字符串 "YYYY-MM-DD HH:mm"
       function nowString() {
         const d = new Date();
         const pad = n => String(n).padStart(2, '0');
         return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
       }
 
+      function rand(min, max) { return Math.random() * (max - min) + min; }
+
+      // ===== 边界计算（避开顶部固定栏和底部按钮） =====
+      function getBounds() {
+        const topBar = document.querySelector('.top-bar');
+        const topSafe = (topBar ? topBar.getBoundingClientRect().bottom : 0) + 10;
+        const bottomSafe = 20;
+        const sideSafe = 8;
+        return {
+          minX: sideSafe,
+          maxX: Math.max(sideSafe, window.innerWidth - sideSafe),
+          minY: Math.max(topSafe, 10),
+          maxY: Math.max(topSafe + 50, window.innerHeight - bottomSafe)
+        };
+      }
+
+      // ===== 创建飞行卡片 =====
+      function createCardElement(item, index) {
+        const el = document.createElement('div');
+        el.className = 'echo-card';
+        const authorInitial = (item.author || '匿').charAt(0).toUpperCase();
+        el.innerHTML = `
+          <div class="echo-content">
+            <div class="echo-text">${escapeHTML(item.text)}</div>
+            <div class="echo-meta">
+              <span class="echo-author">
+                <span class="avatar-icon">${escapeHTML(authorInitial)}</span>
+                ${escapeHTML(item.author)}
+              </span>
+              ${item.time ? `<span class="echo-time">🕒 ${escapeHTML(formatTime(item.time))}</span>` : ''}
+              ${item.tag ? `<span class="echo-tag"># ${escapeHTML(item.tag)}</span>` : ''}
+            </div>
+          </div>
+        `;
+        el.style.opacity = '0';
+        stage.appendChild(el);
+
+        // 读取尺寸
+        const rect = el.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+
+        const bounds = getBounds();
+        const maxX = Math.max(bounds.minX, bounds.maxX - w);
+        const maxY = Math.max(bounds.minY, bounds.maxY - h);
+
+        // 随机初始位置
+        const x = rand(bounds.minX, maxX);
+        const y = rand(bounds.minY, maxY);
+
+        // 随机方向 + 随机慢速
+        const angle = Math.random() * Math.PI * 2;
+        const speed = rand(SPEED_MIN, SPEED_MAX);
+        const vx = Math.cos(angle) * speed;
+        const vy = Math.sin(angle) * speed;
+
+        el.style.transform = `translate(${x}px, ${y}px)`;
+        el.style.zIndex = String(10 + index);
+
+        // 淡入
+        requestAnimationFrame(() => {
+          el.classList.add('entered');
+        });
+
+        const cardData = { el, x, y, vx, vy, w, h, dragging: false, pointerId: null };
+        cards.push(cardData);
+
+        // 拖拽事件
+        attachDrag(el, cardData);
+
+        return cardData;
+      }
+
+      // ===== 拖拽逻辑 =====
+      function attachDrag(el, card) {
+        let offsetX = 0, offsetY = 0;
+        let startX = 0, startY = 0;
+        let moved = false;
+
+        function onPointerDown(e) {
+          // 只响应左键 / 触摸
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          e.preventDefault();
+          card.dragging = true;
+          card.pointerId = e.pointerId;
+          moved = false;
+
+          el.setPointerCapture(e.pointerId);
+          el.classList.add('dragging');
+          // 置顶
+          cards.forEach(c => { c.el.style.zIndex = String(10); });
+          el.style.zIndex = '999';
+
+          const rect = el.getBoundingClientRect();
+          startX = e.clientX;
+          startY = e.clientY;
+          offsetX = e.clientX - rect.left;
+          offsetY = e.clientY - rect.top;
+
+          // 更新逻辑坐标与位置一致
+          card.x = rect.left;
+          card.y = rect.top;
+          el.style.transform = `translate(${card.x}px, ${card.y}px)`;
+        }
+
+        function onPointerMove(e) {
+          if (!card.dragging || e.pointerId !== card.pointerId) return;
+          e.preventDefault();
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+
+          const bounds = getBounds();
+          let nx = e.clientX - offsetX;
+          let ny = e.clientY - offsetY;
+          // 限制在可视区域内
+          nx = Math.min(Math.max(nx, bounds.minX), Math.max(bounds.minX, bounds.maxX - card.w));
+          ny = Math.min(Math.max(ny, bounds.minY), Math.max(bounds.minY, bounds.maxY - card.h));
+
+          card.x = nx;
+          card.y = ny;
+          el.style.transform = `translate(${nx}px, ${ny}px)`;
+        }
+
+        function endDrag(e) {
+          if (!card.dragging) return;
+          if (e && e.pointerId !== card.pointerId) return;
+          card.dragging = false;
+          el.classList.remove('dragging');
+          try { el.releasePointerCapture(card.pointerId); } catch (_) {}
+          card.pointerId = null;
+
+          // 松手后给一个新的随机方向 + 慢速，继续飞
+          const angle = Math.random() * Math.PI * 2;
+          const speed = rand(SPEED_MIN, SPEED_MAX);
+          card.vx = Math.cos(angle) * speed;
+          card.vy = Math.sin(angle) * speed;
+
+          // 恢复层级（按创建顺序 + 简单堆叠）
+          cards.forEach((c, i) => { c.el.style.zIndex = String(10 + i); });
+        }
+
+        el.addEventListener('pointerdown', onPointerDown);
+        el.addEventListener('pointermove', onPointerMove);
+        el.addEventListener('pointerup', endDrag);
+        el.addEventListener('pointercancel', endDrag);
+        // 防止拖拽时选中文字
+        el.addEventListener('dragstart', e => e.preventDefault());
+      }
+
+      // ===== 飞行主循环 =====
+      function tick(now) {
+        const dt = Math.min(now - lastTime, 40); // 限制单帧步长，避免切后台回来跳太远
+        lastTime = now;
+
+        // 以 60fps 为基准的比例因子
+        const factor = dt / (1000 / 60);
+
+        const bounds = getBounds();
+
+        for (const card of cards) {
+          if (card.dragging) continue;
+
+          card.x += card.vx * factor;
+          card.y += card.vy * factor;
+
+          const maxX = Math.max(bounds.minX, bounds.maxX - card.w);
+          const maxY = Math.max(bounds.minY, bounds.maxY - card.h);
+
+          // 边缘反弹
+          if (card.x <= bounds.minX) {
+            card.x = bounds.minX;
+            card.vx = Math.abs(card.vx);
+          } else if (card.x >= maxX) {
+            card.x = maxX;
+            card.vx = -Math.abs(card.vx);
+          }
+
+          if (card.y <= bounds.minY) {
+            card.y = bounds.minY;
+            card.vy = Math.abs(card.vy);
+          } else if (card.y >= maxY) {
+            card.y = maxY;
+            card.vy = -Math.abs(card.vy);
+          }
+
+          card.el.style.transform = `translate(${card.x}px, ${card.y}px)`;
+        }
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      // ===== 窗口尺寸变化时重新约束 =====
+      function clampAllCards() {
+        const bounds = getBounds();
+        for (const card of cards) {
+          const maxX = Math.max(bounds.minX, bounds.maxX - card.w);
+          const maxY = Math.max(bounds.minY, bounds.maxY - card.h);
+          card.x = Math.min(Math.max(card.x, bounds.minX), maxX);
+          card.y = Math.min(Math.max(card.y, bounds.minY), maxY);
+          card.el.style.transform = `translate(${card.x}px, ${card.y}px)`;
+        }
+      }
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(clampAllCards, 120);
+      });
+
       // ===== 渲染回声 =====
       function renderEchoes(data) {
-        echoList.innerHTML = '';
+        // 清空舞台（保留 loading 已移除）
+        cards.length = 0;
+        stage.innerHTML = '';
 
         if (!Array.isArray(data) || data.length === 0) {
-          echoList.innerHTML = '<div class="empty-state">🫧 回声洞还静悄悄的，快来留下第一条回声吧~</div>';
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = '🫧 回声洞还静悄悄的，快来留下第一条回声吧~';
+          document.body.appendChild(empty);
           renderNotice(DEFAULT_NOTICE);
           return;
         }
@@ -635,44 +942,31 @@
         }).filter(item => item.text.trim() !== '');
 
         if (items.length === 0) {
-          echoList.innerHTML = '<div class="empty-state">🫧 回声洞还静悄悄的，快来留下第一条回声吧~</div>';
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = '🫧 回声洞还静悄悄的，快来留下第一条回声吧~';
+          document.body.appendChild(empty);
           renderNotice(DEFAULT_NOTICE);
           return;
         }
 
-        items.forEach((item, index) => {
-          const card = document.createElement('div');
-          card.className = 'echo-card';
-          card.style.animationDelay = `${index * 0.06}s`;
+        // 先创建元素（此时还没进入飞行循环，位置随机）
+        items.forEach((item, i) => createCardElement(item, i));
 
-          const authorInitial = (item.author || '匿').charAt(0).toUpperCase();
-          
-          card.innerHTML = `
-            <div class="echo-content">
-              <div class="echo-text">${escapeHTML(item.text)}</div>
-              <div class="echo-meta">
-                <span class="echo-author">
-                  <span class="avatar-icon">${escapeHTML(authorInitial)}</span>
-                  ${escapeHTML(item.author)}
-                </span>
-                ${item.time ? `<span class="echo-time">🕒 ${escapeHTML(formatTime(item.time))}</span>` : ''}
-                ${item.tag ? `<span class="echo-tag"># ${escapeHTML(item.tag)}</span>` : ''}
-              </div>
-            </div>
-          `;
-          echoList.appendChild(card);
-        });
+        // 减少动态效果时，不启动飞行
+        if (!reduceMotion) {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(tick);
+        }
 
-        renderNotice(`✨ 回声洞已收录 ${items.length} 条回声，慢慢读哦~`);
+        renderNotice(`✨ 回声洞已收录 ${items.length} 条回声，卡片在页面里随机飞行，按住卡片可以拖动哦~`);
       }
 
       function parseTextEchoes(text) {
         const lines = text.split(/\r?\n/).filter(line => line.trim() !== '');
         return lines.map(line => {
           const match = line.match(/^([^:：]+)[:：]\s*(.+)$/);
-          if (match) {
-            return { author: match[1].trim(), text: match[2].trim(), time: '', tag: '' };
-          }
+          if (match) return { author: match[1].trim(), text: match[2].trim(), time: '', tag: '' };
           return { text: line.trim(), author: '匿名', time: '', tag: '' };
         });
       }
@@ -685,7 +979,6 @@
 
           const rawText = await response.text();
           let data;
-
           try {
             data = JSON.parse(rawText);
           } catch (parseError) {
@@ -699,18 +992,18 @@
             else if (Array.isArray(data.items)) data = data.items;
             else data = [data];
           }
-
           if (!Array.isArray(data)) data = [];
-          renderEchoes(data);
 
+          renderEchoes(data);
         } catch (error) {
           console.error('获取回声失败:', error);
-          echoList.innerHTML = `
-            <div class="empty-state" style="border-color: #f5c6c6; color: #c62828;">
-              ⚠️ 回声获取失败<br>
-              <span style="font-size: 13px; opacity: 0.8;">${escapeHTML(error.message || '请确认 echo.json 是否已部署到同一目录')}</span>
-            </div>
-          `;
+          if (loadingEl) loadingEl.remove();
+          const box = document.createElement('div');
+          box.className = 'empty-state';
+          box.style.borderColor = '#f5c6c6';
+          box.style.color = '#c62828';
+          box.innerHTML = `⚠️ 回声获取失败<br><span style="font-size:13px;opacity:0.8;">${escapeHTML(error.message || '请确认 echo.json 是否已部署到同一目录')}</span>`;
+          document.body.appendChild(box);
           renderNotice("⚠️ 回声洞暂时无法连接，请检查 echo.json 是否已上传~");
         }
       }
@@ -721,8 +1014,7 @@
         if (!text) return null;
         const author = inputAuthor.value.trim() || '匿名';
         const tag = inputTag.value.trim();
-        const time = nowString();
-        const obj = { text, author, time };
+        const obj = { text, author, time: nowString() };
         if (tag) obj.tag = tag;
         return obj;
       }
@@ -734,7 +1026,6 @@
           btnGoGithub.disabled = true;
           return;
         }
-        // 高亮显示 JSON
         const jsonStr = JSON.stringify(obj, null, 2);
         const highlighted = jsonStr
           .replace(/&/g, '&amp;')
@@ -746,62 +1037,31 @@
         btnGoGithub.disabled = false;
       }
 
-      function openModal() {
-        modalMask.classList.add('open');
-        // 自动聚焦
-        setTimeout(() => inputText.focus(), 100);
+      function openModal() { modalMask.classList.add('open'); setTimeout(() => inputText.focus(), 100); }
+      function closeModal() { modalMask.classList.remove('open'); }
+      function buildGithubEditUrl() {
+        return `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/edit/${GITHUB_BRANCH}/${GITHUB_FILE_PATH}`;
       }
 
-      function closeModal() {
-        modalMask.classList.remove('open');
-      }
-
-      // 生成跳转到 GitHub 新建文件的 URL
-      function buildGithubNewFileUrl() {
-        const obj = buildEchoObject();
-        if (!obj) return null;
-
-        // GitHub 新建文件页面，带文件名和初始内容（初始内容为提示模板，让用户粘贴）
-        // 由于新建文件无法直接预填完整 JSON（会覆盖原文件），
-        // 我们跳转到编辑页并附带说明：让用户手动粘贴 JSON 片段到数组末尾
-        // 更稳妥的方案：跳转到仓库文件编辑页，用户手动编辑
-        const editUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/edit/${GITHUB_BRANCH}/${GITHUB_FILE_PATH}`;
-        return editUrl;
-      }
-
-      // 点击前往 GitHub
       btnGoGithub.addEventListener('click', () => {
         const obj = buildEchoObject();
         if (!obj) return;
-
-        // 复制 JSON 到剪贴板，方便用户粘贴
         const jsonStr = JSON.stringify(obj, null, 2);
         copyToClipboard(jsonStr).then(() => {
-          // 跳转到 GitHub 编辑页
-          const url = buildGithubNewFileUrl();
-          if (url) {
-            window.open(url, '_blank', 'noopener');
-            // 更新提示
-            renderNotice("📋 JSON 已复制到剪贴板！请在 GitHub 页面把内容粘贴到 echo.json 数组的末尾（注意逗号）。");
-          }
+          window.open(buildGithubEditUrl(), '_blank', 'noopener');
+          renderNotice("📋 JSON 已复制！请在 GitHub 页面把内容粘贴到 echo.json 数组末尾（记得加逗号！）。");
         }).catch(() => {
-          // 复制失败也跳转
-          const url = buildGithubNewFileUrl();
-          if (url) window.open(url, '_blank', 'noopener');
+          window.open(buildGithubEditUrl(), '_blank', 'noopener');
           renderNotice("⚠️ 复制失败，请手动复制预览框中的 JSON 并粘贴到 GitHub。");
         });
       });
 
-      // 复制按钮
       btnCopy.addEventListener('click', () => {
         const obj = buildEchoObject();
-        if (!obj) {
-          renderNotice("⚠️ 请先填写回声内容~");
-          return;
-        }
+        if (!obj) { renderNotice("⚠️ 请先填写回声内容~"); return; }
         const jsonStr = JSON.stringify(obj, null, 2);
         copyToClipboard(jsonStr).then(() => {
-          renderNotice("📋 JSON 已复制！可以粘贴到 echo.json 数组里了。");
+          renderNotice("📋 JSON 已复制！可以粘贴到 echo.json 数组里了（记得加逗号！）。");
           btnCopy.textContent = '✅ 已复制';
           setTimeout(() => { btnCopy.textContent = '📋 复制 JSON'; }, 1500);
         }).catch(() => {
@@ -809,12 +1069,10 @@
         });
       });
 
-      // 剪贴板工具（兼容非 HTTPS 本地环境）
       function copyToClipboard(text) {
         if (navigator.clipboard && window.isSecureContext) {
           return navigator.clipboard.writeText(text);
         }
-        // 降级方案
         return new Promise((resolve, reject) => {
           const ta = document.createElement('textarea');
           ta.value = text;
@@ -836,14 +1094,11 @@
       // 事件绑定
       fabSubmit.addEventListener('click', openModal);
       modalClose.addEventListener('click', closeModal);
-      modalMask.addEventListener('click', (e) => {
-        if (e.target === modalMask) closeModal();
-      });
+      modalMask.addEventListener('click', (e) => { if (e.target === modalMask) closeModal(); });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && modalMask.classList.contains('open')) closeModal();
       });
 
-      // 实时预览
       inputText.addEventListener('input', updatePreview);
       inputAuthor.addEventListener('input', updatePreview);
       inputTag.addEventListener('input', updatePreview);

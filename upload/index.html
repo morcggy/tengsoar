@@ -91,15 +91,14 @@
     .tab-btn:hover { color: var(--pcl-blue); }
     .tab-btn.active { background: #fff; color: var(--pcl-blue); box-shadow: 0 2px 8px rgba(27,141,242,0.15); }
 
-    /* 💡 提示框容器（新增的容器，用来包裹动态生成的提示框） */
+    /* 提示框容器 */
     .notice-container {
       width: 100%;
       margin-bottom: 20px;
-      /* 预留最小高度防止布局抖动 */
       min-height: 46px; 
     }
 
-    /* 提示框本体（使用卡片一样的入场动画） */
+    /* 提示框本体 */
     .custom-notice {
       width: 100%;
       background: rgba(27, 141, 242, 0.05);
@@ -109,7 +108,6 @@
       font-size: 14px;
       color: var(--pcl-text);
       line-height: 1.6;
-      /* 套用卡片的弹入动画 */
       animation: pclCardEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
@@ -194,9 +192,8 @@
       <button class="tab-btn active" data-cat="all">全部资源</button>
     </div>
 
-    <!-- 💡 提示框容器（内容将由 JS 动态渲染） -->
+    <!-- 提示框容器 -->
     <div class="notice-container" id="notice-container">
-      <!-- 初始提示框，加载时会自动播放动画 -->
       <div class="custom-notice" id="custom-notice">
         努力加载中， (゜-゜)つロ 干杯~
       </div>
@@ -204,7 +201,7 @@
 
     <!-- 资源列表 -->
     <div class="card-list" id="card-list">
-      <div class="loading">正在从Github拉取最新班级资源ing...</div>
+      <div class="loading">正在从 Github 拉取最新班级资源 ing...</div>
     </div>
   </div>
 
@@ -220,7 +217,7 @@
     const BRANCH = "main"; 
     const CF_DOMAIN = "tengx.pages.dev"; 
     
-    // 科目配置
+    // 科目配置（生草文案已录入）
     const SUBJECTS = [
       { id: 'chinese', name: '语文', keywords: ['语', 'chinese', 'ch'], color: 'badge-red', notice: "📖 语文：故事开始，你的语文课还剩20%" },
       { id: 'math', name: '数学', keywords: ['数', 'math', 'ma'], color: 'badge-green', notice: "📐 数学：这是显然的" },
@@ -239,7 +236,16 @@
     const cardList = document.getElementById('card-list');
     const tabsContainer = document.getElementById('tabs-container');
     const searchInput = document.getElementById('search-input');
-    const noticeContainer = document.getElementById('notice-container'); // 获取容器
+    const noticeContainer = document.getElementById('notice-container');
+
+    // 渲染提示框（通过销毁重建触发入场动画）
+    function renderNotice(text) {
+      noticeContainer.innerHTML = ''; 
+      const div = document.createElement('div');
+      div.className = 'custom-notice';
+      div.textContent = text;
+      noticeContainer.appendChild(div); 
+    }
 
     async function fetchFiles() {
       try {
@@ -260,7 +266,7 @@
             let subject = SUBJECTS.find(s => s.keywords.some(k => nameWithoutExt.toLowerCase().includes(k)));
             
             return {
-              name: originalName,
+              name: originalName, // 保留后缀
               rawName: file.name,
               downloadUrl: `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}@${BRANCH}/files/${file.name}`,
               subjectId: subject ? subject.id : 'other',
@@ -287,9 +293,13 @@
           }
         });
 
+        // 💡 数据加载成功，立刻把提示框刷新为欢迎语
+        renderNotice(DEFAULT_NOTICE);
         renderCards();
+
       } catch (error) {
         cardList.innerHTML = `<div class="loading" style="color:#c62828">获取失败：${error.message}</div>`;
+        renderNotice("⚠️ 数据加载失败了，请检查网络或稍后再试~"); 
       }
     }
 
@@ -349,15 +359,6 @@
       });
     }
 
-    // 渲染提示框（通过销毁重建来触发入场动画）
-    function renderNotice(text) {
-      noticeContainer.innerHTML = ''; // 清空
-      const div = document.createElement('div');
-      div.className = 'custom-notice';
-      div.textContent = text;
-      noticeContainer.appendChild(div); // 重新塞入，触发动画
-    }
-
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value.trim();
       renderCards();
@@ -369,7 +370,6 @@
         e.target.classList.add('active');
         currentCategory = e.target.dataset.cat;
         
-        // 💡 核心：调用 renderNotice 重建提示框，完美复用动画
         const selectedSubject = SUBJECTS.find(s => s.id === currentCategory);
         const newText = selectedSubject ? selectedSubject.notice : DEFAULT_NOTICE;
         renderNotice(newText);
