@@ -90,7 +90,6 @@
       flex-direction: column;
       gap: 22px;
       min-height: 200px;
-      /* 给漂浮留出空间，避免旋转/位移被裁切 */
       padding: 10px 8px;
     }
 
@@ -105,7 +104,6 @@
       padding: 20px 22px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 8px rgba(0, 0, 0, 0.02);
       position: relative;
-      /* 漂浮动画：每个卡片通过内联变量控制不同参数 */
       animation-name: floatAround;
       animation-timing-function: ease-in-out;
       animation-iteration-count: infinite;
@@ -114,9 +112,6 @@
       transition: box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
     }
 
-    /* 每张卡片的漂浮参数由 JS 内联设置：--float-x / --float-y / --float-r / --float-dur / --float-delay */
-
-    /* 悬停时暂停漂浮，上浮高亮，方便阅读 */
     .echo-card:hover {
       animation-play-state: paused;
       transform: translateY(-6px) scale(1.015) rotate(0deg) !important;
@@ -306,6 +301,14 @@
       margin-bottom: 18px;
       line-height: 1.6;
     }
+    .modal .modal-desc code {
+      background: #e3f2fd;
+      color: #1976d2;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: "Consolas", "Courier New", monospace;
+    }
 
     .modal-close {
       position: absolute;
@@ -363,10 +366,7 @@
     }
     .form-group textarea { min-height: 90px; line-height: 1.6; }
 
-    .form-row {
-      display: flex;
-      gap: 12px;
-    }
+    .form-row { display: flex; gap: 12px; }
     .form-row .form-group { flex: 1; }
 
     .json-preview {
@@ -418,10 +418,7 @@
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(67, 233, 123, 0.45); }
     .btn-primary:active { transform: translateY(0) scale(0.98); }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
-    .btn-ghost {
-      background: #f0f4f8;
-      color: var(--pcl-text);
-    }
+    .btn-ghost { background: #f0f4f8; color: var(--pcl-text); }
     .btn-ghost:hover { background: #e3eaf2; }
 
     .copy-tip {
@@ -507,17 +504,13 @@
       .modal { padding: 22px 18px 18px; }
       .form-row { flex-direction: column; gap: 0; }
       .modal-actions { flex-direction: column; }
-      /* 移动端减弱漂浮幅度，避免晕眩 */
       .echo-card {
         animation-duration: calc(var(--float-dur, 6s) * 1.6) !important;
       }
     }
 
-    /* 尊重用户的“减少动态效果”偏好 */
     @media (prefers-reduced-motion: reduce) {
-      .echo-card {
-        animation: none !important;
-      }
+      .echo-card { animation: none !important; }
     }
   </style>
 </head>
@@ -539,7 +532,7 @@
     </div>
 
     <div class="echo-list" id="echo-list">
-      <div class="loading">正在读取本地回声...</div>
+      <div class="loading">正在从 GitHub 读取回声...</div>
     </div>
   </div>
 
@@ -593,20 +586,20 @@
   <script>
     (function() {
       // ===== 配置 =====
-      const ECHO_FILE = "echo.json"; // 相对路径，与 echo.html 同目录
-
-      // GitHub 仓库信息（提交跳转用）
       const GITHUB_USER = "morcggy";
       const GITHUB_REPO = "tengsoar";
       const GITHUB_BRANCH = "main";
-      const GITHUB_FILE_PATH = "website/echo.json"; // ← 仓库中的实际路径
+      const GITHUB_FILE_PATH = "website/echo.json";
+
+      // 读取地址：GitHub raw 优先，jsDelivr 备用
+      const RAW_URL = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${GITHUB_FILE_PATH}`;
+      const CDN_URL = `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}@${GITHUB_BRANCH}/${GITHUB_FILE_PATH}`;
 
       const DEFAULT_NOTICE = "📢 欢迎来到回声洞！这里记录着一班的声音与趣事~";
 
       const echoList = document.getElementById('echo-list');
       const noticeContainer = document.getElementById('notice-container');
 
-      // 弹窗相关
       const modalMask = document.getElementById('modal-mask');
       const fabSubmit = document.getElementById('fab-submit');
       const modalClose = document.getElementById('modal-close');
@@ -619,11 +612,11 @@
 
       // ===== 工具函数 =====
       function renderNotice(text) {
-        noticeContainer.innerHTML = ''; 
+        noticeContainer.innerHTML = '';
         const div = document.createElement('div');
         div.className = 'custom-notice';
         div.textContent = text;
-        noticeContainer.appendChild(div); 
+        noticeContainer.appendChild(div);
       }
 
       function formatTime(timestamp) {
@@ -655,14 +648,12 @@
         return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
       }
 
-      // 随机漂浮参数（每张卡片不同，营造“页面内飞”的感觉）
-      function randomFloatParams(index) {
-        // 水平漂移幅度 6~18px，垂直 8~22px，旋转 0.6~2.2deg
+      function randomFloatParams() {
         const x = (6 + Math.random() * 12) * (Math.random() < 0.5 ? -1 : 1);
         const y = -(8 + Math.random() * 14);
         const r = (0.6 + Math.random() * 1.6) * (Math.random() < 0.5 ? -1 : 1);
-        const dur = 5 + Math.random() * 4; // 5~9s
-        const delay = -(Math.random() * dur); // 负延迟让初始相位错开
+        const dur = 5 + Math.random() * 4;
+        const delay = -(Math.random() * dur);
         return {
           x: x.toFixed(1),
           y: y.toFixed(1),
@@ -704,26 +695,18 @@
           const card = document.createElement('div');
           card.className = 'echo-card';
 
-          // 入场动画延迟（短暂错开）
-          card.style.animationDelay = `${index * 0.06}s`;
-          // 漂浮动画延迟用负值错开相位（注意：入场和漂浮是同一个 animation 属性冲突，
-          // 所以入场用单独的内联 animation，漂浮用 CSS 变量 + 另一个 animation）
-          // 解决：用 CSS 变量控制漂浮，入场用 ::before 或额外包裹？这里用两段式：
-          // 先让入场动画通过 animation 完成后，再切换到漂浮——改用 animation 列表：
-          // 简化方案：取消入场动画延迟，直接用漂浮动画；入场感由初始 opacity 过渡实现
           card.style.opacity = '0';
           card.style.transform = 'translateY(12px)';
 
-          const p = randomFloatParams(index);
+          const p = randomFloatParams();
           card.style.setProperty('--float-x', p.x + 'px');
           card.style.setProperty('--float-y', p.y + 'px');
           card.style.setProperty('--float-r', p.r + 'deg');
           card.style.setProperty('--float-dur', p.dur + 's');
-          // 漂浮动画
           card.style.animation = `floatAround ${p.dur}s ease-in-out ${p.delay}s infinite alternate`;
 
           const authorInitial = (item.author || '匿').charAt(0).toUpperCase();
-          
+
           card.innerHTML = `
             <div class="echo-content">
               <div class="echo-text">${escapeHTML(item.text)}</div>
@@ -739,16 +722,12 @@
           `;
           echoList.appendChild(card);
 
-          // 入场过渡：下一帧淡入并归位，然后交给漂浮动画
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
               card.style.transition = 'opacity 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
               card.style.opacity = '1';
               card.style.transform = 'translateY(0)';
-              // 过渡结束后清掉 transition，避免影响 hover 和漂浮
-              setTimeout(() => {
-                card.style.transition = '';
-              }, 550);
+              setTimeout(() => { card.style.transition = ''; }, 550);
             });
           });
         });
@@ -767,42 +746,50 @@
         });
       }
 
+      async function fetchFrom(url) {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status} ${response.statusText}`);
+        return response.text();
+      }
+
       async function fetchEchoes() {
+        let rawText;
         try {
-          const url = `${ECHO_FILE}?t=${Date.now()}`;
-          const response = await fetch(url, { cache: 'no-store' });
-          if (!response.ok) throw new Error(`HTTP ${response.status} ${response.statusText}`);
-
-          const rawText = await response.text();
-          let data;
-
+          rawText = await fetchFrom(`${RAW_URL}?t=${Date.now()}`);
+        } catch (e1) {
+          console.warn('GitHub raw 请求失败，尝试 jsDelivr...', e1);
           try {
-            data = JSON.parse(rawText);
-          } catch (parseError) {
-            console.warn('JSON 解析失败，尝试按文本格式解析', parseError);
-            data = parseTextEchoes(rawText);
+            rawText = await fetchFrom(`${CDN_URL}?t=${Date.now()}`);
+          } catch (e2) {
+            console.error('获取回声失败:', e2);
+            echoList.innerHTML = `
+              <div class="empty-state" style="border-color: #f5c6c6; color: #c62828;">
+                ⚠️ 回声获取失败<br>
+                <span style="font-size: 13px; opacity: 0.8;">${escapeHTML(e2.message || '请检查网络或仓库文件是否存在')}</span>
+              </div>
+            `;
+            renderNotice("⚠️ 回声洞暂时无法连接 GitHub，请稍后再试~");
+            return;
           }
-
-          if (data && typeof data === 'object' && !Array.isArray(data)) {
-            if (Array.isArray(data.echoes)) data = data.echoes;
-            else if (Array.isArray(data.data)) data = data.data;
-            else if (Array.isArray(data.items)) data = data.items;
-            else data = [data];
-          }
-
-          if (!Array.isArray(data)) data = [];
-          renderEchoes(data);
-
-        } catch (error) {
-          console.error('获取回声失败:', error);
-          echoList.innerHTML = `
-            <div class="empty-state" style="border-color: #f5c6c6; color: #c62828;">
-              ⚠️ 回声获取失败<br>
-              <span style="font-size: 13px; opacity: 0.8;">${escapeHTML(error.message || '请确认 echo.json 是否已部署到同一目录')}</span>
-            </div>
-          `;
-          renderNotice("⚠️ 回声洞暂时无法连接，请检查 echo.json 是否已上传~");
         }
+
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseError) {
+          console.warn('JSON 解析失败，尝试按文本格式解析', parseError);
+          data = parseTextEchoes(rawText);
+        }
+
+        if (data && typeof data === 'object' && !Array.isArray(data)) {
+          if (Array.isArray(data.echoes)) data = data.echoes;
+          else if (Array.isArray(data.data)) data = data.data;
+          else if (Array.isArray(data.items)) data = data.items;
+          else data = [data];
+        }
+
+        if (!Array.isArray(data)) data = [];
+        renderEchoes(data);
       }
 
       // ===== 提交弹窗逻辑 =====
