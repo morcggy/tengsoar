@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 确保移动端不会因为屏幕比例而乱缩放 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>CZYZ腾骧一班非官方主页</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,6 +31,7 @@
       padding: 60px 20px 80px;
       overflow-x: hidden;
       position: relative;
+      -webkit-tap-highlight-color: transparent; 
     }
 
     .container {
@@ -68,6 +70,7 @@
       background: var(--pcl-card); backdrop-filter: blur(10px);
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); outline: none;
       transition: all 0.3s ease;
+      -webkit-appearance: none; 
     }
     .search-wrap input:focus { border-color: var(--pcl-blue); background: #fff; transform: translateY(-2px); }
     .search-wrap::before {
@@ -173,6 +176,31 @@
     @keyframes pclCardEnter { 0% { opacity: 0; transform: translateX(-20px) scale(0.95); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
     @keyframes pulse-orange { 0% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(255, 126, 95, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0); } }
     @keyframes pulse-blue { 0% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(79, 172, 254, 0); } 100% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0); } }
+
+    /* ==================================================== */
+    /* 💡 移动端与平板专属适配 (屏幕宽度小于 600px 时生效) */
+    /* ==================================================== */
+    @media (max-width: 600px) {
+      body { padding: 30px 15px 60px; }
+      
+      h1 { font-size: 26px; }
+      .subtitle { font-size: 12px; }
+      
+      .search-wrap input { padding: 14px 20px 14px 44px; font-size: 15px; }
+      .search-wrap::before { left: 14px; font-size: 16px; }
+
+      .tabs { width: 100%; justify-content: space-between; padding: 4px; }
+      .tab-btn { padding: 6px 10px; font-size: 13px; flex: 1; text-align: center; }
+
+      .card { padding: 14px 16px; gap: 10px; }
+      .card-text h2 { font-size: 15px; flex-wrap: wrap; line-height: 1.4; }
+      .card-text p { font-size: 12px; }
+      
+      .arrow { width: 28px; height: 28px; font-size: 14px; }
+
+      .fab-group { right: 16px; bottom: 16px; gap: 12px; }
+      .fab { width: 48px; height: 48px; font-size: 24px; }
+    }
   </style>
 </head>
 <body>
@@ -217,10 +245,13 @@
     const BRANCH = "main"; 
     const CF_DOMAIN = "tengx.pages.dev"; 
     
-    // 科目配置（生草文案已录入）
+    // 超过这个大小(MB)的文件，不走 jsDelivr，直接走 gh-proxy 加速下载
+    const BIG_FILE_THRESHOLD_MB = 0; 
+
+    // 科目配置
     const SUBJECTS = [
       { id: 'chinese', name: '语文', keywords: ['语', 'chinese', 'ch'], color: 'badge-red', notice: "📖 语文：故事开始，你的语文课还剩20%" },
-      { id: 'math', name: '数学', keywords: ['数', 'math', 'ma','ms'], color: 'badge-green', notice: "📐 数学：这是显然的" },
+      { id: 'math', name: '数学', keywords: ['数', 'math', 'ma'], color: 'badge-green', notice: "📐 数学：这是显然的" },
       { id: 'english', name: '英语', keywords: ['英', 'english', 'en'], color: 'badge-blue', notice: "🌍 英语：我们有全死角的监控" },
       { id: 'physics', name: '物理', keywords: ['物', 'physics', 'ph'], color: 'badge-purple', notice: "🔭 物理：臭水平，歇国拉倒了" },
       { id: 'chemistry', name: '化学', keywords: ['化', 'chemistry', 'che'], color: 'badge-orange', notice: "🧪 化学：你同学说的就一定对吗" },
@@ -265,10 +296,20 @@
             const nameWithoutExt = originalName.replace(/\.[^/.]+$/, "");
             let subject = SUBJECTS.find(s => s.keywords.some(k => nameWithoutExt.toLowerCase().includes(k)));
             
+            // 获取文件大小并判断是否是大文件
+            const sizeMB = (file.size / 1024 / 1024).toFixed(1);
+            const isBigFile = file.size > BIG_FILE_THRESHOLD_MB * 1024 * 1024;
+            
+            // 原始 GitHub 链接
+            const rawGithubUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/blob/${BRANCH}/files/${file.name}`;
+            
             return {
-              name: originalName, // 保留后缀
+              name: originalName,
               rawName: file.name,
+              sizeMB: sizeMB,
+              isBigFile: isBigFile,
               downloadUrl: `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}@${BRANCH}/files/${file.name}`,
+              ghProxyUrl: `https://gh-proxy.com/${rawGithubUrl}`, // gh-proxy 加速链接
               subjectId: subject ? subject.id : 'other',
               subjectName: subject ? subject.name : '其他',
               colorClass: subject ? subject.color : 'badge-blue'
@@ -293,7 +334,6 @@
           }
         });
 
-        // 💡 数据加载成功，立刻把提示框刷新为欢迎语
         renderNotice(DEFAULT_NOTICE);
         renderCards();
 
@@ -324,30 +364,44 @@
         
         let fileType = "";
         let icon = "→";
+        let href = "";
 
-        if (file.rawName.endsWith('.html')) {
-          fileType = "点击阅读";
-          icon = "📖";
-          const cfUrl = `https://${CF_DOMAIN}/files/${file.rawName}`;
-          a.href = cfUrl;
-          a.target = '_blank';
-        } else if (file.rawName.endsWith('.pdf') || file.rawName.endsWith('.docx') || file.rawName.endsWith('.pptx')) {
-          fileType = "点击下载";
+        // ==========================================
+        // 💡 核心分流逻辑：根据大小决定走哪个通道
+        // ==========================================
+        if (file.isBigFile) {
+          // 🚨 大文件：强制走 gh-proxy 加速下载
+          fileType = `点击下载 (${file.sizeMB}MB)`;
           icon = "⬇";
-          a.href = file.downloadUrl;
-          a.setAttribute('download', file.rawName);
-        } else if (file.rawName.endsWith('.mp3')) {
-          fileType = "点击欣赏";
-          icon = "🎵";
-          a.href = file.downloadUrl;
+          href = file.ghProxyUrl;
           a.setAttribute('download', file.rawName);
         } else {
-          fileType = "点击下载";
-          icon = "⬇";
-          a.href = file.downloadUrl;
-          a.setAttribute('download', file.rawName);
+          // 🟢 小文件：走 jsDelivr / Cloudflare
+          if (file.rawName.endsWith('.html')) {
+            fileType = "点击阅读";
+            icon = "📖";
+            href = `https://${CF_DOMAIN}/files/${file.rawName}`;
+            a.target = '_blank';
+          } else if (file.rawName.endsWith('.pdf') || file.rawName.endsWith('.docx') || file.rawName.endsWith('.pptx')) {
+            fileType = `点击下载 (${file.sizeMB}MB)`;
+            icon = "⬇";
+            href = file.downloadUrl;
+            a.setAttribute('download', file.rawName);
+          } else if (file.rawName.endsWith('.mp3')) {
+            fileType = `点击欣赏 (${file.sizeMB}MB)`;
+            icon = "🎵";
+            href = file.downloadUrl;
+            a.setAttribute('download', file.rawName);
+          } else {
+            fileType = `点击下载 (${file.sizeMB}MB)`;
+            icon = "⬇";
+            href = file.downloadUrl;
+            a.setAttribute('download', file.rawName);
+          }
         }
 
+        a.href = href;
+        
         a.innerHTML = `
           <div class="card-text">
             <h2>${file.name} <span class="badge ${file.colorClass}">${file.subjectName}</span></h2>

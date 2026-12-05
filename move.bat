@@ -5,15 +5,17 @@ setlocal enabledelayedexpansion
 set "SRC_FILES=%~dp0files"
 set "SRC_WEBSITE=%~dp0website"
 set "DST=%~dp0upload"
+set "DST_FILES=%~dp0upload\files"
 set "MAXSIZE=26214400"
 
 if not exist "%DST%" mkdir "%DST%"
+if not exist "%DST_FILES%" mkdir "%DST_FILES%"
 
-rem 1. 复制 files 下的 html 到 upload（仅 <25MB，覆盖）
+rem 1. 复制 files 下的 html 到 upload\files（仅 <25MB，覆盖）
 if exist "%SRC_FILES%" (
     for %%F in ("%SRC_FILES%\*.html") do (
         if %%~zF LSS %MAXSIZE% (
-            copy /Y "%%F" "%DST%\" >nul
+            copy /Y "%%F" "%DST_FILES%\" >nul
             echo [复制] %%~nxF  ^(%%~zF 字节^)
         ) else (
             echo [跳过] %%~nxF  ^(%%~zF 字节，超过 25MB^)
