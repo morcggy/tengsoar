@@ -20,7 +20,7 @@ if %errorlevel% neq 0 (
     echo [远程] 未检测到 origin，正在绑定...
     git remote add origin https://github.com/morcggy/tengsoar.git
 ) else (
-    echo [远程] origin 已配置。
+    echo [远程] origin 已配置
 )
 
 :: 3. 先拉取远程最新内容并合并
@@ -30,7 +30,7 @@ git fetch origin
 git merge origin/main --no-edit
 if %errorlevel% neq 0 (
     echo.
-    echo [警告] 合并出现冲突，请手动解决冲突后重新运行本脚本。
+    echo [警告] 合并出现冲突，请手动解决冲突后重新运行本脚本
     echo 冲突文件列表：
     git diff --name-only --diff-filter=U
     pause
