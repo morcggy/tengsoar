@@ -2,7 +2,6 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <!-- 确保移动端不会因为屏幕比例而乱缩放 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>CZYZ腾骧一班非官方主页</title>
   <style>
@@ -61,21 +60,54 @@
 
     /* 搜索框 */
     .search-wrap {
-      position: relative; width: 100%; margin-bottom: 24px;
+      position: relative; 
+      width: 100%; 
+      margin-bottom: 24px;
       animation: pclEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
     }
+
     .search-wrap input {
-      width: 100%; padding: 16px 24px 16px 52px; font-size: 16px;
-      border: 2px solid transparent; border-radius: var(--pcl-radius);
-      background: var(--pcl-card); backdrop-filter: blur(10px);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); outline: none;
+      width: 100%; 
+      padding: 16px 24px 16px 52px; 
+      font-size: 16px;
+      border: 2px solid transparent; 
+      border-radius: var(--pcl-radius);
+      background: var(--pcl-card); 
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); 
+      outline: none;
       transition: all 0.3s ease;
       -webkit-appearance: none; 
+      /* 💡 相对定位，确保它有自己的层级 */
+      position: relative;
+      z-index: 1; 
     }
-    .search-wrap input:focus { border-color: var(--pcl-blue); background: #fff; transform: translateY(-2px); }
+    
+    .search-wrap input:focus { 
+      border-color: var(--pcl-blue); 
+      background: #fff; 
+      transform: translateY(-2px); 
+    }
+
     .search-wrap::before {
-      content: "🔍"; position: absolute; left: 18px; top: 50%;
-      transform: translateY(-50%); font-size: 18px; opacity: 0.4;
+      content: "🔎"; 
+      position: absolute; 
+      left: 18px; 
+      top: 50%; 
+      transform: translateY(-50%); 
+      font-size: 18px; 
+      opacity: 0.5; /* 稍微加深一点点，更明显 */
+      
+      /* 💡 核心修复：把放大镜的层级提到 input 之上 */
+      z-index: 2; 
+      pointer-events: none; /* 穿透点击，不影响输入 */
+      
+      transition: all 0.3s ease;
+    }
+
+    /* 聚焦时放大镜跟着上移 */
+    .search-wrap:has(input:focus)::before {
+      transform: translateY(calc(-50% - 2px));
     }
 
     /* 分类栏 */
@@ -94,24 +126,12 @@
     .tab-btn:hover { color: var(--pcl-blue); }
     .tab-btn.active { background: #fff; color: var(--pcl-blue); box-shadow: 0 2px 8px rgba(27,141,242,0.15); }
 
-    /* 提示框容器 */
-    .notice-container {
-      width: 100%;
-      margin-bottom: 20px;
-      min-height: 46px; 
-    }
-
-    /* 提示框本体 */
+    /* 提示框 */
+    .notice-container { width: 100%; margin-bottom: 20px; min-height: 46px; }
     .custom-notice {
-      width: 100%;
-      background: rgba(27, 141, 242, 0.05);
-      border-left: 4px solid var(--pcl-blue);
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 14px;
-      color: var(--pcl-text);
-      line-height: 1.6;
-      animation: pclCardEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      width: 100%; background: rgba(27, 141, 242, 0.05); border-left: 4px solid var(--pcl-blue);
+      border-radius: 8px; padding: 12px 16px; font-size: 14px; color: var(--pcl-text);
+      line-height: 1.6; animation: pclCardEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
     /* 卡片列表 */
@@ -125,16 +145,44 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
       transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
       animation: pclCardEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      overflow: hidden;
     }
     .card:hover { transform: translateY(-4px) scale(1.015); border-color: var(--pcl-blue); background: #fff; }
     .card:active { transform: translateY(0) scale(0.98); transition: all 0.1s ease; }
 
-    .card-text { display: flex; flex-direction: column; gap: 6px; }
-    .card-text h2 { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-    .card-text p { font-size: 13px; color: var(--pcl-text-dim); }
+    .card-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+    
+    /* 标题与标签布局 */
+    .title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
 
-    /* 动态标签颜色 */
-    .badge { font-size: 12px; padding: 3px 10px; border-radius: 8px; font-weight: 600; }
+    /* 文本滚动容器 */
+    .title-scroll-box {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-text h2 { 
+      font-size: 18px; 
+      font-weight: 700; 
+      white-space: nowrap; 
+      display: inline-block;
+      margin: 0;
+      color: var(--card-title-color, var(--pcl-text));
+      /* 给文字左右加上一点内边距，看起来不那么拥挤 */
+      padding-right: 16px; 
+    }
+
+    /* 标签 */
+    .badge { 
+      font-size: 12px; padding: 3px 10px; border-radius: 8px; font-weight: 600; 
+      flex-shrink: 0;
+    }
     .badge-blue { background: #e3f2fd; color: #1976d2; border: 1px solid #bbdefb; }
     .badge-purple { background: #f3e5f5; color: #8e24aa; border: 1px solid #e1bee7; }
     .badge-green { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
@@ -142,62 +190,48 @@
     .badge-red { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
     .badge-teal { background: #e0f2f1; color: #00695c; border: 1px solid #b2dfdb; }
 
+    .card-text p { font-size: 13px; color: var(--pcl-text-dim); }
+
     .arrow {
       display: flex; align-items: center; justify-content: center;
       width: 32px; height: 32px; border-radius: 50%; background: #f0f4f8;
-      color: #b0bec5; transition: all 0.3s;
+      color: #b0bec5; transition: all 0.3s; flex-shrink: 0; margin-left: 10px;
     }
     .card:hover .arrow { background: var(--pcl-blue); color: #fff; transform: translateX(4px); }
 
     /* 右下角悬浮按钮组 */
-    .fab-group {
-      position: fixed; right: 24px; bottom: 24px;
-      display: flex; flex-direction: column; gap: 16px; z-index: 100;
-    }
-    
+    .fab-group { position: fixed; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 16px; z-index: 100; }
     .fab {
-      width: 56px; height: 56px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 28px; cursor: pointer; text-decoration: none;
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 28px; cursor: pointer; text-decoration: none; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
     }
-    
     .fab-echo { background: linear-gradient(135deg, #4facfe, #00f2fe); animation: pulse-blue 2s infinite; }
     .fab-echo:hover { transform: scale(1.15) rotate(-10deg); }
     .fab-egg { background: linear-gradient(135deg, #ff7e5f, #feb47b); animation: pulse-orange 2s infinite; }
     .fab-egg:hover { transform: scale(1.15) rotate(10deg); }
     .fab:active { transform: scale(0.9); }
 
-    /* 加载动画 */
+    /* 加载与动画 */
     .loading { text-align: center; color: var(--pcl-blue); padding: 40px; font-weight: 600; }
-
     @keyframes pclEnter { 0% { opacity: 0; transform: translateY(30px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes pclCardEnter { 0% { opacity: 0; transform: translateX(-20px) scale(0.95); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
     @keyframes pulse-orange { 0% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(255, 126, 95, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0); } }
     @keyframes pulse-blue { 0% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(79, 172, 254, 0); } 100% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0); } }
 
-    /* ==================================================== */
-    /* 💡 移动端与平板专属适配 (屏幕宽度小于 600px 时生效) */
-    /* ==================================================== */
+    /* 移动端适配 */
     @media (max-width: 600px) {
       body { padding: 30px 15px 60px; }
-      
       h1 { font-size: 26px; }
       .subtitle { font-size: 12px; }
-      
       .search-wrap input { padding: 14px 20px 14px 44px; font-size: 15px; }
       .search-wrap::before { left: 14px; font-size: 16px; }
-
       .tabs { width: 100%; justify-content: space-between; padding: 4px; }
       .tab-btn { padding: 6px 10px; font-size: 13px; flex: 1; text-align: center; }
-
       .card { padding: 14px 16px; gap: 10px; }
-      .card-text h2 { font-size: 15px; flex-wrap: wrap; line-height: 1.4; }
+      .card-text h2 { font-size: 15px; }
       .card-text p { font-size: 12px; }
-      
       .arrow { width: 28px; height: 28px; font-size: 14px; }
-
       .fab-group { right: 16px; bottom: 16px; gap: 12px; }
       .fab { width: 48px; height: 48px; font-size: 24px; }
     }
@@ -210,30 +244,23 @@
       <p class="subtitle">班级资源自动同步 · 快乐学习每一天</p>
     </div>
 
-    <!-- 搜索框 -->
     <div class="search-wrap">
-      <input type="text" id="search-input" placeholder="搜索你要的科目或课件（如：数学、U4、试卷）...">
+      <input type="text" id="search-input" placeholder="搜索你要的科目或课件...">
     </div>
 
-    <!-- 动态分类栏 -->
     <div class="tabs" id="tabs-container">
       <button class="tab-btn active" data-cat="all">全部资源</button>
     </div>
 
-    <!-- 提示框容器 -->
     <div class="notice-container" id="notice-container">
-      <div class="custom-notice" id="custom-notice">
-        努力加载中， (゜-゜)つロ 干杯~
-      </div>
+      <div class="custom-notice" id="custom-notice">努力加载中， (゜-゜)つロ 干杯~</div>
     </div>
 
-    <!-- 资源列表 -->
     <div class="card-list" id="card-list">
       <div class="loading">正在从 Github 拉取最新班级资源 ing...</div>
     </div>
   </div>
 
-  <!-- 右下角悬浮按钮组 -->
   <div class="fab-group">
     <a href="echo.html" class="fab fab-echo" title="回声洞">🕳️</a>
     <a href="https://spinningrat.online/" target="_blank" class="fab fab-egg" title="千万不要点！">🎁</a>
@@ -244,22 +271,18 @@
     const GITHUB_REPO = "tengsoar"; 
     const BRANCH = "main"; 
     const CF_DOMAIN = "tengx.pages.dev"; 
-    
-    // 超过这个大小(MB)的文件，不走 jsDelivr，直接走 gh-proxy 加速下载
-    const BIG_FILE_THRESHOLD_MB = 0; 
+    const BIG_FILE_THRESHOLD_MB = 20; 
 
-    // 科目配置
     const SUBJECTS = [
-      { id: 'chinese', name: '语文', keywords: ['语', 'chinese', 'ch'], color: 'badge-red', notice: "📖 语文：故事开始，你的语文课还剩20%" },
-      { id: 'math', name: '数学', keywords: ['数', 'math', 'ma'], color: 'badge-green', notice: "📐 数学：这是显然的" },
-      { id: 'english', name: '英语', keywords: ['英', 'english', 'en'], color: 'badge-blue', notice: "🌍 英语：我们有全死角的监控" },
-      { id: 'physics', name: '物理', keywords: ['物', 'physics', 'ph'], color: 'badge-purple', notice: "🔭 物理：臭水平，歇国拉倒了" },
-      { id: 'chemistry', name: '化学', keywords: ['化', 'chemistry', 'che'], color: 'badge-orange', notice: "🧪 化学：你同学说的就一定对吗" },
-      { id: 'biology', name: '生物', keywords: ['生', 'biology', 'bi'], color: 'badge-teal', notice: "🌿 生物：emm , 开发者目前还没想到" }
+      { id: 'chinese', name: '语文', keywords: ['yw', '语文', 'chinese'], color: 'badge-red', titleColor: '#c62828', notice: "📖 语文：故事开始，你的语文课还剩20%" },
+      { id: 'math', name: '数学', keywords: ['sx', '数学', 'math'], color: 'badge-green', titleColor: '#2e7d32', notice: "📐 数学：这是显然的" },
+      { id: 'english', name: '英语', keywords: ['yy', '英语', 'english'], color: 'badge-blue', titleColor: '#1976d2', notice: "🌍 英语：我们有全死角的监控" },
+      { id: 'physics', name: '物理', keywords: ['wl', '物理', 'physics'], color: 'badge-purple', titleColor: '#8e24aa', notice: "🔭 物理：臭水平，歇国拉倒了" },
+      { id: 'chemistry', name: '化学', keywords: ['hx', '化学', 'chemistry'], color: 'badge-orange', titleColor: '#e65100', notice: "🧪 化学：你同学说的就一定对吗" },
+      { id: 'biology', name: '生物', keywords: ['sw', '生物', 'biology'], color: 'badge-teal', titleColor: '#00695c', notice: "🌿 生物：emm , 开发者目前还没想到" }
     ];
 
     const DEFAULT_NOTICE = "📢 欢迎来到一班资源站！咕咕嘎嘎！";
-
     let allFiles = [];
     let currentCategory = 'all';
     let searchQuery = '';
@@ -269,7 +292,6 @@
     const searchInput = document.getElementById('search-input');
     const noticeContainer = document.getElementById('notice-container');
 
-    // 渲染提示框（通过销毁重建触发入场动画）
     function renderNotice(text) {
       noticeContainer.innerHTML = ''; 
       const div = document.createElement('div');
@@ -293,26 +315,42 @@
           )
           .map(file => {
             const originalName = file.name;
-            const nameWithoutExt = originalName.replace(/\.[^/.]+$/, "");
-            let subject = SUBJECTS.find(s => s.keywords.some(k => nameWithoutExt.toLowerCase().includes(k)));
+            const lowerName = originalName.toLowerCase();
             
-            // 获取文件大小并判断是否是大文件
+            let subject = SUBJECTS.find(s => 
+              s.keywords.some(k => lowerName.startsWith(k.toLowerCase()))
+            );
+            if (!subject) {
+              subject = SUBJECTS.find(s => 
+                s.keywords.some(k => lowerName.includes(k.toLowerCase()))
+              );
+            }
+            
             const sizeMB = (file.size / 1024 / 1024).toFixed(1);
             const isBigFile = file.size > BIG_FILE_THRESHOLD_MB * 1024 * 1024;
-            
-            // 原始 GitHub 链接
             const rawGithubUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/blob/${BRANCH}/files/${file.name}`;
             
+            // 💡 核心修改：去掉文件名开头的 "xx_" 前缀，用于显示
+            let displayName = originalName;
+            if (subject && subject.keywords.some(k => lowerName.startsWith(k.toLowerCase() + '_'))) {
+              // 如果开头有匹配的关键词加下划线，切掉它
+              const matchKeyword = subject.keywords.find(k => lowerName.startsWith(k.toLowerCase() + '_'));
+              displayName = originalName.substring(matchKeyword.length + 1);
+            } else if (originalName.match(/^[a-zA-Z]+_/)) {
+              // 兜底：如果开头是任意字母加下划线，也切掉
+              displayName = originalName.replace(/^[a-zA-Z]+_/, '');
+            }
+
             return {
-              name: originalName,
-              rawName: file.name,
+              name: displayName, // 用于显示的干净文件名
+              rawName: file.name, // 真实的文件名（下载和预览需要）
               sizeMB: sizeMB,
               isBigFile: isBigFile,
-              downloadUrl: `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}@${BRANCH}/files/${file.name}`,
-              ghProxyUrl: `https://gh-proxy.com/${rawGithubUrl}`, // gh-proxy 加速链接
+              ghProxyUrl: `https://gh-proxy.com/${rawGithubUrl}`,
               subjectId: subject ? subject.id : 'other',
               subjectName: subject ? subject.name : '其他',
-              colorClass: subject ? subject.color : 'badge-blue'
+              colorClass: subject ? subject.color : 'badge-blue',
+              titleColor: subject ? subject.titleColor : 'var(--pcl-text)'
             };
           });
 
@@ -336,10 +374,9 @@
 
         renderNotice(DEFAULT_NOTICE);
         renderCards();
-
       } catch (error) {
         cardList.innerHTML = `<div class="loading" style="color:#c62828">获取失败：${error.message}</div>`;
-        renderNotice("⚠️ 数据加载失败了，请检查网络或稍后再试~"); 
+        renderNotice("⚠️ 数据加载失败了..."); 
       }
     }
 
@@ -366,50 +403,63 @@
         let icon = "→";
         let href = "";
 
-        // ==========================================
-        // 💡 核心分流逻辑：根据大小决定走哪个通道
-        // ==========================================
-        if (file.isBigFile) {
-          // 🚨 大文件：强制走 gh-proxy 加速下载
+        if (file.rawName.endsWith('.html')) {
+          if (file.isBigFile) {
+            fileType = `点击下载 (${file.sizeMB}MB)`;
+            icon = "⬇";
+            href = file.ghProxyUrl;
+            a.setAttribute('download', file.rawName);
+          } else {
+            fileType = "点击阅读";
+            icon = "📖";
+            href = `https://${CF_DOMAIN}/files/${file.rawName}`;
+            a.target = '_blank'; 
+          }
+        } else {
           fileType = `点击下载 (${file.sizeMB}MB)`;
           icon = "⬇";
           href = file.ghProxyUrl;
           a.setAttribute('download', file.rawName);
-        } else {
-          // 🟢 小文件：走 jsDelivr / Cloudflare
-          if (file.rawName.endsWith('.html')) {
-            fileType = "点击阅读";
-            icon = "📖";
-            href = `https://${CF_DOMAIN}/files/${file.rawName}`;
-            a.target = '_blank';
-          } else if (file.rawName.endsWith('.pdf') || file.rawName.endsWith('.docx') || file.rawName.endsWith('.pptx')) {
-            fileType = `点击下载 (${file.sizeMB}MB)`;
-            icon = "⬇";
-            href = file.downloadUrl;
-            a.setAttribute('download', file.rawName);
-          } else if (file.rawName.endsWith('.mp3')) {
-            fileType = `点击欣赏 (${file.sizeMB}MB)`;
-            icon = "🎵";
-            href = file.downloadUrl;
-            a.setAttribute('download', file.rawName);
-          } else {
-            fileType = `点击下载 (${file.sizeMB}MB)`;
-            icon = "⬇";
-            href = file.downloadUrl;
-            a.setAttribute('download', file.rawName);
-          }
         }
 
         a.href = href;
         
+        // 显示去掉前缀的 file.name
         a.innerHTML = `
           <div class="card-text">
-            <h2>${file.name} <span class="badge ${file.colorClass}">${file.subjectName}</span></h2>
+            <div class="title-wrapper">
+              <div class="title-scroll-box">
+                <h2 style="--card-title-color: ${file.titleColor};">${file.name}</h2>
+              </div>
+              <span class="badge ${file.colorClass}">${file.subjectName}</span>
+            </div>
             <p>${fileType}</p>
           </div>
           <span class="arrow">${icon}</span>
         `;
         cardList.appendChild(a);
+
+        const scrollBox = a.querySelector('.title-scroll-box');
+        const titleH2 = scrollBox.querySelector('h2');
+        
+        if (titleH2.scrollWidth > scrollBox.clientWidth) {
+          const distance = titleH2.scrollWidth - scrollBox.clientWidth;
+          const duration = distance / 30;
+          
+          titleH2.animate([
+            { transform: 'translateX(0)' },
+            { transform: `translateX(-${distance}px)` }
+          ], {
+            duration: duration * 1000,
+            iterations: Infinity,
+            direction: 'alternate',
+            easing: 'ease-in-out',
+            endDelay: 1000
+          });
+          
+          scrollBox.style.maskImage = 'none';
+          scrollBox.style.webkitMaskImage = 'none';
+        }
       });
     }
 
@@ -427,7 +477,6 @@
         const selectedSubject = SUBJECTS.find(s => s.id === currentCategory);
         const newText = selectedSubject ? selectedSubject.notice : DEFAULT_NOTICE;
         renderNotice(newText);
-
         renderCards();
       }
     });
