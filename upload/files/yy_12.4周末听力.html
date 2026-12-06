@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高一英语第一次学情调研 · 听力讲评（1–20 题）</title>
+<style>
+*{box-sizing:border-box; margin:0; padding:0}
+html{font-size:clamp(14px,.42vw + 8.6px,21px)}
+:root{
+  --ink:#2B3F55; --ink2:#5D7591; --ink3:#93AAC0;
+  --cream:#FFFCF7; --cream2:#F2F7FB; --paper:#FFFDF9;
+  --snow:#E7F0F8; --ice:#8FC4E3; --ice-d:#3F82AC; --frost:#27536F;
+  --warm:#F2A03D; --warm-d:#C97A1E; --ember:#E2603F; --ember-d:#AF3C22;
+  --mint:#3FBFA0; --mint-d:#279072;
+  --grape:#8B7BD8; --grape-d:#6A58BE;
+  --green:#3FA76A; --green-d:#25794A;
+  --red:#D9453A; --red-d:#A22B22;
+  --yellow:#FFD158; --yellow-d:#D9A400;
+  --shadow:0 .3rem 0 var(--ink);
+  --shadow-sm:0 .18rem 0 var(--ink);
+  --r-lg:1.5rem; --r-md:1rem; --r-sm:.62rem;
+  --ax-word:clamp(32px,.88vw + 16px,52px);
+  --ax-cn:clamp(29px,.70vw + 16px,45px);
+  --ax-en:clamp(29px,.66vw + 16px,44px);
+  --ax-h:clamp(25px,.42vw + 17px,35px);
+  --ax-li:clamp(27px,.48vw + 17px,37px);
+  --ax-tag:clamp(23px,.40vw + 15px,32px);
+  --ax-note:clamp(23px,.32vw + 15px,30px);
+}
+[hidden]{display:none !important}
+
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  background:var(--cream); color:var(--ink); line-height:1.72; padding:1rem .8rem 4rem;
+  background-image:
+    radial-gradient(circle at 5% 6%,#DCEBF7 0 .55rem,transparent .55rem),
+    radial-gradient(circle at 93% 12%,#FFE9C4 0 .5rem,transparent .5rem),
+    radial-gradient(circle at 12% 88%,#E3F5EE 0 .48rem,transparent .48rem),
+    radial-gradient(circle at 80% 76%,#F6E3F0 0 .45rem,transparent .45rem);
+}
+.ui{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.en{font-family:Georgia,"Times New Roman",serif}
+.wrap{max-width:clamp(1200px,92vw,2200px); margin:0 auto}
+
+.hero{background:linear-gradient(135deg,#27536F,#3F82AC 58%,#6FB4D8);
+  border:.24rem solid var(--ink); border-radius:var(--r-lg); box-shadow:var(--shadow);
+  padding:1rem 1.3rem; margin-bottom:.9rem; color:#fff; position:relative; overflow:hidden}
+.hero::after{content:"🎧"; position:absolute; right:1.3rem; top:.1rem; font-size:4.8rem; opacity:.22}
+.hero h1{font-size:var(--ax-word); font-weight:900; letter-spacing:.02em; line-height:1.24}
+.hero .sub{font-size:var(--ax-note); font-weight:800; opacity:.94; margin-top:.25rem}
+.hero .badges{display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.55rem}
+.hero .badge{background:rgba(255,255,255,.2); border:.14rem solid rgba(255,255,255,.66);
+  border-radius:99px; padding:.14rem .7rem; font-size:var(--ax-tag); font-weight:800}
+
+.toc{position:sticky; top:0; z-index:70; display:flex; align-items:center; gap:.5rem;
+  background:var(--cream2); border:.22rem solid var(--ink); border-radius:var(--r-md);
+  box-shadow:var(--shadow-sm); padding:.28rem .5rem; margin-bottom:.85rem}
+.toc-tog{cursor:pointer; font-family:inherit; font-size:var(--ax-tag); font-weight:900; color:#fff;
+  background:var(--ice-d); border:.16rem solid var(--ink); border-radius:99px;
+  box-shadow:0 .12rem 0 var(--ink); padding:.26rem .95rem; transition:.12s}
+.toc-tog:hover{background:var(--ice)}
+.toc-tog .car{display:inline-block; margin-left:.4rem; transition:transform .16s}
+.toc.open .toc-tog .car{transform:rotate(180deg)}
+.toc-hint{font-size:var(--ax-note); font-weight:800; color:var(--ink2)}
+.toc-body{position:absolute; top:calc(100% + .35rem); left:0; right:0; z-index:71;
+  display:flex; flex-wrap:wrap; gap:.45rem; align-items:center;
+  background:var(--cream2); border:.2rem solid var(--ink); border-radius:var(--r-md);
+  box-shadow:0 .22rem 0 var(--ink); padding:.6rem .8rem}
+.toc-body[hidden]{display:none !important}
+.toc-i{cursor:pointer; text-decoration:none; color:var(--ink); background:#fff;
+  border:.16rem solid var(--ink); border-radius:99px; box-shadow:0 .12rem 0 var(--ink);
+  padding:.3rem .85rem; font-size:var(--ax-tag); font-weight:800; transition:.12s; white-space:nowrap;
+  font-family:inherit}
+.toc-i:hover{background:#FFE9C4; transform:translateY(-.08rem)}
+.toc-i.on{background:var(--frost); color:#fff}
+
+.card{background:var(--cream2); border:.22rem solid var(--ink); border-radius:var(--r-lg);
+  box-shadow:var(--shadow); padding:1rem 1.15rem 1.15rem; margin-bottom:1rem; scroll-margin-top:6rem}
+.ctitle{margin:.05rem 0 .7rem; font-size:var(--ax-h); font-weight:900;
+  display:flex; align-items:center; gap:.55rem; flex-wrap:wrap}
+.ctitle .tag{font-size:var(--ax-tag); font-weight:800; color:#fff; background:var(--ice-d);
+  border-radius:99px; padding:.14rem .7rem; box-shadow:0 .12rem 0 var(--ink)}
+.lead{font-size:var(--ax-li); line-height:1.7; margin:.15rem 0 .85rem; color:var(--ink)}
+.lead b{color:var(--ember-d)}
+
+.btn{cursor:pointer; font-family:inherit; font-size:var(--ax-tag); font-weight:900; color:#fff;
+  background:var(--grape); border:.18rem solid var(--ink); border-radius:.85rem;
+  box-shadow:var(--shadow-sm); padding:.5rem 1.1rem; min-height:2.7em;
+  display:inline-flex; align-items:center; gap:.4rem; transition:.12s}
+.btn:hover{transform:translateY(-.08rem)}
+.btn:active{transform:translateY(.1rem); box-shadow:none}
+.btn.alt{background:var(--ember)}
+.btn.ice{background:var(--ice-d)}
+.btn.gray{background:#fff; color:var(--ink)}
+.btn.on{background:var(--green)}
+.btn.mini{font-size:var(--ax-tag); padding:.34rem .8rem; min-height:2.3em; border-radius:.7rem}
+.pill{font-size:var(--ax-tag); font-weight:900; color:var(--frost); background:#E4F1FA;
+  border:.14rem solid var(--ice-d); border-radius:99px; padding:.22rem .8rem}
+
+.ovgrid{display:grid; grid-template-columns:1fr minmax(320px,.7fr); gap:1rem; align-items:start}
+@media (max-width:1100px){ .ovgrid{grid-template-columns:1fr} }
+.ansmap{display:flex; flex-direction:column; gap:.38rem}
+.am{background:#fff; border:.16rem solid var(--ink); border-radius:.7rem; padding:.32rem .7rem;
+  box-shadow:0 .12rem 0 var(--ink); display:flex; align-items:center; gap:.9rem}
+.am .k{font-size:var(--ax-note); font-weight:900; color:var(--ice-d); flex:0 0 5.2rem}
+.amk{position:relative; cursor:pointer; font-family:inherit; font-size:var(--ax-li); font-weight:900;
+  color:var(--ember-d); background:#fff; border:.14rem solid var(--ink); border-radius:.45rem;
+  min-width:2.1em; padding:.05rem .35rem; line-height:1.5; box-shadow:0 .1rem 0 var(--ink); transition:.12s}
+.amk:hover{background:#FDEBDD; transform:translateY(-.06rem)}
+.vq{font-weight:900; color:var(--ink); margin-left:.55rem}
+.amk.masked::after, .maskall .amk::after{content:"?"; position:absolute; inset:-.14rem;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--ink2); background:#E3ECF4; border-radius:.45rem; font-weight:900}
+.am .v{font-size:var(--ax-li); font-weight:900; letter-spacing:.05em; white-space:nowrap;
+  display:flex; align-items:center; gap:.45rem}
+.strat{display:flex; flex-direction:column; gap:.55rem}
+.st{background:#fff; border:.16rem solid var(--ink); border-radius:.8rem; padding:.55rem .8rem;
+  box-shadow:0 .12rem 0 var(--ink)}
+.st .h{font-size:var(--ax-li); font-weight:900; color:var(--ice-d); display:block; margin-bottom:.1rem}
+.st .b{font-size:var(--ax-note); line-height:1.65}
+
+.tcard{scroll-margin-top:6.5rem}
+.tno{font-size:var(--ax-li); font-weight:900; color:#fff; background:var(--frost);
+  border:.16rem solid var(--ink); border-radius:.6rem; box-shadow:0 .12rem 0 var(--ink);
+  padding:.16rem .8rem}
+.tq{font-size:var(--ax-tag); font-weight:900; color:var(--ember-d); background:#FDEBDD;
+  border:.14rem solid var(--ember-d); border-radius:99px; padding:.1rem .7rem}
+.tcard.playing{border-color:var(--ice-d); box-shadow:0 .3rem 0 var(--ice-d)}
+
+.ctl{position:sticky; top:4rem; z-index:40;
+  display:flex; align-items:center; gap:.5rem; flex-wrap:nowrap;
+  background:var(--cream2); border:.16rem solid var(--ink); border-radius:.8rem;
+  box-shadow:0 .14rem 0 var(--ink); padding:.38rem .62rem; margin:0 0 .7rem}
+.ctl .stat{font-size:var(--ax-note); font-weight:800; color:var(--ink2); margin-left:auto; white-space:nowrap}
+.playbtn{min-width:7.6rem; justify-content:center; font-size:var(--ax-li)}
+.playbtn.on{background:var(--green)}
+.rates{display:flex; align-items:center; gap:.3rem; flex:0 0 auto}
+.rate{cursor:pointer; font-family:inherit; font-size:var(--ax-li); font-weight:900;
+  background:#fff; color:var(--ink); border:.15rem solid var(--ink); border-radius:.5rem;
+  box-shadow:0 .1rem 0 var(--ink); padding:.14rem .5rem; transition:.12s; white-space:nowrap}
+.rate:hover{background:#FFE9C4}
+.rate.on{background:var(--frost); color:#fff}
+
+.seekwrap{flex:1 1 12rem; min-width:9rem; display:flex; align-items:center; gap:.45rem}
+.seek{-webkit-appearance:none; appearance:none; height:1.9rem; flex:1 1 auto;
+  background:transparent; cursor:pointer; outline:none; margin:0}
+.seek::-webkit-slider-runnable-track{height:.56rem; border-radius:99px; border:.12rem solid var(--ink);
+  background:linear-gradient(90deg,var(--ice-d) 0 var(--p,0%), #DCE7F1 var(--p,0%) 100%)}
+.seek::-webkit-slider-thumb{-webkit-appearance:none; width:1.35rem; height:1.35rem; border-radius:50%;
+  background:#fff; border:.16rem solid var(--ink); box-shadow:0 .07rem 0 var(--ink); margin-top:-.5rem}
+.seek::-moz-range-track{height:.56rem; border-radius:99px; border:.12rem solid var(--ink); background:#DCE7F1}
+.seek::-moz-range-progress{height:.56rem; border-radius:99px; background:var(--ice-d)}
+.seek::-moz-range-thumb{width:1.05rem; height:1.05rem; border-radius:50%; background:#fff;
+  border:.16rem solid var(--ink)}
+.tlabel{font-size:var(--ax-note); font-weight:900; color:var(--ink2); white-space:nowrap;
+  min-width:5.6em; text-align:right; font-variant-numeric:tabular-nums}
+.tab{cursor:pointer; font-family:inherit; font-size:var(--ax-li); font-weight:900;
+  background:#fff; color:var(--ink); border:.16rem solid var(--ink); border-radius:.7rem;
+  box-shadow:0 .12rem 0 var(--ink); padding:.32rem .8rem; transition:.12s}
+.tab:hover{background:#EAF4FC}
+.tab.on{background:var(--ice-d); color:#fff}
+
+.body2{display:grid; grid-template-columns:minmax(0,42%) minmax(0,1fr); gap:1rem; align-items:start}
+@media (max-width:1180px){ .body2{grid-template-columns:1fr} }
+.qgrid{display:flex; flex-direction:column; gap:.12rem}
+.q{background:transparent; border:0; border-bottom:.1rem dashed #DCE7EF;
+  border-radius:0; box-shadow:none; padding:.1rem 0 .55rem; margin:0}
+.q:last-child{border-bottom:0; padding-bottom:0}
+.qstem{font-size:var(--ax-en); font-weight:700; line-height:1.5; margin-bottom:.16rem}
+.qstem .num{color:var(--ice-d); font-weight:900; margin-right:.28rem}
+.qstem .qt{white-space:nowrap}
+.qacts{display:inline-flex; align-items:center; gap:.26rem; margin-left:.5rem;
+  vertical-align:middle; transform:translateY(-.06em)}
+.qacts .btn{font-size:var(--ax-note); padding:0 .48rem; border-width:.12rem;
+  border-radius:.5rem; min-height:0; height:1.6em; line-height:1;
+  box-shadow:0 .08rem 0 var(--ink); white-space:nowrap}
+.opts{display:flex; flex-direction:column; gap:.02rem}
+.opt{cursor:pointer; text-align:left; font-family:inherit; background:transparent; color:var(--ink);
+  border:0; border-radius:.4rem; padding:.05rem .45rem;
+  font-size:var(--ax-li); line-height:1.48; display:flex; gap:.5rem; align-items:flex-start;
+  transition:.12s}
+.opt:hover{background:#EFF7FE}
+.opt .k{font-weight:900; color:var(--ice-d); flex:0 0 auto}
+.opt .mk{margin-left:auto; font-weight:900; flex:0 0 auto}
+.opt.good{background:#E7F8EF}
+.opt.good .k{color:var(--green-d)}
+.opt.bad{background:#FDECEA}
+.opt.bad .k{color:var(--red-d)}
+.opt.good,.opt.bad{position:relative}
+.opt.reveal{background:#D8F5E5; box-shadow:inset .34em 0 0 var(--green-d)}
+.opt.reveal .k{color:var(--green-d)}
+.opt.reveal .mk{color:var(--green-d)}
+
+.pcol{position:sticky; top:9.8rem; max-height:calc(100vh - 10.9rem); overflow:auto;
+  padding-right:.3rem}
+.pcol::-webkit-scrollbar{width:.5rem}
+.pcol::-webkit-scrollbar-thumb{background:#C9D9E6; border-radius:99px}
+.pempty{border:.14rem dashed #E1EBF3; border-radius:.8rem; padding:1.2rem .9rem; background:#FCFDFF;
+  color:#93A6B5; font-size:var(--ax-li); font-weight:700; text-align:center; line-height:1.9}
+.pempty b{color:var(--ice-d)}
+
+.wave{display:none; align-items:flex-end; gap:.13rem; height:1.35em}
+.wave i{display:block; width:.22em; background:var(--ice-d); border-radius:.1em;
+  animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s}
+.wave i:nth-child(3){animation-delay:.3s}
+.wave i:nth-child(4){animation-delay:.45s}
+@keyframes wv{0%,100%{height:.35em}50%{height:1.25em}}
+.tcard.playing .wave{display:inline-flex}
+
+.panel{margin-top:0; border-top:0; padding-top:0; scroll-margin-top:5.4rem}
+.pbar{display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; margin-bottom:.55rem}
+.ptxt{background:#fff; border:.16rem solid var(--ink); border-radius:.8rem; padding:.7rem .95rem}
+.turn{font-family:Georgia,"Times New Roman",serif;
+  font-size:var(--ax-en); line-height:1.85; color:var(--ink); margin:.2rem 0;
+  display:flex; gap:.55rem; align-items:flex-start}
+.turn .rl{flex:0 0 auto; font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:var(--ax-note); font-weight:900; color:#fff; background:var(--ice-d);
+  border-radius:.4rem; padding:0 .45rem; line-height:1.7; margin-top:.35rem}
+.turn[data-r="W"] .rl{background:var(--grape-d)}
+.turn[data-r="N"] .rl{background:var(--frost)}
+.turn .tx{flex:1 1 auto; max-width:44em}
+.sen{border-radius:.25em; padding:.02em .06em; transition:.15s}
+.sen.on{background:#D6EAF9; box-shadow:0 0 0 .07em #7FB6DC}
+.kw{color:#8A5300; font-weight:700;
+  background:linear-gradient(transparent 52%,#FFE7A6 52% 96%,transparent 96%)}
+.pcloze{background:#fff; border:.16rem solid var(--ink); border-radius:.8rem; padding:.7rem .95rem}
+.pcloze .hintline{font-size:var(--ax-note); font-weight:800; color:var(--ink2); margin-bottom:.4rem}
+.gap{cursor:pointer; font-family:Georgia,"Times New Roman",serif; font-size:.92em;
+  display:inline-block; background:#EFF6FC; color:var(--green-d); border:0;
+  border-bottom:.16rem solid var(--ice-d); border-radius:.22rem .22rem 0 0;
+  padding:0 .22rem; margin:0 .04rem;
+  min-width:calc(var(--n) * .58em + .9em); min-height:1.35em;
+  text-align:center; line-height:1.4;
+  transition:.12s; vertical-align:baseline}
+.gap:hover{background:#DFF0FC}
+.gap .an{display:none; font-weight:900}
+.gap .rn{display:inline-block; font-style:normal; font-weight:900;
+  font-size:.92em; line-height:1; color:var(--ice-d); vertical-align:middle;
+  transform:translateY(-.04em)}
+.gap.on .rn{display:none}
+.gap.on{background:#E7F8EE; border-bottom-color:var(--green-d)}
+.gap.on .an{display:inline}
+.pempty{font-size:var(--ax-note); color:var(--ink2); font-weight:700}
+
+.sen.evon{background:#FFE8C6; box-shadow:inset .34em 0 0 #E2803A, 0 0 0 .07em #EFAE72;
+  border-radius:.2em; padding-left:.2em}
+.sen.evon.on{background:#D6EAF9}
+.evkw{background:#A9EDC6; color:#0C5229; font-weight:900;
+  border-radius:.2em; padding:0 .1em; box-shadow:0 0 0 .05em #6ACB92}
+.qbar .btn.gray.on{color:#fff; border-color:var(--green-d)}
+
+.audiobar{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;
+  background:#fff; border:.18rem solid var(--ink); border-radius:var(--r-md);
+  box-shadow:0 .18rem 0 var(--ink); padding:.5rem .8rem; margin:0 0 1rem}
+.audiobar .astat{font-size:var(--ax-note); font-weight:800; color:var(--ink2); line-height:1.5}
+.audiobar .astat b{color:var(--ink)}
+.audiobar .astat.onsrc{color:var(--green-d)}
+.audiobar .astat.onsrc b{color:var(--green-d)}
+.audiobar .hint{font-size:var(--ax-note); color:var(--ink2); font-weight:700}
+
+.lxsec{margin-top:1rem}
+.lxh{font-size:var(--ax-h); font-weight:900; color:var(--frost); margin:.6rem 0 .5rem;
+  display:flex; align-items:center; gap:.5rem}
+.lxh .n{font-size:var(--ax-note); color:#fff; background:var(--ice-d); border-radius:99px;
+  padding:.05rem .6rem; font-weight:900}
+.lxintro{font-size:var(--ax-li); line-height:1.75; color:var(--ink2); font-weight:700}
+.lxintro b{color:var(--ink)}
+.lxbtns{margin-left:auto; display:flex; gap:.4rem; flex-wrap:wrap}
+.lxbtns .btn{font-size:var(--ax-note); padding:.12rem .6rem; border-width:.12rem;
+  box-shadow:0 .08rem 0 var(--ink); white-space:nowrap}
+.wgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem}
+@media (max-width:1500px){ .wgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:1000px){ .wgrid{grid-template-columns:1fr} }
+.pgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem}
+@media (max-width:1500px){ .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:1000px){ .pgrid{grid-template-columns:1fr} }
+.lex{position:relative; background:#fff; border:.16rem solid var(--ink); border-radius:.8rem; box-shadow:0 .12rem 0 var(--ink);
+  padding:.5rem .75rem; transition:.15s}
+.lex.reading{background:#FFF4F2; border-color:#D93A2B;
+  box-shadow:0 0 0 .18rem #F6C9C2, 0 .12rem 0 #D93A2B}
+.lex.reading .lw,.lex.reading .lw .pos,.lex.reading .lw .ipa,
+.lex.reading .lc,.lex.reading .chip,.lex.reading .der,.lex.reading .dot{color:#C0271B}
+.lex.reading .lw .pos{background:#D93A2B; color:#fff}
+.lex.reading .chip{background:#fff; border-color:#EBB2AA}
+.lex .lw{font-family:Georgia,"Times New Roman",serif;
+  font-size:var(--ax-en); font-weight:700; color:var(--frost);
+  display:flex; align-items:center; gap:.45rem; flex-wrap:wrap; line-height:1.5;
+  padding-right:3.1rem}
+.lex .pos{font-family:"PingFang SC","Microsoft YaHei",sans-serif; font-size:var(--ax-note); font-weight:900;
+  color:#fff; background:var(--ice-d); border-radius:.35rem; padding:0 .42rem; line-height:1.7}
+.lex .ipa{font-size:var(--ax-li); font-weight:700; color:var(--ink2); letter-spacing:.01em}
+.lex .src{font-family:"PingFang SC","Microsoft YaHei",sans-serif; font-size:var(--ax-note); font-weight:900;
+  color:var(--ink2); background:#EEF4F9; border-radius:.35rem; padding:0 .45rem; line-height:1.7}
+.lex .say{cursor:pointer; font-family:inherit; font-size:var(--ax-li); font-weight:900; background:#fff;
+  color:var(--ice-d); border:.14rem solid var(--ice-d); border-radius:99px; padding:.05rem .6rem;
+  position:absolute; top:.45rem; right:.55rem; transition:.12s}
+.lex .say:hover{background:#EAF4FC}
+.lex .say.on{background:var(--green); color:#fff; border-color:var(--green-d)}
+.lex .lc{font-size:var(--ax-li); font-weight:800; color:var(--ink); margin-top:.18rem; line-height:1.6}
+.lex .lc .src{margin-right:.4rem; vertical-align:.06em}
+.lex .lcol,.lex .lder{margin-top:.32rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem}
+.lex .lt{font-size:var(--ax-note); font-weight:900; color:#fff; background:var(--ice-d);
+  border-radius:.35rem; padding:0 .42rem; line-height:1.7; flex:0 0 auto}
+.lex .lder .lt{background:var(--green-d)}
+.lex .chip{font-size:var(--ax-li); font-weight:700; color:var(--ink); background:#F1F7FC;
+  border:.12rem solid #C9D9E6; border-radius:.45rem; padding:.02rem .5rem; line-height:1.55}
+.lex .der{font-size:var(--ax-li); font-weight:700; color:var(--ink); line-height:1.55}
+.lex .dot{color:var(--ink2); font-weight:900}
+.lex .le{font-family:Georgia,"Times New Roman",serif; font-size:var(--ax-en); color:var(--ink2);
+  margin-top:.34rem; line-height:1.62; border-top:.1rem dashed #DCE7F0; padding-top:.3rem}
+.lex .le b{color:#8A5300; font-weight:700;
+  background:linear-gradient(transparent 52%,#FFE7A6 52% 96%,transparent 96%)}
+.lex .lez{font-size:var(--ax-li); color:var(--ink2); line-height:1.55; margin-top:.1rem}
+
+.foot{margin-top:1.2rem; background:#fff; border:.18rem dashed var(--ink2); border-radius:var(--r-md);
+  padding:.7rem 1rem; font-size:var(--ax-note); line-height:1.75; color:var(--ink2)}
+.foot b{color:var(--ink)}
+.toast{position:fixed; left:50%; bottom:2.2rem; transform:translateX(-50%) translateY(1rem);
+  background:var(--ink); color:#fff; font-size:var(--ax-tag); font-weight:800;
+  padding:.6rem 1.2rem; border-radius:99px; opacity:0; pointer-events:none; transition:.2s; z-index:200}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>高一英语第一次学情调研 · 听力讲评</h1>
+    <div class="sub">第一部分 听力 · 共两节 1–20 题 · 满分 30 分</div>
+    <div class="badges">
+      <span class="badge">10 个语篇，一段一板块</span>
+      <span class="badge">可用考试原声（0.8× – 1.25×）</span>
+      <span class="badge">原文一键显示</span>
+      <span class="badge">听中挖空任务，点空出答案</span>
+      <span class="badge">点「答案」直接点亮正确项</span>
+      <span class="badge">点「出处」右边出原文并高亮依据</span>
+      <span class="badge">全卷语料积累</span>
+    </div>
+  </header>
+
+  <nav class="toc" id="toc">
+    <button class="toc-tog" id="tocTog" aria-expanded="false">📋 目录<span class="car">▾</span></button>
+    <span class="toc-hint">点开再选段，看完自动收起 —— 不挡下面的播放条</span>
+    <div class="toc-body" id="tocBody" hidden>
+      <button class="toc-i on" data-go="ov">概览与答案</button>
+      <button class="toc-i" data-go="lexall">📚 语料积累</button>
+    </div>
+  </nav>
+
+  <div class="audiobar" id="audiobar">
+    <button class="btn ice mini" id="loadAudio">🎧 载入考试原声</button>
+    <button class="btn gray mini" id="clearAudio" hidden>清除</button>
+    <span class="astat" id="astat">当前声音：<b>考试原声</b>（已按 Text 1–10 切好放在本文件夹）—— 正在检查文件 …</span>
+    <span class="hint">本页自带原声 text1–10.mp3，与本页同一文件夹即自动生效；哪段丢了就用「载入」手动补（文件名里带数字即可）。</span>
+    <input type="file" id="audioFile" accept="audio/*" multiple hidden>
+  </div>
+
+  <section class="card" id="ov">
+    <div class="ctitle"><span class="tag">概览</span>先看 20 题的答案与四个考点 —— 答案格<b>点一下遮住、再点揭示</b><button class="btn gray mini" id="allHide" style="margin-left:auto">🙈 遮住全部答案</button></div>
+    <div class="ovgrid">
+      <div>
+        <div class="lead">答案速查（按语篇分组，<b>先让学生自己听，再对答案</b>）</div>
+        <div class="ansmap" id="ansmap"></div>
+      </div>
+      <div>
+        <div class="lead">这套听力反复考的四件事</div>
+        <div class="strat" id="strat"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="cards"></div>
+
+  <section class="card lxsec" id="lexall">
+    <div class="ctitle"><span class="tag">语料</span>全卷语料积累 · 长难词 + 优秀表达</div>
+    <div class="lxintro">这一份放在全卷最后，一节课讲不完就留作<b>课后整理</b>。
+      每条都标了出自哪一段（<b>Text 7</b> 这种小标签）；<b>长难词给的是高频搭配和派生词</b>，
+      第二部分是<b>从原文、题干和选项里挑出来的常考短语搭配</b>（太泛的日常用语没往里放）。
+      点单条的 🔊 读这一条；也可以按整块跟读 —— <b>读到哪条哪条变红</b>，再点一次停。</div>
+    <h3 class="lxh">① 长难词 · 搭配 + 派生 <span class="n" id="wcount">0</span>
+      <span class="lxbtns">
+        <button class="btn ice" id="wRead1">🔊 读一遍</button>
+        <button class="btn ice" id="wRead2">🔊 读两遍</button>
+      </span>
+    </h3>
+    <div class="wgrid" id="wordlist"></div>
+    <h3 class="lxh">② 优秀表达 · 常考短语搭配 <span class="n" id="pcount">0</span>
+      <span class="lxbtns"><button class="btn ice" id="pRead">🔊 整体跟读</button></span>
+    </h3>
+    <div class="pgrid" id="phrlist"></div>
+  </section>
+
+  <div class="foot">
+    <div><b>关于声音</b>：本页已内置<b>考试原声</b> —— <b>text1.mp3 … text10.mp3</b>，就放在本文件夹里，打开网页自动认，什么都不用点。<b>把本文件夹整个拷贝</b>到教室电脑即可，mp3 必须和网页待在一起。
+      万一哪段原声丢了，点页面顶部「<b>🎧 载入考试原声</b>」手动补：选你电脑里的音频文件（文件名带 1–10 的数字，或按顺序一次选 10 个），浏览器允许的话会记在这台电脑上。
+      没有原声的段落自动退回<b>系统语音合成</b>，功能照常，只是不是真人录音。</div>
+    <div style="margin-top:.35rem"><b>课堂用法</b>：① 设速度 → ② 点「▢ 挖空」（控制条吸在屏幕上，滚到哪里都够得着），让学生边听边填 → ③ 播放 → ④ 点空核对 →
+      ⑤ 点题干后的「✓ 答案」直接点亮正确项 → ⑥ 学生问"凭什么"，点题干后的「◎ 出处」，<b>右边</b>原文里依据句连同答案词一起亮起来（左边题目不动，正好左右对照）→
+      ⑦ 概览里的答案格可以遮住/揭示，用来抢答 → ⑧ 最后到全卷末尾过一遍「语料积累」，长难词可按「读一遍 / 读两遍」、优秀表达按「整体跟读」连着听，读到哪条哪条变红。</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function wrapText(root, keys, cls) {
+    if (!root || !keys || !keys.length) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), arr = [], n;
+    while ((n = walker.nextNode())) arr.push(n);
+    arr.forEach(function (nd) {
+      var t = nd.nodeValue, hit = false;
+      keys.forEach(function (k) { if (k && t.indexOf(k) >= 0) hit = true; });
+      if (!hit) return;
+      var html = t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      keys.forEach(function (k) {
+        if (!k) return;
+        var ek = k.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        html = html.split(ek).join('<mark class="' + cls + '">' + ek + "</mark>");
+      });
+      var box = document.createElement("span");
+      box.innerHTML = html;
+      nd.parentNode.replaceChild(box, nd);
+    });
+  }
+  function toast(msg) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("on"); }, 1800);
+  }
+  var byN = {};
+  function strip(t) { return String(t).replace(/\[\[(.+?)\]\]/g, "$1"); }
+
+  var SAY_FIX = [
+    [/\bsb's\b/gi, "somebody's"],
+    [/\bsth's\b/gi, "something's"],
+    [/\bsb\b/gi, "somebody"],
+    [/\bsth\b/gi, "something"]
+  ];
+  function speakable(t) {
+    var s = String(t == null ? "" : t);
+    for (var i = 0; i < SAY_FIX.length; i++) s = s.replace(SAY_FIX[i][0], SAY_FIX[i][1]);
+    return s;
+  }
+
+  var ABBR = /\b(p\.m\.|a\.m\.|Mr\.|Mrs\.|Ms\.|Dr\.|St\.|vs\.|etc\.)/g;
+  function sents(t) {
+    var guard = String(t).replace(ABBR, function (x) { return x.replace(/\./g, "\u0001"); });
+    guard = guard.replace(/\./g, function (dot, idx, str) {
+      var a = str.charAt(idx - 1), b = str.charAt(idx + 1);
+      return (/[\w@]/.test(a) && /[\w@]/.test(b)) ? "\u0001" : ".";
+    });
+    var out = [], re = /[^.!?]+[.!?]+["']?|[^.!?]+$/g, m;
+    while ((m = re.exec(guard))) {
+      var s = m[0].trim();
+      if (s) out.push(s.replace(/\u0001/g, "."));
+    }
+    return out;
+  }
+
+  /* ================= 数据区 A：语篇（内容已换成本次高一听力） ================= */
+  var D = [
+    {
+      n: 1, title: "打听午餐去处", scene: "路上 · 新店",
+      lines: [
+        { r: "W", t: "Where are you off to? The [[health club]]?" },
+        { r: "M", t: "I'm looking for somewhere to have [[lunch]]." },
+        { r: "W", t: "Have you tried that new place on the [[corner]]?" }
+      ],
+      Q: [{
+        n: 1, stem: "Where does the man want to go?",
+        opts: ["A health club.", "A restaurant.", "The woman's place."],
+        ans: "B",
+        ev: "I'm looking for somewhere to have lunch.",
+        ek: ["have lunch"],
+        pt: "looking for somewhere to have <b>lunch</b> —— 想找地方吃午饭，也就是餐厅。女士问 health club 只是猜测，不是他的目的地。"
+      }]
+    },
+    {
+      n: 2, title: "犹豫穿哪条裙子", scene: "生日聚会前 · 试衣服",
+      lines: [
+        { r: "W", t: "I'm hesitating to wear this dress. I'm worried it might be too [[flashy]] for a [[birthday party]]." },
+        { r: "M", t: "Not at all! You own that look. You should definitely [[go for it]]." }
+      ],
+      Q: [{
+        n: 2, stem: "What are the speakers talking about?",
+        opts: ["Whether to attend a party.", "Whether to wear the dress.", "Whether to buy a birthday gift."],
+        ans: "B",
+        ev: "I'm hesitating to wear this dress.",
+        ek: ["wear this dress"],
+        pt: "hesitating to <b>wear this dress</b> —— 纠结要不要穿这条裙子。party 只是裙子穿去的地方，不是话题。"
+      }]
+    },
+    {
+      n: 3, title: "食堂的灯太亮", scene: "食堂 · 评价灯光",
+      lines: [
+        { r: "M", t: "The light in this [[dining hall]] is a little too [[bright]], don't you think?" },
+        { r: "W", t: "I'd say it's perfect for a [[football stadium]]." }
+      ],
+      Q: [{
+        n: 3, stem: "What does the woman mean?",
+        opts: ["A football stadium is bright.", "She hasn't been to the dining hall.", "The light is unsuitable for the dining hall."],
+        ans: "C",
+        ev: "I'd say it's perfect for a football stadium.",
+        ek: ["perfect for a football stadium"],
+        pt: "perfect for a <b>football stadium</b> —— 反话：灯亮得像球场，说明在食堂<b>不合适</b>。A 项只说了球场亮，没说到食堂。"
+      }]
+    },
+    {
+      n: 4, title: "找新公寓", scene: "聊天 · 抱怨现有住房",
+      lines: [
+        { r: "W", t: "You know what? I'm looking for a [[new flat]]." },
+        { r: "M", t: "Why? Your flat is so close to the college." },
+        { r: "W", t: "But the [[bathroom is in bad shape]], and the [[cooker]] hasn't been fixed for months now." }
+      ],
+      Q: [{
+        n: 4, stem: "What is the woman dissatisfied with about her flat?",
+        opts: ["The rent.", "The facilities.", "The location."],
+        ans: "B",
+        ev: "But the bathroom is in bad shape, and the cooker hasn't been fixed for months now.",
+        ek: ["bathroom", "cooker"],
+        pt: "bathroom in bad shape / cooker 没修 —— 浴室和灶台都属于 <b>facilities（设施）</b>。location 正好相反，男士说离学院近。"
+      }]
+    },
+    {
+      n: 5, title: "不休完年假", scene: "同事聊天 · 团队缺人",
+      lines: [
+        { r: "W", t: "How many weeks of vacation do you get per year, Andy?" },
+        { r: "M", t: "Three, but I usually only take one or two." },
+        { r: "W", t: "Why not use all three?" },
+        { r: "M", t: "Our team is [[understaffed]] right now, and I'd feel [[guilty]] leaving them to handle everything." }
+      ],
+      Q: [{
+        n: 5, stem: "Why doesn't Andy use up his vacation weeks?",
+        opts: ["He doesn't like traveling.", "His colleagues ask him to do so.", "There aren't enough people on his team."],
+        ans: "C",
+        ev: "Our team is understaffed right now",
+        ek: ["understaffed"],
+        pt: "team is <b>understaffed</b> —— 人手不足，所以不好意思休假。understaffed 就是 C 项 \"aren't enough people\" 的同义替换。"
+      }]
+    },
+    {
+      n: 6, title: "升职后的忙碌", scene: "办公室 · 恭喜升职",
+      lines: [
+        { r: "M", t: "Sarah, I heard from Mark that you were [[promoted]] when we had lunch at a cafe. Congratulations! When does it go into effect?" },
+        { r: "W", t: "Thanks. It starts in two weeks. But I'm busy until then since I need to attend [[training]] every day for it. I don't know when I'll have the time to [[pack this stuff up]]." },
+        { r: "M", t: "Well, I've finished my work for the day. I can help you." },
+        { r: "W", t: "Really? That's perfect. Could you see if there's an extra box in the [[storeroom]]?" }
+      ],
+      Q: [
+        { n: 6, stem: "What has Sarah been busy doing?",
+          opts: ["Packing things.", "Receiving training.", "Moving office."],
+          ans: "B",
+          ev: "I need to attend training every day for it.",
+          ek: ["attend training"],
+          pt: "<b>attend training</b> every day —— 她忙的是每天参加培训。packing 是她没时间做的事，不是正在忙的事。" },
+        { n: 7, stem: "Where are the speakers?",
+          opts: ["In a cafe.", "In the office.", "In a storeroom."],
+          ans: "B",
+          ev: "I've finished my work for the day. I can help you.",
+          ek: ["finished my work"],
+          pt: "finished my <b>work</b> / 帮忙搬东西找箱子 —— 在办公室。cafe 是<b>过去</b>吃午饭的地方，storeroom 是接下来要找箱子的地方。" }
+      ]
+    },
+    {
+      n: 7, title: "酒店入住", scene: "酒店前台 · 办理入住",
+      lines: [
+        { r: "W", t: "Good evening, sir. Can I help you?" },
+        { r: "M", t: "Yes, I have a [[reservation]] under the name of Black." },
+        { r: "W", t: "Let me just have a look. Yes, here we are. Mr. Black, a single room for two nights. You're in room 407, which has a lovely [[view of the city]]." },
+        { r: "M", t: "Thank you. Can you tell me what time the [[restaurant]] is open?" },
+        { r: "W", t: "At seven, in just over [[an hour]]. We serve some wonderful [[local dishes]]. Have you tasted any of the local food?" },
+        { r: "M", t: "No, I haven't. I'm looking forward to it." }
+      ],
+      Q: [
+        { n: 8, stem: "What is the woman probably?",
+          opts: ["A hotel receptionist.", "A tour guide.", "A waitress."],
+          ans: "A",
+          ev: "I have a reservation under the name of Black.",
+          ek: ["reservation"],
+          pt: "reservation / room 407 / two nights —— 办理入住的是<b>酒店前台</b>。她提到餐厅几点开，但那是酒店里的餐厅，不代表她是服务员。" },
+        { n: 9, stem: "What will the man do in about an hour?",
+          opts: ["Check out of his room.", "Take a city tour.", "Go for a meal."],
+          ans: "C",
+          ev: "At seven, in just over an hour.",
+          ek: ["in just over an hour"],
+          pt: "餐厅七点开，<b>in just over an hour</b> 之后他就去吃饭。check out 是离店，原文说的是住两晚。" }
+      ]
+    },
+    {
+      n: 8, title: "留在芬兰工作", scene: "访谈 · 在芬兰的生活与工作",
+      lines: [
+        { r: "W", t: "I hear you studied in Finland." },
+        { r: "M", t: "Yeah. I did a degree in Engineering at Tampere Technical University, and then I worked in a small software company in Helsinki." },
+        { r: "W", t: "Why did you decide to [[stay in Finland]]?" },
+        { r: "M", t: "I was very interested in the [[job]]. I wanted to put my training into practice. In turn, I learned a lot from this experience." },
+        { r: "W", t: "What time do you start in the mornings?" },
+        { r: "M", t: "I usually leave home at 7:30 and cycle for about [[half an hour]] to work." },
+        { r: "W", t: "Are the hours flexible?" },
+        { r: "M", t: "In theory, yes, but I normally finish at 4 p.m. I sometimes finish earlier if I take a very [[short lunch break]]." },
+        { r: "W", t: "Do you go out for lunch?" },
+        { r: "M", t: "Occasionally, but I like eating in the [[company canteen]]." }
+      ],
+      Q: [
+        { n: 10, stem: "What made the man choose to stay in Finland?",
+          opts: ["His study.", "The lifestyle.", "His job."],
+          ans: "C",
+          ev: "I was very interested in the job.",
+          ek: ["interested in the job"],
+          pt: "very <b>interested in the job</b> —— 因为工作。study 是过去的事，问到为什么留下时他说的是工作。" },
+        { n: 11, stem: "When does the man usually get to work?",
+          opts: ["At about 7:30.", "At about 8:00.", "At about 8:30."],
+          ans: "B",
+          ev: "I usually leave home at 7:30 and cycle for about half an hour to work.",
+          ek: ["7:30", "half an hour"],
+          pt: "7:30 出门 + 骑车约<b>半小时</b> = 约 8:00 到。7:30 是出门时间，这道题<b>必须算一下</b>。" },
+        { n: 12, stem: "What will the man do if he wants to finish work earlier?",
+          opts: ["Rest less at noon.", "Turn to his co-workers.", "Eat in the company canteen."],
+          ans: "A",
+          ev: "I sometimes finish earlier if I take a very short lunch break.",
+          ek: ["short lunch break"],
+          pt: "take a very <b>short lunch break</b> —— 中午少休息。company canteen 是他平时吃饭的地方，不是提前下班的办法。" }
+      ]
+    },
+    {
+      n: 9, title: "难懂的讲座", scene: "课后 · 讨论讲座内容",
+      lines: [
+        { r: "W", t: "I'm glad that's over. It was a [[hard lecture]]. What did you think?" },
+        { r: "M", t: "Really difficult. The concepts are hard to [[grasp]] sometimes." },
+        { r: "W", t: "Well, I'm glad it wasn't just me who found it difficult to understand." },
+        { r: "M", t: "Look! Why don't we sit here and [[talk it over]]? It might make things clearer for us." },
+        { r: "W", t: "That's a great idea, but I've got a course now with Dr. Mellor from 12 to 1 p.m. I'm free after that." },
+        { r: "M", t: "OK, I'll go to the [[library]] for half an hour to review my notes from the lecture and see if I can find any books from the [[reading list]]." },
+        { r: "W", t: "You mean you didn't read anything about it [[before you went to the lecture]]?" },
+        { r: "M", t: "No. Did you?" },
+        { r: "W", t: "Not really." },
+        { r: "M", t: "Maybe that's why we didn't understand it then. Anyway, it's almost 12 now. Let's get together at, say, [[ten past one]]." },
+        { r: "W", t: "OK. See you then." }
+      ],
+      Q: [
+        { n: 13, stem: "What does the man suggest doing?",
+          opts: ["Having a discussion.", "Asking Dr. Mellor for help.", "Making a reading list."],
+          ans: "A",
+          ev: "Why don't we sit here and talk it over?",
+          ek: ["talk it over"],
+          pt: "<b>talk it over</b> —— 坐下来讨论一下。Dr. Mellor 是女士接下来要上的课的老师，不是去求助的对象。" },
+        { n: 14, stem: "What will the woman do next?",
+          opts: ["Review some notes.", "Attend a class.", "Go to the library."],
+          ans: "B",
+          ev: "I've got a course now with Dr. Mellor from 12 to 1 p.m.",
+          ek: ["course"],
+          pt: "got a <b>course</b> now —— 她马上要去上课。去图书馆复习笔记的是男士，注意别张冠李戴。" },
+        { n: 15, stem: "What did the speakers say about the lecture?",
+          opts: ["They didn't prepare for it.", "They couldn't hear clearly in class.", "They were unfamiliar with the lecturer."],
+          ans: "A",
+          ev: "You mean you didn't read anything about it before you went to the lecture?",
+          ek: ["didn't read anything"],
+          pt: "didn't read anything <b>before</b> —— 课前没准备。听不清、不熟悉讲师原文都没提。" },
+        { n: 16, stem: "When will the speakers meet?",
+          opts: ["At 12 p.m.", "At 1 p.m.", "At 1:10 p.m."],
+          ans: "C",
+          ev: "Let's get together at, say, ten past one.",
+          ek: ["ten past one"],
+          pt: "<b>ten past one</b> = 1:10。12 点是现在的时刻，1 点是女士下课的时间，1:10 才是约定的见面时间 —— 三个时间都在原文里，要分清。" }
+      ]
+    },
+    {
+      n: 10, title: "节水与慈善洗车", scene: "广播 · 生活节水倡议",
+      lines: [
+        { r: "N", t: "Good morning, everyone! Today I'd like to share some practical ways to [[save water]] in our daily lives. In fact, we have all been told not to leave the water running while brushing our teeth or washing our faces. Another good habit is taking [[shorter showers]] — every minute counts." },
+        { r: "N", t: "When it comes to doing the dishes, using the [[dishwasher]] is much more efficient than washing the dishes by hand, but only if you [[fill it up]]. If you use the dishwasher for only a few plates or glasses, you will end up wasting more water." },
+        { r: "N", t: "Does your car need a wash? Get down to [[Lumsden College]] this weekend, where they are having a [[charity car wash]]. The event will take place at the college parking lot, where the students will be washing cars for a good cause — that's on Saturday, the 4th, from eight in the morning till eight in the evening." },
+        { r: "N", t: "And the prices are pretty good, too — just [[ten dollars]] for the outside of your car and [[eight dollars]] for the inside. If you want the [[full service]], outside and inside, it will cost you only [[fifteen dollars]]. That's not too bad. But the main thing is that all the money raised will go to the [[homeless people]] in the area. So if your car is dirty, you know where to take it this weekend." }
+      ],
+      Q: [
+        { n: 17, stem: "What can people do to save water according to the speaker?",
+          opts: ["Brush teeth quickly.", "Wash face less often.", "Have a shorter bath."],
+          ans: "C",
+          ev: "Another good habit is taking shorter showers",
+          ek: ["shorter showers"],
+          pt: "<b>shorter showers</b> —— 缩短淋浴时间。刷牙那条原文说的是「别一直开着水」，不是「刷得快」。" },
+        { n: 18, stem: "How can people save water when washing the dishes?",
+          opts: ["By washing them in a full dishwasher.", "By washing a few of them at a time.", "By washing them by hand."],
+          ans: "A",
+          ev: "but only if you fill it up",
+          ek: ["fill it up"],
+          pt: "用洗碗机更省水，<b>but only if you fill it up</b> —— 前提是装满。洗几个就开机、手洗，原文都说更浪费水。" },
+        { n: 19, stem: "How much is it for a full car wash?",
+          opts: ["$8.", "$10.", "$15."],
+          ans: "C",
+          ev: "If you want the full service, outside and inside, it will cost you only fifteen dollars.",
+          ek: ["full service", "fifteen dollars"],
+          pt: "<b>full service</b>（里外都洗）= <b>15 美元</b>。10 是洗车外，8 是洗车内，三个价格都在原文里，问的是「全套」。" },
+        { n: 20, stem: "What is the purpose of the car wash activity?",
+          opts: ["To help the homeless.", "To promote water conservation.", "To collect money for Lumsden students."],
+          ans: "A",
+          ev: "all the money raised will go to the homeless people in the area",
+          ek: ["homeless people"],
+          pt: "all the money raised will go to the <b>homeless people</b> —— 钱给无家可归的人。学生只是洗车的人，钱不是给学生的，这是最容易错的干扰项。" }
+      ]
+    }
+  ];
+
+  /* 四个考点（概览右侧） */
+  var STRAT = [
+    { h: "① 时间题要动笔算", b: "第 11 题 7:30 出门 + 骑车半小时 = 约 8:00 到；第 16 题三个时间都在原文里，要分清「现在的时刻／下课时间／约定时间」。" },
+    { h: "② 别把出现过的词当成答案", b: "第 7 题 cafe 是过去吃午饭的地方，第 14 题 library 是男士要去的地方，第 20 题 Lumsden 学生只是洗车的人。听到词先问一句：这是谁、什么时候。" },
+    { h: "③ 同义替换是常态", b: "understaffed → aren't enough people；bathroom / cooker → facilities；hard lecture + hard to grasp → didn't prepare for it。选项几乎不会照抄原文。" },
+    { h: "④ 反问和反话要听语气", b: "第 3 题 perfect for a football stadium 是反话，真实意思是食堂的灯太亮；第 4、12 题答案都在 But 后面。" }
+  ];
+
+  /* ================= 数据区 B：优秀表达（常考短语搭配） ================= */
+  var LEX = {
+    1: [
+      { w: "be off to", pos: "phr.", cn: "正要去（某地）", ex: "Where are you <b>off to</b>?", zh: "你这是要去哪儿？" },
+      { w: "on the corner", pos: "phr.", cn: "在街角（拐角处）", ex: "Have you tried that new place <b>on the corner</b>?", zh: "街角那家新店你试过没有？" }
+    ],
+    2: [
+      { w: "hesitate to do sth", pos: "phr.", cn: "犹豫要不要做某事", ex: "I'm <b>hesitating to wear</b> this dress.", zh: "我还在犹豫要不要穿这条裙子。" },
+      { w: "go for it", pos: "phr.", cn: "大胆去做、放手一试", ex: "You should definitely <b>go for it</b>.", zh: "你绝对应该大胆试一试。" },
+      { w: "flashy", pos: "adj.", cn: "花哨的、太扎眼的", ex: "I'm worried it might be too <b>flashy</b> for a birthday party.", zh: "我怕它去生日聚会显得太扎眼。" }
+    ],
+    3: [
+      { w: "don't you think", pos: "phr.", cn: "你不觉得吗（征询看法）", ex: "it's a little too bright, <b>don't you think</b>?", zh: "有点太亮了，你不觉得吗？" },
+      { w: "I'd say", pos: "phr.", cn: "要我说、我看（委婉表态）", ex: "<b>I'd say</b> it's perfect for a football stadium.", zh: "要我说，这亮度配足球场正合适。" }
+    ],
+    4: [
+      { w: "be in bad shape", pos: "phr.", cn: "状况很差、坏得厉害", ex: "the bathroom is <b>in bad shape</b>", zh: "浴室状况很糟" },
+      { w: "look for", pos: "phr.", cn: "寻找（题干高频）", ex: "I'm <b>looking for</b> a new flat.", zh: "我在找新公寓。" },
+      { w: "be close to", pos: "phr.", cn: "离……很近", ex: "Your flat is so <b>close to</b> the college.", zh: "你的公寓离学院这么近。" }
+    ],
+    5: [
+      { w: "understaffed", pos: "adj.", cn: "人手不足的", ex: "Our team is <b>understaffed</b> right now.", zh: "我们团队现在人手不足。" },
+      { w: "feel guilty", pos: "phr.", cn: "感到过意不去、内疚", ex: "I'd <b>feel guilty</b> leaving them to handle everything.", zh: "把一切都留给他们处理，我会过意不去。" },
+      { w: "use up", pos: "phr.", cn: "用完、用光", ex: "Why doesn't Andy <b>use up</b> his vacation weeks?", zh: "安迪为什么不用完年假？" }
+    ],
+    6: [
+      { w: "go into effect", pos: "phr.", cn: "开始生效、开始实行", ex: "When does it <b>go into effect</b>?", zh: "什么时候开始生效？" },
+      { w: "pack sth up", pos: "phr.", cn: "把……打包、收拾", ex: "I don't know when I'll have the time to <b>pack this stuff up</b>.", zh: "我都不知道什么时候有空把这些东西打包。" },
+      { w: "promote", pos: "v.", cn: "提升、晋升", ex: "I heard from Mark that you were <b>promoted</b>", zh: "听马克说你升职了" },
+      { w: "storeroom", pos: "n.", cn: "储藏室", ex: "Could you see if there's an extra box in the <b>storeroom</b>?", zh: "你能去看看储藏室里还有没有多余的箱子吗？" }
+    ],
+    7: [
+      { w: "make a reservation", pos: "phr.", cn: "预订（房间、座位）", ex: "I have a <b>reservation</b> under the name of Black.", zh: "我用布莱克的名字订了房。" },
+      { w: "a view of", pos: "phr.", cn: "能看到……的景色", ex: "room 407, which has a lovely <b>view of the city</b>", zh: "407 房，能看到很漂亮的城市景色" },
+      { w: "local dishes", pos: "n.", cn: "当地菜、地方风味", ex: "We serve some wonderful <b>local dishes</b>.", zh: "我们供应一些很棒的当地菜。" },
+      { w: "look forward to", pos: "phr.", cn: "期待（to 是介词，后接名词/doing）", ex: "I'm <b>looking forward to</b> it.", zh: "我很期待。" },
+      { w: "check out", pos: "phr.", cn: "办理退房（结账离开）", ex: "<b>Check out</b> of his room.", zh: "退房。（选项）" }
+    ],
+    8: [
+      { w: "put sth into practice", pos: "phr.", cn: "把……付诸实践", ex: "I wanted to <b>put my training into practice</b>.", zh: "我想把学到的东西付诸实践。" },
+      { w: "in turn", pos: "phr.", cn: "反过来；依次", ex: "<b>In turn</b>, I learned a lot from this experience.", zh: "反过来，我也从这段经历中学到很多。" },
+      { w: "flexible", pos: "adj.", cn: "灵活的、可调整的", ex: "Are the hours <b>flexible</b>?", zh: "工作时间灵活吗？" },
+      { w: "in theory", pos: "phr.", cn: "理论上（实际未必）", ex: "<b>In theory</b>, yes, but I normally finish at 4 p.m.", zh: "理论上是，不过我一般四点就下班了。" },
+      { w: "canteen", pos: "n.", cn: "（单位、学校的）食堂", ex: "I like eating in the <b>company canteen</b>.", zh: "我喜欢在公司食堂吃饭。" }
+    ],
+    9: [
+      { w: "grasp", pos: "v.", cn: "理解、领会", ex: "The concepts are hard to <b>grasp</b> sometimes.", zh: "有些概念有时候很难领会。" },
+      { w: "talk sth over", pos: "phr.", cn: "把……好好谈一谈、商量", ex: "Why don't we sit here and <b>talk it over</b>?", zh: "我们干吗不坐这儿把它讨论一下？" },
+      { w: "review one's notes", pos: "phr.", cn: "复习笔记", ex: "I'll go to the library to <b>review my notes</b> from the lecture.", zh: "我去图书馆复习一下讲座笔记。" },
+      { w: "reading list", pos: "n.", cn: "（课程指定的）阅读书目", ex: "see if I can find any books from the <b>reading list</b>", zh: "看看能不能找到书单上的书" },
+      { w: "ten past one", pos: "phr.", cn: "一点十分（= 1:10）", ex: "Let's get together at, say, <b>ten past one</b>.", zh: "我们一点十分左右碰头吧。" }
+    ],
+    10: [
+      { w: "leave the water running", pos: "phr.", cn: "让水一直流着", ex: "not to <b>leave the water running</b> while brushing our teeth", zh: "刷牙时别让水一直流着" },
+      { w: "every minute counts", pos: "phr.", cn: "每一分钟都算数、分秒必争", ex: "taking shorter showers — <b>every minute counts</b>", zh: "缩短淋浴时间 —— 每一分钟都算数" },
+      { w: "when it comes to", pos: "phr.", cn: "说到、谈到（后接名词/doing）", ex: "<b>When it comes to</b> doing the dishes, using the dishwasher is much more efficient", zh: "说到洗碗，用洗碗机效率高得多" },
+      { w: "fill sth up", pos: "phr.", cn: "把……装满", ex: "but only if you <b>fill it up</b>", zh: "但前提是你要把它装满" },
+      { w: "charity", pos: "n.", cn: "慈善（活动）", ex: "they are having a <b>charity car wash</b>", zh: "他们在办慈善洗车" },
+      { w: "full service", pos: "n.", cn: "全套服务", ex: "If you want the <b>full service</b>, outside and inside", zh: "如果你要全套服务，里外都洗" }
+    ]
+  };
+
+  /* ================= 数据区 C：全卷长难词 ================= */
+  var LEXW = [
+    { w: "hesitate", ipa: "/ˈhezɪteɪt/", pos: "v.", cn: "犹豫、迟疑", src: 2,
+      col: ["hesitate to do sth 犹豫要不要做", "hesitate about / over sth 对…犹豫", "without hesitation 毫不犹豫地"],
+      der: ["hesitation n. 犹豫", "hesitant adj. 犹豫的"] },
+    { w: "flashy", ipa: "/ˈflæʃi/", pos: "adj.", cn: "花哨的、太扎眼的", src: 2,
+      col: ["flashy clothes 花哨的衣服", "a flashy car 扎眼的车"],
+      der: ["flash n. 闪光；v. 闪过", "flashily adv. 花哨地"] },
+    { w: "dissatisfied", ipa: "/ˌdɪsˈsætɪsfaɪd/", pos: "adj.", cn: "不满意的", src: 4,
+      col: ["be dissatisfied with sth 对…不满意", "a dissatisfied customer 不满的顾客"],
+      der: ["satisfy v. 使满意", "satisfaction n. 满意", "satisfactory adj. 令人满意的"] },
+    { w: "facility", ipa: "/fəˈsɪləti/", pos: "n.", cn: "设施、设备", src: 4,
+      col: ["public facilities 公共设施", "sports facilities 体育设施", "facilities for …方面的设施"],
+      der: ["facilitate v. 促进；使便利"] },
+    { w: "understaffed", ipa: "/ˌʌndəˈstɑːft/", pos: "adj.", cn: "人手不足的", src: 5,
+      col: ["be badly understaffed 严重缺人", "an understaffed hospital 人手不足的医院"],
+      der: ["staff n. 员工；v. 配备人员", "staffing n. 人员配备"] },
+    { w: "guilty", ipa: "/ˈɡɪlti/", pos: "adj.", cn: "内疚的；有罪的", src: 5,
+      col: ["feel guilty about sth 对…感到内疚", "be guilty of 犯有…罪", "a guilty look 心虚的表情"],
+      der: ["guilt n. 内疚；罪行", "guiltily adv. 内疚地"] },
+    { w: "promote", ipa: "/prəˈməʊt/", pos: "v.", cn: "晋升；促进；推销", src: 6,
+      col: ["be promoted to 被提升为", "promote sth to sb 向某人推销", "promote development 促进发展"],
+      der: ["promotion n. 晋升；促销", "promotional adj. 促销的"] },
+    { w: "reservation", ipa: "/ˌrezəˈveɪʃn/", pos: "n.", cn: "预订；保留意见", src: 7,
+      col: ["make a reservation 预订", "a reservation for two 订两人的位", "without reservation 毫无保留地"],
+      der: ["reserve v. 预订；保留", "reserved adj. 矜持的；预留的"] },
+    { w: "canteen", ipa: "/kænˈtiːn/", pos: "n.", cn: "食堂、餐厅", src: 8,
+      col: ["the school canteen 学校食堂", "eat in the canteen 在食堂吃饭"],
+      der: [] },
+    { w: "flexible", ipa: "/ˈfleksəbl/", pos: "adj.", cn: "灵活的、可弯曲的", src: 8,
+      col: ["flexible working hours 弹性工作时间", "a flexible approach 灵活的方法", "be flexible about sth 对…灵活"],
+      der: ["flexibility n. 灵活性", "flexibly adv. 灵活地"] },
+    { w: "grasp", ipa: "/ɡrɑːsp/", pos: "v.", cn: "抓住；理解、领会", src: 9,
+      col: ["grasp the meaning 理解意思", "grasp an opportunity 抓住机会", "beyond one's grasp 力所不及"],
+      der: ["grasping adj. 贪婪的"] },
+    { w: "efficient", ipa: "/ɪˈfɪʃnt/", pos: "adj.", cn: "高效的", src: 10,
+      col: ["an efficient way 有效的方法", "be efficient at sth 擅长做…", "energy-efficient 节能的"],
+      der: ["efficiency n. 效率", "efficiently adv. 高效地"] },
+    { w: "conservation", ipa: "/ˌkɒnsəˈveɪʃn/", pos: "n.", cn: "保护、节约", src: 10,
+      col: ["water conservation 节约用水", "energy conservation 节能", "wildlife conservation 野生动物保护"],
+      der: ["conserve v. 保护；节约", "conservationist n. 环保主义者"] },
+    { w: "charity", ipa: "/ˈtʃærəti/", pos: "n.", cn: "慈善；慈善机构", src: 10,
+      col: ["a charity event 慈善活动", "raise money for charity 为慈善募捐", "give to charity 捐给慈善机构"],
+      der: ["charitable adj. 慈善的", "charitably adv. 慈善地"] },
+    { w: "homeless", ipa: "/ˈhəʊmləs/", pos: "adj.", cn: "无家可归的", src: 10,
+      col: ["homeless people 无家可归的人", "the homeless 无家可归者（总称）"],
+      der: ["home n. 家", "homelessness n. 无家可归"] }
+  ];
+
+  /* ================= 渲染 ================= */
+  D.forEach(function (d) { byN[d.n] = d; });
+  var UNITS = {};
+  function buildUnits(d) {
+    var arr = [];
+    d.lines.forEach(function (ln) {
+      sents(strip(ln.t)).forEach(function (s) {
+        arr.push({ i: arr.length, r: ln.r, t: s });
+      });
+    });
+    UNITS[d.n] = arr;
+  }
+  D.forEach(buildUnits);
+
+  function qHTML(q) {
+    var st = String(q.stem || ""), tail = "";
+    if (/[?.!]$/.test(st)) { tail = st.slice(-1); st = st.slice(0, -1); }
+    var acts = '<span class="qacts">' +
+      '<button class="btn gray ansb" data-q="' + q.n + '">✓ 答案</button>' +
+      '<button class="btn gray evb" data-q="' + q.n + '">◎ 出处</button>' +
+      '</span>';
+    var h = '<div class="q" data-q="' + q.n + '">' +
+      '<div class="qstem en">' +
+        '<span class="num">' + q.n + '.</span>' + esc(st) +
+        '<span class="qt">' + esc(tail) + acts + '</span>' +
+      '</div>' +
+      '<div class="opts">';
+    ["A", "B", "C"].forEach(function (k, i) {
+      h += '<button class="opt en" data-q="' + q.n + '" data-k="' + k + '">' +
+        '<span class="k">' + k + '.</span><span class="tx">' + esc(q.opts[i]) + '</span>' +
+        '<span class="mk"></span></button>';
+    });
+    h += '</div></div>';
+    return h;
+  }
+
+  function cardHTML(d) {
+    var h = '<section class="card tcard" id="t' + d.n + '" data-n="' + d.n + '">' +
+      '<div class="ctl">' +
+        '<span class="tno">🎧 Text ' + d.n + '</span>' +
+        '<button class="btn ice playbtn" data-play="' + d.n + '">▷ 播放</button>' +
+        '<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+        '<span class="seekwrap">' +
+          '<input type="range" class="seek" data-n="' + d.n + '" min="0" max="100" step="0.1" value="0" aria-label="播放进度">' +
+          '<span class="tlabel" data-time="' + d.n + '">0:00</span>' +
+        '</span>' +
+        '<span class="rates">' +
+          '<button class="rate" data-rate="0.8">0.8× 慢</button>' +
+          '<button class="rate on" data-rate="1">1× 原速</button>' +
+          '<button class="rate" data-rate="1.25">1.25× 快</button>' +
+        '</span>' +
+        '<button class="tab" data-tab="text" data-n="' + d.n + '">▤ 原文</button>' +
+        '<button class="tab" data-tab="cloze" data-n="' + d.n + '">▢ 挖空</button>' +
+        '<span class="stat" data-stat="' + d.n + '">就绪</span>' +
+      '</div>' +
+      '<div class="body2">' +
+        '<div class="qgrid' + (d.Q.length === 1 ? " one" : "") + '">';
+    d.Q.forEach(function (q) { h += qHTML(q); });
+    h += '</div>' +
+        '<div class="pcol">' +
+          '<div class="pempty" id="pempty' + d.n + '">点 <b>▤ 原文</b> 或 <b>◎ 出处</b></div>' +
+          '<div class="panel" id="panel' + d.n + '" hidden></div>' +
+        '</div>' +
+      '</div>' +
+      '</section>';
+    return h;
+  }
+
+  function textHTML(d) {
+    var h = '<div class="ptxt">', k = 0;
+    d.lines.forEach(function (ln) {
+      h += '<p class="turn" data-r="' + ln.r + '"><span class="rl">' + ln.r + '</span><span class="tx">';
+      sents(ln.t).forEach(function (raw) {
+        h += '<span class="sen" data-i="' + k + '">' +
+          raw.replace(/\[\[(.+?)\]\]/g, '<b class="kw">$1</b>') + ' </span>';
+        k++;
+      });
+      h += '</span></p>';
+    });
+    return h + '</div>';
+  }
+
+  function clozeHTML(d) {
+    var total = 0;
+    var body = d.lines.map(function (ln) {
+      var t = ln.t.replace(/\[\[(.+?)\]\]/g, function (_, w) {
+        total++;
+        var n = Math.max(3, Math.min(12, w.replace(/\s+/g, " ").length));
+        return '<button class="gap" data-a="' + esc(w) + '" data-i="' + total + '"' +
+          ' style="--n:' + n + '" title="第 ' + total + ' 空 · 点一下看答案">' +
+          '<i class="rn">' + total + '</i><b class="an">' + esc(w) + '</b></button>';
+      });
+      return '<p class="turn" data-r="' + ln.r + '"><span class="rl">' + ln.r + '</span>' +
+        '<span class="tx">' + t + '</span></p>';
+    }).join("");
+    return '<div class="pcloze">' +
+      '<div class="hintline">边听边填：听到关键信息就在空格处写下来（纸上或口头），听完点空格核对。本段共 <b>' + total + '</b> 个空。</div>' +
+      body + '</div>';
+  }
+
+  function lexCard(x) {
+    var col = (x.col || []).map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join("");
+    var der = (x.der || []).map(function (d) { return '<span class="der">' + esc(d) + '</span>'; }).join('<span class="dot">·</span>');
+    return '<div class="lex" data-w="' + esc(x.w) + '">' +
+      '<div class="lw">' + esc(x.w) +
+        (x.ipa ? '<span class="ipa">' + esc(x.ipa) + '</span>' : '') +
+        (x.pos ? '<span class="pos">' + esc(x.pos) + '</span>' : '') +
+        '<button class="say" data-say="' + esc(x.w) + '" title="读一遍">🔊</button>' +
+      '</div>' +
+      '<div class="lc"><span class="src">Text ' + x.src + '</span>' + esc(x.cn) + '</div>' +
+      (col ? '<div class="lcol"><span class="lt">搭配</span>' + col + '</div>' : '') +
+      (der ? '<div class="lder"><span class="lt">派生</span>' + der + '</div>' : '') +
+      '</div>';
+  }
+  function renderLexAll() {
+    var words = LEXW.slice().sort(function (a, b) { return a.src - b.src; });
+    var phrs = [];
+    Object.keys(LEX).forEach(function (k) {
+      LEX[k].forEach(function (x) {
+        phrs.push({ w: x.w, pos: x.pos, cn: x.cn, ex: x.ex, zh: x.zh, src: parseInt(k, 10) });
+      });
+    });
+    phrs.sort(function (a, b) { return a.src - b.src; });
+    $("#wordlist").innerHTML = words.map(lexCard).join("");
+    $("#phrlist").innerHTML = phrs.map(lexCard).join("");
+    $("#wcount").textContent = words.length;
+    $("#pcount").textContent = phrs.length;
+  }
+
+  var OPEN = {};
+  function showPanel(n, kind, force) {
+    var d = byN[n], panel = $("#panel" + n), ph = $("#pempty" + n);
+    var tabs = $$('.tab[data-n="' + n + '"]');
+    if (!panel) return;
+    if (OPEN[n] === kind && !force) kind = null;
+    OPEN[n] = kind;
+    tabs.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === kind); });
+    if (!kind) { panel.hidden = true; panel.innerHTML = ""; if (ph) ph.hidden = false; return; }
+    panel.hidden = false;
+    if (ph) ph.hidden = true;
+    if (kind === "text") {
+      panel.innerHTML = textHTML(d);
+    } else {
+      panel.innerHTML = '<div class="pbar"><span class="pill">挖空任务</span>' +
+        '<span class="grow"></span>' +
+        '<button class="btn gray mini" data-gapall="1" data-n="' + n + '">全部显示</button>' +
+        '<button class="btn gray mini" data-gapall="0" data-n="' + n + '">全部隐藏</button></div>' + clozeHTML(d);
+    }
+  }
+
+  function findQ(qn) {
+    var hit = null;
+    D.forEach(function (d) {
+      d.Q.forEach(function (x) { if (x.n === qn) hit = { d: d, q: x }; });
+    });
+    return hit;
+  }
+  function clearEv(n) {
+    var panel = $("#panel" + n);
+    if (!panel) return;
+    $$(".sen.evon", panel).forEach(function (s) { s.classList.remove("evon"); });
+    $$(".evkw", panel).forEach(function (m) {
+      var t = document.createTextNode(m.textContent);
+      if (m.parentNode) m.parentNode.replaceChild(t, m);
+    });
+  }
+  function showEv(n, q) {
+    showPanel(n, "text", true);
+    var panel = $("#panel" + n);
+    if (!panel) return null;
+    var key = strip(q.ev || "");
+    var hit = null;
+    if (key) {
+      $$(".sen", panel).forEach(function (s) {
+        if (!hit && s.textContent.indexOf(key) >= 0) hit = s;
+      });
+    }
+    if (!hit) return null;
+    hit.classList.add("evon");
+    wrapText(hit, q.ek || [], "evkw");
+    var pcol = hit.closest ? hit.closest(".pcol") : null;
+    if (pcol && pcol.scrollHeight > pcol.clientHeight + 4) {
+      var pr = pcol.getBoundingClientRect(), hr = hit.getBoundingClientRect();
+      pcol.scrollTop += (hr.top - pr.top) - pcol.clientHeight * 0.22;
+    }
+    return hit;
+  }
+
+  function sayOne(btn, text) {
+    if (!syn) { toast("这台设备暂时不能朗读"); return; }
+    if (LEXPLAY.on) lexStop();
+    var wasOn = btn.classList.contains("on");
+    $$(".lex .say.on").forEach(function (b) { b.classList.remove("on"); });
+    try { syn.cancel(); } catch (e) { }
+    if (wasOn) return;
+    stop(true);
+    var u;
+    try { u = new window.SpeechSynthesisUtterance(speakable(text)); }
+    catch (e) { toast("这台设备暂时不能朗读"); return; }
+    var v = VOICES.f || VOICES.m;
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "en-US"; }
+    u.rate = P.rate; u.pitch = 1; u.volume = 1;
+    btn.classList.add("on");
+    u.onend = function () { btn.classList.remove("on"); };
+    u.onerror = function () { btn.classList.remove("on"); };
+    try { syn.speak(u); } catch (e) { btn.classList.remove("on"); }
+  }
+
+  var LEXPLAY = { q: [], i: -1, rep: 0, on: false, times: 1, btn: null };
+  function lexHi(i) {
+    $$(".lex.reading").forEach(function (e) { e.classList.remove("reading"); });
+    if (i == null || !LEXPLAY.q[i]) return;
+    var el = LEXPLAY.q[i];
+    el.classList.add("reading");
+    try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { }
+  }
+  function lexStopUI() {
+    LEXPLAY.on = false; LEXPLAY.i = -1; LEXPLAY.rep = 0;
+    lexHi(null);
+    var b = LEXPLAY.btn;
+    if (b) {
+      b.textContent = b.getAttribute("data-label") || "🔊 跟读";
+      b.classList.remove("on");
+    }
+    LEXPLAY.btn = null;
+  }
+  function lexStop() {
+    LEXPLAY.on = false;
+    if (syn) { try { syn.cancel(); } catch (e) { } }
+    lexStopUI();
+  }
+  function lexStep() {
+    if (!LEXPLAY.on) return;
+    if (LEXPLAY.rep <= 0) {
+      LEXPLAY.i++;
+      if (LEXPLAY.i >= LEXPLAY.q.length) {
+        toast(LEXPLAY.times > 1 ? "读完两遍啦 —— 再点一次可以重听" : "读完啦 —— 再点一次可以重听");
+        lexStopUI(); return;
+      }
+      LEXPLAY.rep = LEXPLAY.times;
+      lexHi(LEXPLAY.i);
+    }
+    LEXPLAY.rep--;
+    var el = LEXPLAY.q[LEXPLAY.i], u;
+    try { u = new window.SpeechSynthesisUtterance(speakable(el.getAttribute("data-w") || "")); }
+    catch (e) { lexStopUI(); return; }
+    var v = VOICES.f || VOICES.m;
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "en-US"; }
+    u.rate = P.rate; u.pitch = 1; u.volume = 1;
+    var gap = LEXPLAY.rep > 0 ? 260 : 150;
+    u.onend = function () { if (LEXPLAY.on) setTimeout(lexStep, gap); };
+    u.onerror = function () { if (LEXPLAY.on) setTimeout(lexStep, gap); };
+    try { syn.speak(u); } catch (e) { lexStopUI(); }
+  }
+  function lexGo(scope, times, btn) {
+    if (LEXPLAY.on && LEXPLAY.btn === btn) { lexStop(); return; }
+    if (!syn) { toast("这台设备暂时不能朗读"); return; }
+    stop(true);
+    if (LEXPLAY.on) { LEXPLAY.on = false; try { syn.cancel(); } catch (e) { } lexStopUI(); }
+    lexCollect(scope);
+    if (!LEXPLAY.q.length) { toast("还没有可朗读的语料"); return; }
+    $$(".lex .say.on").forEach(function (b) { b.classList.remove("on"); });
+    LEXPLAY.on = true; LEXPLAY.i = -1; LEXPLAY.rep = 0;
+    LEXPLAY.times = times; LEXPLAY.btn = btn;
+    if (btn) {
+      if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
+      btn.textContent = "■ 停止";
+      btn.classList.add("on");
+    }
+    lexStep();
+  }
+  function lexCollect(scope) {
+    LEXPLAY.q = [].slice.call($$(scope === "expr" ? "#phrlist .lex" : "#wordlist .lex"));
+  }
+
+  /* ================= 播放引擎 ================= */
+  var syn = window.speechSynthesis;
+  var VOICES = { m: null, f: null };
+  var MP3 = {};
+  var SRC = {};
+  var AUDNAME = {};
+  var P = { n: 0, i: 0, playing: false, rate: 1, timer: 0, audio: null, startAt: null };
+  var AUD = {};
+  var SEEK = { drag: false };
+
+  function fmtTime(s) {
+    if (!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+  function setSeek(n, pct, label) {
+    pct = Math.max(0, Math.min(100, pct || 0));
+    var el = $('.seek[data-n="' + n + '"]');
+    if (el) { el.value = pct; el.style.setProperty("--p", pct + "%"); }
+    var lb = $('[data-time="' + n + '"]');
+    if (lb && label != null) lb.textContent = label;
+  }
+  function audFor(n) {
+    if (AUD[n]) return AUD[n];
+    var url = SRC[n] || (MP3[n] ? "text" + n + ".mp3" : null);
+    if (!url) return null;
+    var a;
+    try { a = new Audio(); } catch (e) { return null; }
+    a.preload = "metadata";
+    a.src = url;
+    a.onloadedmetadata = function () {
+      var d = a.duration || 0;
+      setSeek(n, 0, "0:00 / " + fmtTime(d));
+    };
+    a.ontimeupdate = function () {
+      if (P.audio !== a || SEEK.drag) return;
+      var d = a.duration || 0;
+      if (!d) return;
+      setSeek(n, a.currentTime / d * 100, fmtTime(a.currentTime) + " / " + fmtTime(d));
+    };
+    a.onended = function () { if (P.n === n) stop(); };
+    AUD[n] = a;
+    return a;
+  }
+
+  function pickVoices() {
+    if (!syn) return;
+    var vs = syn.getVoices() || [];
+    var en = vs.filter(function (v) { return /^en([-_]|$)/i.test(v.lang || ""); });
+    if (!en.length) en = vs;
+    if (!en.length) return;
+    VOICES.m = en.filter(function (v) { return /david|mark|george|james|guy|ryan|alex|male/i.test(v.name); })[0] || null;
+    VOICES.f = en.filter(function (v) { return /zira|hazel|susan|samantha|karen|serena|aria|jenny|female|libby/i.test(v.name); })[0] || null;
+    if (!VOICES.m) VOICES.m = en[0];
+    if (!VOICES.f) VOICES.f = (en[1] || en[0]);
+    if (VOICES.m === VOICES.f) VOICES.f = en.filter(function (v) { return v !== VOICES.m; })[0] || VOICES.m;
+  }
+  if (syn) {
+    pickVoices();
+    if (typeof syn.addEventListener === "function") {
+      syn.addEventListener("voiceschanged", pickVoices);
+    }
+  }
+
+  function setBtn(n, playing) {
+    var b = $('.playbtn[data-play="' + n + '"]');
+    var card = $("#t" + n);
+    if (b) { b.textContent = playing ? "■ 停止" : "▷ 播放"; b.classList.toggle("on", !!playing); }
+    if (card) card.classList.toggle("playing", !!playing);
+  }
+  function setStat(n, s) {
+    var el = $('[data-stat="' + n + '"]');
+    if (el) el.textContent = s;
+  }
+  function highlight(n, i) {
+    $$(".sen.on").forEach(function (e) { e.classList.remove("on"); });
+    if (!n || i == null) return;
+    var t = $('#t' + n + ' .sen[data-i="' + i + '"]');
+    if (t) t.classList.add("on");
+  }
+
+  function stop(silent) {
+    clearTimeout(P.timer);
+    P.timer = 0;
+    if (syn) { try { syn.cancel(); } catch (e) { } }
+    if (P.audio) {
+      try { P.audio.pause(); P.audio.currentTime = 0; } catch (e) { }
+      if (P.n) setSeek(P.n, 0, "0:00");
+      P.audio = null;
+    }
+    if (P.n) { setBtn(P.n, false); if (!silent) setStat(P.n, "已停止"); }
+    highlight(null);
+    P.playing = false;
+  }
+
+  function speakFrom(n, i) {
+    var U = UNITS[n] || [];
+    if (!P.playing || P.n !== n) return;
+    if (i >= U.length) {
+      P.playing = true;
+      setBtn(n, false);
+      setStat(n, "已播完 · 共 " + U.length + " 句");
+      highlight(null);
+      P.playing = false;
+      return;
+    }
+    P.i = i;
+    var u;
+    try {
+      u = new window.SpeechSynthesisUtterance(U[i].t);
+    } catch (e) { stop(); toast("这台设备暂时不能朗读"); return; }
+    var v = (U[i].r === "M" || U[i].r === "N") ? VOICES.m : VOICES.f;
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "en-US"; }
+    u.rate = P.rate; u.pitch = 1; u.volume = 1;
+    setStat(n, "播放中 " + (i + 1) + " / " + U.length);
+    setSeek(n, (i + 1) / U.length * 100, "第 " + (i + 1) + " / " + U.length + " 句");
+    highlight(n, i);
+    u.onend = function () {
+      if (!P.playing || P.n !== n) return;
+      P.timer = setTimeout(function () { speakFrom(n, i + 1); }, 220);
+    };
+    u.onerror = function () {
+      if (!P.playing || P.n !== n) return;
+      P.timer = setTimeout(function () { speakFrom(n, i + 1); }, 220);
+    };
+    try { syn.speak(u); } catch (e) { stop(); }
+  }
+
+  function play(n) {
+    if (LEXPLAY.on) lexStop();
+    if (P.playing && P.n === n) { stop(); return; }
+    stop(true);
+    P.n = n; P.playing = true;
+    P.i = (P.startAt && P.startAt.n === n) ? P.startAt.i : 0;
+    P.startAt = null;
+    setBtn(n, true);
+    var a = (SRC[n] || MP3[n]) ? audFor(n) : null;
+    if (a) {
+      P.audio = a;
+      a.playbackRate = P.rate;
+      try { a.preservesPitch = true; } catch (e) { }
+      setStat(n, "播放中（原声 " + P.rate + "×）");
+      if (!a.duration) setSeek(n, 0, "载入中…");
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () {
+        MP3[n] = false; P.audio = null;
+        toast("这一段原声打不开，先用系统语音顶上");
+        speakFrom(n, 0);
+      });
+      return;
+    }
+    speakFrom(n, P.i || 0);
+  }
+
+  function probeMP3() {
+    for (var i = 1; i <= D.length; i++) {
+      (function (n) {
+        try {
+          var a = new Audio();
+          a.preload = "metadata";
+          a.onloadedmetadata = function () { MP3[n] = true; updAudioBar(); };
+          a.onerror = function () { MP3[n] = false; updAudioBar(); };
+          a.src = "text" + n + ".mp3";
+        } catch (e) { }
+      })(i);
+    }
+  }
+
+  function setRate(r) {
+    P.rate = r;
+    $$(".rate").forEach(function (b) {
+      b.classList.toggle("on", parseFloat(b.getAttribute("data-rate")) === r);
+    });
+    if (P.audio) {
+      try { P.audio.playbackRate = r; } catch (e) { }
+      if (P.n) setStat(P.n, "播放中（原声 " + r + "×）");
+    } else if (P.playing && P.n) {
+      var at = P.i, n = P.n;
+      try { syn.cancel(); } catch (e) { }
+      clearTimeout(P.timer);
+      P.timer = setTimeout(function () { speakFrom(n, at); }, 160);
+    }
+  }
+
+  var AUDDB = "tl_audio_v2";
+  function idbOpen() {
+    return new Promise(function (res, rej) {
+      if (!window.indexedDB) { rej(new Error("no idb")); return; }
+      var r = indexedDB.open(AUDDB, 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore("f"); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+  }
+  function idbSave(n, file) {
+    idbOpen().then(function (db) {
+      db.transaction("f", "readwrite").objectStore("f").put(file, n);
+    }).catch(function () { });
+  }
+  function idbClear() {
+    idbOpen().then(function (db) {
+      db.transaction("f", "readwrite").objectStore("f").clear();
+    }).catch(function () { });
+  }
+  function idbRestore() {
+    idbOpen().then(function (db) {
+      var st = db.transaction("f").objectStore("f").openCursor();
+      st.onsuccess = function (e) {
+        var c = e.target.result;
+        if (!c) { updAudioBar(); return; }
+        try {
+          SRC[c.key] = URL.createObjectURL(c.value);
+          AUDNAME[c.key] = c.value.name || ("Text " + c.key);
+          MP3[c.key] = true;
+        } catch (err) { }
+        c.continue();
+      };
+    }).catch(function () { updAudioBar(); });
+  }
+  function updAudioBar() {
+    var ALL = D.length;
+    var set = {};
+    Object.keys(SRC).forEach(function (k) { set[k] = 1; });
+    for (var i = 1; i <= ALL; i++) { if (MP3[i]) set[i] = 1; }
+    var ns = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+    var el = $("#astat"), clr = $("#clearAudio");
+    if (!el) return;
+    if (clr) clr.hidden = !ns.length;
+    if (!ns.length) {
+      el.className = "astat";
+      el.innerHTML = "当前声音：<b>系统语音合成</b>（没找到 text1–" + ALL + ".mp3）—— 把 mp3 放回本文件夹，或点左边的按钮手动选文件";
+      return;
+    }
+    el.className = "astat onsrc";
+    var allOn = (ns.length === ALL);
+    var list = allOn ? ("Text 1–" + ALL) : ("Text " + ns.join("、"));
+    el.innerHTML = "当前声音：<b>考试原声</b> · 已就位 " + ns.length + " 段（" + list + "）" +
+      (allOn ? "" : "；其余段落仍用系统语音");
+  }
+  function takeFiles(list) {
+    var ALL = D.length;
+    var arr = [].slice.call(list || []);
+    if (!arr.length) return;
+    var got = {}, byName = 0;
+    arr.forEach(function (f) {
+      var m = String(f.name || "").match(/(\d{1,2})/);
+      var k = m ? parseInt(m[1], 10) : 0;
+      if (k >= 1 && k <= ALL && !got[k]) { got[k] = f; byName++; }
+    });
+    if (byName === 0 && arr.length === ALL) {
+      got = {};
+      arr.forEach(function (f, i) { got[i + 1] = f; });
+      byName = ALL;
+    }
+    if (byName === 0) {
+      toast("文件名里没找到 1–" + ALL + " 的编号 —— 重命名成 text1.mp3 这样，或一次选中 " + ALL + " 个");
+      return;
+    }
+    var cnt = 0;
+    Object.keys(got).forEach(function (k) {
+      var f = got[k];
+      try {
+        if (SRC[k]) { try { URL.revokeObjectURL(SRC[k]); } catch (e) { } }
+        SRC[k] = URL.createObjectURL(f);
+        AUDNAME[k] = f.name;
+        MP3[k] = true;
+        idbSave(k, f);
+        cnt++;
+      } catch (e) { }
+    });
+    updAudioBar();
+    toast("已载入 " + cnt + " 段原声" + (cnt < ALL ? "（其余段落仍用合成）" : ""));
+  }
+  function wireAudio() {
+    var fi = $("#audioFile"), lb = $("#loadAudio"), cb = $("#clearAudio");
+    if (lb && fi) {
+      lb.addEventListener("click", function () { fi.click(); });
+      fi.addEventListener("change", function () { takeFiles(fi.files); fi.value = ""; });
+    }
+    if (cb) {
+      cb.addEventListener("click", function () {
+        Object.keys(SRC).forEach(function (k) {
+          try { URL.revokeObjectURL(SRC[k]); } catch (e) { }
+          delete SRC[k]; delete AUDNAME[k];
+        });
+        for (var i = 1; i <= D.length; i++) { MP3[i] = false; }
+        idbClear(); updAudioBar(); toast("已清除原声，回到系统语音");
+      });
+    }
+  }
+
+  /* ================= 渲染与交互 ================= */
+  function render() {
+    var toc = $("#tocBody") || $("#toc");
+    D.forEach(function (d) {
+      var b = document.createElement("button");
+      b.className = "toc-i";
+      b.setAttribute("data-go", "t" + d.n);
+      b.textContent = "Text " + d.n;
+      toc.appendChild(b);
+    });
+    var lb = $('.toc-i[data-go="lexall"]');
+    if (lb && toc !== $("#toc")) toc.appendChild(lb);
+    $("#cards").innerHTML = D.map(cardHTML).join("");
+    $("#ansmap").innerHTML = D.map(function (d) {
+      var v = d.Q.map(function (q) {
+        return '<span class="vq">' + q.n + '</span><button class="amk" data-amk="' + q.n + '" title="点一下遮住 / 显示">' + q.ans + '</button>';
+      }).join("");
+      return '<div class="am"><div class="k">Text ' + d.n + '</div><div class="v">' + v + '</div></div>';
+    }).join("");
+    $("#strat").innerHTML = STRAT.map(function (s) {
+      return '<div class="st"><span class="h">' + esc(s.h) + '</span><span class="b">' + esc(s.b) + '</span></div>';
+    }).join("");
+    renderLexAll();
+  }
+
+  function setTocOpen(open) {
+    var toc = $("#toc"), body = $("#tocBody"), tog = $("#tocTog");
+    if (!toc || !body) return;
+    body.hidden = !open;
+    toc.classList.toggle("open", !!open);
+    if (tog) tog.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.closest("#tocTog")) {
+      setTocOpen($("#tocBody").hidden);
+      return;
+    }
+    var go = t.closest("[data-go]");
+    if (go) {
+      var id = go.getAttribute("data-go");
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      $$(".toc-i").forEach(function (b) { b.classList.toggle("on", b === go); });
+      setTocOpen(false);
+      return;
+    }
+    if (!t.closest("#toc")) setTocOpen(false);
+    var pb = t.closest("[data-play]");
+    if (pb) { play(parseInt(pb.getAttribute("data-play"), 10)); return; }
+    var rt = t.closest(".rate");
+    if (rt) { setRate(parseFloat(rt.getAttribute("data-rate"))); return; }
+    var tb = t.closest(".tab");
+    if (tb) {
+      var tn = parseInt(tb.getAttribute("data-n"), 10);
+      clearEv(tn);
+      $$("#t" + tn + " .evb").forEach(function (b) { b.classList.remove("on"); });
+      showPanel(tn, tb.getAttribute("data-tab"));
+      return;
+    }
+    var sy = t.closest(".say");
+    if (sy) { sayOne(sy, sy.getAttribute("data-say") || ""); return; }
+    if (t.closest("#wRead1")) { lexGo("word", 1, $("#wRead1")); return; }
+    if (t.closest("#wRead2")) { lexGo("word", 2, $("#wRead2")); return; }
+    if (t.closest("#pRead")) { lexGo("expr", 1, $("#pRead")); return; }
+    var amk = t.closest(".amk");
+    if (amk) { amk.classList.toggle("masked"); return; }
+    var eb = t.closest(".evb");
+    if (eb) {
+      var hid = findQ(parseInt(eb.getAttribute("data-q"), 10));
+      if (!hid) return;
+      var en = hid.d.n, eq = hid.q;
+      var wasOn = eb.classList.contains("on");
+      clearEv(en);
+      $$("#t" + en + " .evb").forEach(function (b) { b.classList.remove("on"); });
+      if (wasOn) return;
+      eb.classList.add("on");
+      if (!showEv(en, eq)) {
+        eb.classList.remove("on");
+        toast("这一题还没标依据句");
+      }
+      return;
+    }
+    var ga = t.closest("[data-gapall]");
+    if (ga) {
+      var on = ga.getAttribute("data-gapall") === "1";
+      var n = ga.getAttribute("data-n");
+      $$('#panel' + n + " .gap").forEach(function (g) { g.classList.toggle("on", on); });
+      return;
+    }
+    var gap = t.closest(".gap");
+    if (gap) { gap.classList.toggle("on"); return; }
+    var op = t.closest(".opt");
+    if (op) {
+      var qn = parseInt(op.getAttribute("data-q"), 10);
+      var q = null;
+      D.forEach(function (d) { d.Q.forEach(function (x) { if (x.n === qn) q = x; }); });
+      if (!q) return;
+      var right = op.getAttribute("data-k") === q.ans;
+      op.classList.add(right ? "good" : "bad");
+      op.querySelector(".mk").textContent = right ? "✓" : "✗";
+      return;
+    }
+    var ab = t.closest(".ansb");
+    if (ab) {
+      var aq = findQ(parseInt(ab.getAttribute("data-q"), 10));
+      if (!aq) return;
+      var card = $("#t" + aq.d.n);
+      var opt = card && $('.opt[data-q="' + aq.q.n + '"][data-k="' + aq.q.ans + '"]', card);
+      if (!opt) return;
+      var on2 = opt.classList.toggle("reveal");
+      ab.classList.toggle("on", on2);
+      var mk = opt.querySelector(".mk");
+      if (mk) {
+        if (on2) mk.textContent = "✓";
+        else if (!opt.classList.contains("good")) mk.textContent = "";
+      }
+      opt.title = on2
+        ? ("答案 " + aq.q.ans + " · " + String(aq.q.pt || "").replace(/<[^>]+>/g, ""))
+        : "";
+      return;
+    }
+    if (t.closest("#allHide")) {
+      var masked = $("#ansmap").classList.toggle("maskall");
+      $$(".gap.on").forEach(function (g) { g.classList.remove("on"); });
+      var ah = $("#allHide");
+      if (ah) ah.textContent = masked ? "👁 显示全部答案" : "🙈 遮住全部答案";
+      toast(masked ? "答案已全部遮住 —— 点单个格子揭示，或再点这里全显" : "答案已全部显示");
+      return;
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    var sk = e.target;
+    if (!sk || !sk.classList || !sk.classList.contains("seek")) return;
+    var n = parseInt(sk.getAttribute("data-n"), 10), pct = parseFloat(sk.value) || 0;
+    sk.style.setProperty("--p", pct + "%");
+    var a = AUD[n] || ((SRC[n] || MP3[n]) ? audFor(n) : null);
+    if (a) {
+      var d = a.duration || 0;
+      if (d) {
+        SEEK.drag = true;
+        try { a.currentTime = d * pct / 100; } catch (err) { }
+        var lb = $('[data-time="' + n + '"]');
+        if (lb) lb.textContent = fmtTime(a.currentTime) + " / " + fmtTime(d);
+        SEEK.drag = false;
+      }
+      return;
+    }
+    var U = UNITS[n] || [];
+    if (!U.length) return;
+    var idx = Math.min(U.length - 1, Math.floor(pct / 100 * U.length));
+    if (P.playing && P.n === n) {
+      try { syn.cancel(); } catch (err) { }
+      clearTimeout(P.timer);
+      speakFrom(n, idx);
+    } else {
+      P.startAt = { n: n, i: idx };
+      var lb2 = $('[data-time="' + n + '"]');
+      if (lb2) lb2.textContent = "第 " + (idx + 1) + " / " + U.length + " 句";
+    }
+  });
+
+  render();
+  wireAudio();
+  probeMP3();
+  idbRestore();
+
+  window.__tl = {
+    D: D, LEX: LEX, LEXW: LEXW, UNITS: UNITS, P: P, MP3: MP3, SRC: SRC, VOICES: VOICES,
+    play: play, stop: stop, setRate: setRate, showPanel: showPanel,
+    strip: strip, sents: sents, textHTML: textHTML, clozeHTML: clozeHTML,
+    renderLexAll: renderLexAll, lexCard: lexCard, takeFiles: takeFiles, updAudioBar: updAudioBar,
+    showEv: showEv, clearEv: clearEv, findQ: findQ, speakable: speakable, sayOne: sayOne, wrapText: wrapText,
+    lexGo: lexGo, lexStop: lexStop, LEXPLAY: LEXPLAY,
+    AUD: AUD, SEEK: SEEK, fmtTime: fmtTime, setSeek: setSeek, setTocOpen: setTocOpen,
+    byN: byN, OPEN: OPEN
+  };
+})();
+</script>
+</body>
+</html>

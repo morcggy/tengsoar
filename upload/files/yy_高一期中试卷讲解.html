@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html data-page-node-id="PcZoer5hwT3SCQI54FFsg5" lang="zh-CN">
+<head data-page-node-id="Vs86QI2TlhFuxFK7HnvOzA">
+<script data-page-node-id="Z3hWzQuv7ENfKbhaQl6Aoo" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="IyI78tvWBN4LgzUIR0KrKs" charset="UTF-8">
+<meta data-page-node-id="22XT24mJT349kQVPIDBEST" content="width=device-width, initial-scale=1" name="viewport">
+<title data-page-node-id="UiEUK8FEfMHZnxygHGxl9O" data-pnid-children="sVBtQV1mXykOL6Gp3APnD4">试卷精讲</title>
+<style data-page-node-id="1iIj571uyvBmlU1Nblgv5Y" data-pnid-children="Dnm0mhMPGBeltB7btbhDuV">
+/* ==========================================================================
+   试卷精讲 · 交互页样式表
+   配色沿用长沙六中高三英语组定稿体例：定位句红 #c00000 / 题号蓝 #0052cc /
+   题干深蓝 #0f3c82 / 词汇荧光黄 #ffe74a。改配色请只改这里的变量。
+   ========================================================================== */
+:root{
+  --red:#c00000; --blue:#0052cc; --navy:#0f3c82; --hl:#ffe74a;
+  --ink:#1c1c1c; --mute:#6b7280; --line:#e5e7eb; --line2:#eef0f3;
+  --bg:#f7f7f5; --card:#fff;
+  --fs:17px;      /* 左栏原文基准字号 */
+  --fs2:14px;     /* 右栏讲解基准字号 */
+  --tree:13.5px;  /* 结构树基准字号 */
+  /* 正文衬线栈：英文 Times New Roman，中文回落到雅黑，避免中文变宋体 */
+  --sf:"Times New Roman",Georgia,"Microsoft YaHei","Songti SC",serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;font-size:var(--fs2)}
+
+/* ---------------- 顶栏 ---------------- */
+header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);
+  padding:9px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:14px;letter-spacing:.2px;line-height:1.25;min-width:120px}
+.brand small{display:block;font-weight:400;color:var(--mute);font-size:11.5px;margin-top:3px}
+nav.tabs{display:flex;gap:5px;flex-wrap:wrap}
+nav.tabs button{border:1px solid var(--line);background:#fff;color:#374151;padding:5px 12px;
+  border-radius:999px;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap}
+nav.tabs button:hover{border-color:#c3cad4;background:#fafbfd}
+nav.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+nav.tabs button.done::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:var(--red);margin-left:6px;vertical-align:middle}
+.tools{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tools .lab{font-size:11.5px;color:var(--mute)}
+.tools .val{font-size:11.5px;color:#374151;min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.tools .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
+.tools button{border:1px solid var(--line);background:#fff;height:28px;min-width:30px;padding:0 7px;
+  border-radius:7px;cursor:pointer;font-size:12px;font-family:inherit;color:#374151}
+.tools button:hover{border-color:#c3cad4}
+.tools button.wide{width:auto;padding:0 11px}
+.tools button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+
+/* ---------------- 布局 ---------------- */
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,540px);height:calc(100vh - 57px)}
+body.focus main{grid-template-columns:minmax(0,1fr) 0}
+body.focus .side{display:none}
+body.focus .paper{padding-left:max(34px, calc((100% - 1180px) / 2));padding-right:max(34px, calc((100% - 1180px) / 2))}
+
+.paper{overflow-y:auto;padding:22px 34px 90px;background:#fff;border-right:1px solid var(--line);scroll-behavior:smooth}
+.side{overflow-y:auto;padding:16px 16px 90px;background:var(--bg);scroll-behavior:smooth}
+
+/* ---------------- 左栏：试卷 ---------------- */
+.banner{background:#eef4ff;border-left:4px solid var(--navy);padding:11px 15px;border-radius:0 8px 8px 0;
+  font-size:calc(var(--fs) * .76);line-height:1.75;color:#1f3b6e;margin:0 0 20px}
+.doc-title{text-align:center;margin:0 0 4px;font-size:calc(var(--fs) * 1.1);font-weight:700;letter-spacing:.2px;line-height:1.4}
+.doc-sub{text-align:center;color:var(--mute);font-size:calc(var(--fs) * .8);margin:0 0 8px}
+.h{font-weight:700;font-size:calc(var(--fs) * .96);margin:20px 0 8px;color:#111;line-height:1.5}
+.rule{border:0;border-top:1px solid var(--line);margin:18px 0}
+.para{font-family:var(--sf);font-size:var(--fs);line-height:1.95;
+  margin:0 0 12px;text-indent:2em;letter-spacing:.1px;border-radius:4px;transition:background .25s}
+.para.center{text-indent:0;text-align:center}
+.para.evid{background:rgba(192,0,0,.055);box-shadow:inset 3px 0 0 var(--red)}
+
+/* 句子级依据高亮 —— 用 background-image 而非背景色，避免与行内背景叠加时压住荧光黄 */
+.s{border-radius:3px;padding:1px 0}
+.s.evid,.tl.evid,.gsent.evid{
+  background:linear-gradient(rgba(192,0,0,.13),rgba(192,0,0,.13));
+  box-shadow:inset 0 -2px 0 var(--red);padding:1px 1px;border-radius:3px}
+
+/* 高频词荧光 */
+.vw{background:linear-gradient(transparent 10%,var(--hl) 10%,var(--hl) 90%,transparent 90%);
+  cursor:pointer;border-radius:2px;padding:0 1px;transition:box-shadow .15s}
+.vw:hover{box-shadow:0 0 0 2px #e8b800 inset}
+
+/* 红色强调 / 空号 */
+.em{color:var(--red);font-weight:700}
+.blank{display:inline-block;min-width:1.9em;text-align:center;color:#fff;background:var(--blue);
+  border-radius:5px;padding:1px 5px;font-family:"Times New Roman",serif;font-size:.86em;
+  font-weight:700;cursor:pointer;vertical-align:1px;letter-spacing:.5px}
+.blank:hover{background:var(--navy)}
+.blank.on{background:var(--red);box-shadow:0 0 0 3px rgba(192,0,0,.18)}
+
+/* 依据卡：点左栏空号时，把「依据句 + 判断思路」贴在右栏顶部（随滚动常驻） */
+.evcard{position:sticky;top:-8px;z-index:6;background:#fff;border:1px solid #e6cdcd;
+  border-left:4px solid var(--red);border-radius:8px;padding:10px 12px 11px;margin:0 0 12px;
+  box-shadow:0 6px 18px rgba(20,24,32,.09);max-height:44vh;overflow:auto;
+  font-size:calc(var(--fs2) * .95);color:#2b3240;animation:evpin .18s ease-out}
+@keyframes evpin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.evph{display:flex;align-items:center;gap:8px;padding-bottom:7px;border-bottom:1px dashed #eee;margin-bottom:8px}
+.evpq{font-weight:700;color:var(--red);font-size:calc(var(--fs2) * 1.02);font-family:"Times New Roman",serif}
+.evpt{color:var(--mute);font-size:calc(var(--fs2) * .82)}
+.evpx{margin-left:auto;border:0;background:transparent;color:#9aa1ab;font-size:17px;line-height:1;
+  cursor:pointer;padding:0 2px}
+.evpx:hover{color:var(--red)}
+.evpc{line-height:1.75;margin-bottom:8px;color:#333c4d}
+.evcard .quote{margin:6px 0 0;font-size:calc(var(--fs2) * .92)}
+
+/* 段落序号 */
+.plabel{display:inline-block;color:var(--blue);font-weight:700;font-size:.9em;margin-right:2px;
+  font-family:"Microsoft YaHei",sans-serif}
+
+/* 七选五选项框 */
+.optbox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:16px 0 6px;background:#fcfcfd}
+.obt{font-size:calc(var(--fs) * .78);color:var(--mute);font-weight:700;margin-bottom:8px;letter-spacing:.5px}
+.ob{display:flex;gap:8px;padding:4px 0;font-family:var(--sf);font-size:calc(var(--fs) * .93);line-height:1.6;
+  border-radius:6px;transition:background .2s}
+.ob .k{font-weight:700;color:var(--navy);flex:none;min-width:1.1em}
+.ob.right{background:rgba(192,0,0,.07);box-shadow:inset 3px 0 0 var(--red);padding-left:6px}
+.ob.right .k{color:var(--red)}
+
+/* 图片 */
+.fig{margin:14px 0;text-align:center}
+.fig img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+.fig figcaption{font-size:calc(var(--fs) * .74);color:var(--mute);margin-top:6px}
+
+/* 左栏题面（听力/完形按原卷样式） */
+.qlist{margin:10px 0 18px}
+.qli{display:flex;gap:8px;margin-bottom:14px;align-items:flex-start}
+.qln{flex:none;color:var(--blue);font-weight:700;font-family:"Times New Roman",serif;
+  font-size:calc(var(--fs) * .92);min-width:1.5em;padding-top:1px}
+.qlb{flex:1;min-width:0}
+.qls{font-family:var(--sf);font-size:calc(var(--fs) * .95);line-height:1.7}
+.qlo{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:3px}
+.qlo span{font-family:var(--sf);font-size:calc(var(--fs) * .92);
+  line-height:1.85;min-width:44%}
+.qlo b{color:var(--navy);font-weight:700;margin-right:1px}
+
+/* ---------------- 右栏：讲解 ---------------- */
+.answers{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:12.5px;
+  margin-bottom:12px;color:#374151;display:block;line-height:1.85}
+.answers .alab{color:var(--mute);font-size:11.5px;letter-spacing:.5px;margin-right:10px}
+.answers b{color:var(--red);font-size:13.5px;letter-spacing:1.1px;font-family:"Times New Roman",serif;
+  display:none;word-break:break-word}
+body.reveal .answers b{display:inline}
+.answers .ans-hint{color:#9aa1ab;font-size:11.5px;margin-left:6px}
+body.reveal .answers .ans-hint{display:none}
+
+.subtabs{display:flex;gap:5px;margin-bottom:12px}
+.subtabs button{flex:1;border:1px solid var(--line);background:#fff;padding:7px 0;border-radius:8px;
+  font-size:12.5px;cursor:pointer;font-family:inherit;color:#374151}
+.subtabs button:hover{border-color:#c3cad4}
+.subtabs button.on{border-color:var(--navy);color:var(--navy);font-weight:700;box-shadow:0 0 0 1px var(--navy) inset}
+.pane[hidden]{display:none}
+
+/* 题目卡 */
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:12px;
+  transition:box-shadow .3s,border-color .3s}
+.q.flash{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,82,204,.16)}
+.qhead{display:flex;gap:9px;align-items:flex-start;margin-bottom:11px}
+.qno{flex:none;color:#fff;background:var(--blue);min-width:23px;height:23px;padding:0 5px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;margin-top:1px;
+  font-family:"Times New Roman",serif}
+.qht{flex:1;min-width:0}
+.stem{font-family:var(--sf);font-size:calc(var(--fs2) * 1.1);line-height:1.55;font-weight:700}
+.stem-cn{display:block;color:var(--mute);font-size:calc(var(--fs2) * .86);margin-top:4px;font-weight:400;
+  font-family:"Microsoft YaHei",sans-serif;line-height:1.6}
+.cue{display:inline-block;color:#8a4b00;background:#fff7e6;border:1px solid #ffe3a3;border-radius:5px;
+  padding:1px 7px;font-size:11.5px;margin-top:6px;font-family:"Times New Roman",serif}
+.mini{flex:none;border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 9px;
+  font-size:11.5px;color:#374151;cursor:pointer;font-family:inherit}
+.mini:hover{border-color:var(--navy);color:var(--navy)}
+
+/* 选项 */
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;
+  padding:7px 10px;cursor:pointer;font-family:inherit;font-size:calc(var(--fs2) * .97);line-height:1.55;
+  transition:.15s;color:var(--ink);word-break:break-word}
+.opt:hover{border-color:#b9c2d0;background:#fafbfd}
+.opt .k{font-weight:700;color:var(--navy);font-family:"Times New Roman",serif;flex:none;min-width:13px}
+.opt .ot{flex:1;min-width:0}
+.opt .en{font-family:var(--sf)}
+.opt .cn{color:var(--mute);font-size:calc(var(--fs2) * .86);margin-left:7px}
+.opt.sel{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy) inset;background:#f7faff}
+.opt.right{border-color:var(--red);background:#fff5f5}
+.opt.right .k{color:var(--red)}
+.opt .mean{display:none;margin-left:7px;color:#8a4b00;font-size:calc(var(--fs2) * .86)}
+.opt .mean.on{display:inline}
+
+/* 反馈区 */
+.fb{margin-top:11px;border-top:1px dashed var(--line);padding-top:11px;
+  font-size:calc(var(--fs2) * .95);line-height:1.8}
+.fb:empty{display:none}
+.fbline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;font-weight:700}
+.tag.ok{background:#fdecec;color:var(--red)}
+.tag.no{background:#f1f3f5;color:#5c6470}
+.tag.sel{background:#eef4ff;color:var(--navy)}
+.muted{color:#9aa1ab;font-size:11.5px}
+.quote{border-left:3px solid var(--red);background:#fff8f8;padding:7px 11px;margin:7px 0;border-radius:0 6px 6px 0;
+  font-family:var(--sf);font-size:calc(var(--fs2) * 1.02);line-height:1.75}
+.quote .from{display:block;font-family:"Microsoft YaHei",sans-serif;font-size:11px;color:var(--mute);margin-top:4px}
+.ana{background:#f7f9fc;border:1px solid #e3e9f2;border-radius:8px;padding:9px 11px;margin:7px 0;
+  font-size:calc(var(--fs2) * .94);line-height:1.85}
+.ana .pat{color:var(--navy);font-weight:700;font-size:11.5px;letter-spacing:.3px;margin-bottom:3px}
+.ana .tip{margin-top:5px;color:#8a4b00;font-size:calc(var(--fs2) * .88)}
+.note{margin-top:7px;color:#4b5563}
+.note b{color:var(--ink)}
+.noev{color:#8a93a0;font-style:italic;background:#fafbfc;border-radius:7px;padding:7px 10px;margin:6px 0}
+
+/* 完形：折叠解析 */
+.q.collapsible .fb{display:none}
+.q.collapsible.open .fb{display:block}
+
+/* 语法填空 */
+.gsent{font-family:var(--sf);font-size:calc(var(--fs2) * 1.04);line-height:1.85;
+  margin-top:6px;border-radius:4px;padding:2px 3px}
+.abadge{display:none;flex:none;background:var(--red);color:#fff;border-radius:6px;padding:2px 8px;
+  font-size:12px;font-family:"Times New Roman",serif;font-weight:700}
+body.reveal .abadge{display:inline-block}
+
+/* 听力音频条 */
+.abar{display:flex;align-items:center;gap:9px;background:#f4f6f9;border:1px solid #e2e7ee;
+  border-radius:999px;padding:6px 12px 6px 8px;margin:8px 0 10px;font-size:11.5px;color:#5b6472}
+.abar .play{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;border:0;
+  cursor:pointer;font-size:10px;line-height:1;display:flex;align-items:center;justify-content:center}
+.abar .play:hover{background:#0a2f63}
+.abar-t{flex:none;font-weight:700;color:var(--navy);max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.abar .seg{flex:1;height:4px;background:#dfe4ec;border-radius:2px;position:relative;overflow:hidden}
+.abar .seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--navy);border-radius:2px}
+.abar-time{flex:none;font-variant-numeric:tabular-nums;color:#7a828e}
+
+/* 听力原文 */
+.trans{margin:9px 0 0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fcfcfd}
+.trans summary{cursor:pointer;padding:7px 11px;font-size:11.5px;color:#4b5563;font-weight:700;list-style:none}
+.trans summary::-webkit-details-marker{display:none}
+.trans summary::before{content:"▸ ";color:var(--mute)}
+.trans[open] summary::before{content:"▾ "}
+.trans .tbody{padding:2px 11px 11px}
+.tl{font-family:var(--sf);font-size:calc(var(--fs2) * .98);line-height:1.75;
+  padding:3px 2px;border-radius:4px}
+.tl .who{font-family:"Microsoft YaHei",sans-serif;font-size:calc(var(--fs2) * .8);font-weight:700;
+  color:var(--navy);margin-right:6px}
+
+/* 词汇表 */
+.vlist{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vrow{display:grid;grid-template-columns:20px minmax(0,1fr) 88px 28px minmax(0,1.05fr);gap:6px;
+  padding:8px 11px;font-size:calc(var(--fs2) * .95);border-bottom:1px solid var(--line2);align-items:baseline}
+.vrow:last-child{border-bottom:0}
+.vrow:nth-child(odd){background:#fcfcfd}
+.vrow .n{color:#b0b6bf;font-size:11px;font-variant-numeric:tabular-nums}
+.vrow .w{font-family:"Times New Roman",serif;font-weight:700;color:var(--red);font-size:calc(var(--fs2) * 1.02);word-break:break-word}
+.vrow .i{font-family:"Times New Roman",serif;color:#7a828e;font-size:calc(var(--fs2) * .84);word-break:break-word}
+.vrow .m{color:#333;word-break:break-word}
+.vrow .m em{font-style:normal;color:var(--navy);font-weight:700;font-family:"Times New Roman",serif;margin-right:3px}
+.vrow .p{color:var(--navy);font-family:"Times New Roman",serif;font-style:italic;font-size:calc(var(--fs2) * .88);word-break:break-word}
+.vhead{background:#eef4ff !important;font-size:11px;color:#3d5c8f;font-weight:700;letter-spacing:.5px}
+.vextra{font-size:11.5px;color:#8a93a0;margin-top:9px;line-height:1.8}
+
+/* 结构树 */
+.treebar{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:11.5px;color:var(--mute)}
+.treebar button{border:1px solid var(--line);background:#fff;border-radius:6px;height:25px;min-width:27px;
+  cursor:pointer;font-family:inherit;font-size:11.5px;color:#374151}
+.treebar button:hover{border-color:#c3cad4}
+.tree{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  font-size:var(--tree);line-height:1.65;overflow-x:auto}
+.tree ul{list-style:none;margin:0;padding-left:22px;position:relative}
+.tree > ul{padding-left:0}
+.tree li{position:relative;padding:5px 0 5px 16px}
+.tree li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid #d5dae1}
+.tree li:last-child::before{bottom:calc(100% - 17px)}
+.tree li::after{content:"";position:absolute;left:0;top:17px;width:11px;border-top:1px solid #d5dae1}
+.tree > ul > li::before,.tree > ul > li::after{display:none}
+.tree > ul > li{padding-left:0}
+.node{display:inline-block;background:#eef4ff;border:1px solid #ccdcf5;color:#1f3b6e;
+  padding:2px 8px;border-radius:6px;font-weight:700;font-size:.95em}
+.node.p{background:#f4f5f7;border-color:#e0e3e8;color:#374151;font-weight:400}
+.tree em{color:var(--mute);font-style:normal;font-size:.86em;margin-left:5px}
+.tree .qchip{display:inline-block;background:var(--blue);color:#fff;border-radius:4px;padding:0 5px;
+  font-size:.78em;margin-left:5px;cursor:pointer;font-family:"Times New Roman",serif}
+.tree .clue{display:block;color:#5b6472;font-size:.88em;margin-top:3px;line-height:1.7}
+.tree li.hot > .node{box-shadow:0 0 0 2px var(--blue)}
+.tree li.hot{background:#f5f9ff;border-radius:6px}
+
+/* 词义浮层 */
+.pop{position:fixed;z-index:99;background:#1f2937;color:#fff;padding:8px 12px;border-radius:8px;
+  font-size:12.5px;line-height:1.65;box-shadow:0 10px 26px rgba(0,0,0,.24);display:none;max-width:300px}
+.pop b{font-size:13.5px;font-family:"Times New Roman",serif}
+.pop i{color:#ffd54f;font-style:normal;font-family:"Times New Roman",serif;margin:0 5px;font-size:12px}
+.pop em{font-style:normal;color:#9ecbff;font-family:"Times New Roman",serif;margin-right:4px}
+.pop .pm{display:block;color:#e5e7eb;margin-top:2px}
+
+/* 提示条 */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);
+  background:#1f2937;color:#fff;padding:9px 16px;border-radius:8px;font-size:12.5px;z-index:120;
+  opacity:0;pointer-events:none;transition:.25s;max-width:80vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 空态 */
+.empty{background:#fff;border:1px dashed #cfd6e0;border-radius:12px;padding:22px;
+  color:#6b7280;font-size:12.5px;line-height:1.9;text-align:center}
+
+/* 窄屏 */
+@media(max-width:1100px){
+  main{grid-template-columns:1fr;height:auto}
+  .paper,.side{overflow:visible;border-right:0}
+  .side{border-top:1px solid var(--line)}
+  header{gap:10px}
+}
+
+/* 打印：只留内容，双栏改单栏顺排 */
+@media print{
+  header,.tools,.treebar,.abar,.mini,.subtabs{display:none !important}
+  body{background:#fff}
+  main{display:block;height:auto}
+  .paper,.side{overflow:visible;height:auto;padding:0;border:0}
+  .side{padding-top:14px}
+  .q,.vlist,.tree{break-inside:avoid;box-shadow:none}
+  .pane[hidden]{display:block !important}
+  .q.collapsible .fb{display:block}
+  .trans{display:block}
+  .trans .tbody{display:block !important}
+}
+
+</style>
+</head>
+<body data-page-node-id="g2uR3QkdPdPQ3qE1wA7fAF">
+
+<header data-page-node-id="Iv0v7PKYWAtrcV90ABgzlM">
+  <div data-page-node-id="GogwbdIaA2nlOUGFZyTp4a" class="brand"><span data-page-node-id="UJzWDcuHif85f8nAXhadVW" id="brandTitle"><!--pnid:wbKZQ6FUyxYVHdzlFAWvFM-->试卷精讲</span><small data-page-node-id="tk5em2jtppbxUMJp7ckC4n" id="brandSub"></small></div>
+  <nav data-page-node-id="TzFqy3zGF2C3cNMy37A1jZ" class="tabs" id="tabs"></nav>
+  <div data-page-node-id="dEHroYPv3XsMSximDjs41i" class="tools">
+    <span data-page-node-id="w3fYSVSKUF8CH3OqqcwSLu" class="lab"><!--pnid:hT8eo05NmWTQbOJPPWUTwr-->原文</span>
+    <button data-page-node-id="4WDpnrCaeUOXUk3I1cLWuZ" id="fsDn" title="缩小原文"><!--pnid:ghj9ayeIJsbhuYiTNxXVcj-->A−</button><span data-page-node-id="mTAiO0n2GixvXbNbD3PeVD" class="val" id="fsVal"><!--pnid:Yah6KlJMzZpwcAOUY3XnxC-->17</span><button data-page-node-id="q0rYIFAtot9Rsh8mqxqG5O" id="fsUp" title="放大原文"><!--pnid:HPiTAaQMCDzPY87k0ZLRgJ-->A+</button>
+    <span data-page-node-id="vuwBAIWFnEt1ai1mUomHev" class="sep"></span>
+    <span data-page-node-id="qCsUwq3woJeN7wsPMCeMeF" class="lab"><!--pnid:x3wcNec1YLXLZumVhbrP6p-->讲解</span>
+    <button data-page-node-id="BXfg7wBbn2NkMQyuukyLVB" id="fs2Dn" title="缩小讲解"><!--pnid:T4nnscJJ4XcBT6CAansLUs-->A−</button><span data-page-node-id="zpmNNaSD3KdFhRiWlKY1iK" class="val" id="fs2Val"><!--pnid:9ZpnIAxn1rhs9QkT5K0Umk-->14</span><button data-page-node-id="jbxfAC4XVK5HzlBUMi3juW" id="fs2Up" title="放大讲解"><!--pnid:beednGrn4aMfN55wIL6AWu-->A+</button>
+    <span data-page-node-id="rHaO7orpWrKScy9ikPcEr9" class="sep"></span>
+    <button data-page-node-id="H6tP6EsslKUzMq94WRGtLj" class="wide" id="revealBtn" title="统一控制所有答案显隐"><!--pnid:Y1XlqiclCkRN32jTrzFa33-->显示答案</button>
+    <button data-page-node-id="nTxHVZbZxwI1wzJQEMqVGO" class="wide" id="focusBtn" title="只留原文，适合投屏"><!--pnid:g7pAoDXLIejNqb1FH5G2Zq-->专注原文</button>
+  </div>
+</header>
+
+<main data-page-node-id="s2rR8bPS5qR0cS8ifeeqFe">
+  <section data-page-node-id="21CSmM3eZNy6Lo6ehseD1A" class="paper" id="paper"></section>
+  <aside data-page-node-id="DgI5Z4dTBN1GYLdmOP1jkp" class="side" id="side"></aside>
+</main>
+
+<div data-page-node-id="8PzIqBGHIJKCff9Ud9BsfB" class="toast" id="toast"></div>
+
+<script data-page-node-id="VuXxRDbLG1s9EQz1BRPsk9" data-pnid-children="kjj9BPBr1vz7oKWZcyOoG0">
+window.__PAPER__ = {"meta":{"title":"常州一中 2026-2027 学年第一学期期中 · 高一英语精讲","subtitle":"满分 150 分　听力 20 · 阅读 15 · 七选五 5 · 完形 15 · 语法填空 10 · 单词拼写 10 · 单句语法 10"},"sections":[{"id":"listen","tab":"听力","type":"listening","banner":"20 题 · 10 段材料。第一节一题一段对话，第二节一段材料 2—4 题。每段下方附听力原文与逐题解析，音频按段区间播放（一段多题不切）。","answers":["1-5 AAABC","6-10 CCBCC","11-15 BBBAC","16-20 BABAC"],"passage":{"blocks":[{"t":"p","text":"共 10 段材料，每段读两遍。右栏每题下有播放条，只听该题所属的那一段。"},{"t":"h","text":"第一节（第 1—5 题）"},{"t":"p","text":"听下面 5 段对话。每段对话后有一个小题，从题中所给的 A、B、C 三个选项中选出最佳选项。听完每段对话后，你有 10 秒钟的时间回答有关小题和阅读下一小题。每段对话读两遍。"},{"t":"qlist","range":[1,5]},{"t":"h","text":"第二节（第 6—20 题）"},{"t":"p","text":"听下面 5 段对话或独白。每段对话或独白后有几个小题，从题中所给的 A、B、C 三个选项中选出最佳选项。听每段对话或独白前，你将有时间阅读各个小题；听完后，各小题将给出 5 秒钟的作答时间。每段对话或独白读两遍。"},{"t":"qlist","range":[6,20]}]},"audio_groups":[{"id":"m1","title":"材料 1（第 1 题）","cn":"对话：邻居邀请看电影","qs":[1],"start":0,"end":0,"src":"assets/listen.mp3","transcript":[{"id":"m1_1","who":"W","text":"There will be an outdoor movie in our neighborhood tonight."},{"id":"m1_2","who":"W","text":"Would you like to go with me?"},{"id":"m1_3","who":"M","text":"I'd like to, but I'm afraid I don't have the time."},{"id":"m1_4","who":"M","text":"I have to train for next week's basketball game."}]},{"id":"m2","title":"材料 2（第 2 题）","cn":"对话：讲座开始前的安排","qs":[2],"start":0,"end":0,"src":"assets/listen.mp3","transcript":[{"id":"m2_1","who":"M","text":"Before we begin today's lecture, I want to invite Dr. Kathleen White to talk about the plan for the afternoon."},{"id":"m2_2","who":"W","text":"Prof. Brookings, I just talked to Dr. White."},{"id":"m2_3","who":"W","text":"She said she will be a little late today because she got stuck in traffic."},{"id":"m2_4","who":"M","text":"Oh, thank you, Dr. Mildens."},{"id":"m2_5","who":"M","text":"In that case, I'll begin the lecture now, and Dr. White can tell us about the afternoon later on."}]},{"id":"m3","title":"材料 3（第 3 题）","cn":"对话：深夜电话与借宿","qs":[3],"start":0,"end":0,"src":"assets/listen.mp3","transcript":[{"id":"m3_1","who":"W","text":"Guess what happened to me last night."},{"id":"m3_2","who":"M","text":"What was it?"},{"id":"m3_3","who":"W","text":"My phone rang when I was sound asleep."},{"id":"m3_4","who":"W","text":"It was my friend Mary."},{"id":"m3_5","who":"W","text":"Her car couldn't start when she passed my house."},{"id":"m3_6","who":"W","text":"So I invited her to spend the night."}]},{"id":"m4","title":"材料 4（第 4 题）","cn":"对话：别剧透新一季","qs":[4],"start":0,"end":0,"src":"assets/listen.mp3","transcript":[{"id":"m4_1","who":"W","text":"Hey, did you see…"},{"id":"m4_2","who":"M","text":"No, no, please don't say anymore!"},{"id":"m4_3","who":"M","text":"I'm covering for a friend at work this week, so I won't watch it until the weekend."},{"id":"m4_4","who":"M","text":"I've been waiting for this new season for over a year."},{"id":"m4_5","who":"M","text":"Please don't tell me anything!"}]},{"id":"m5","title":"材料 5（第 5 题）","cn":"对话：中国与英国的时差","qs":[5],"start":0,"end":0,"src":"assets/listen.mp3","transcript":[{"id":"m5_1","who":"W","text":"Shall we call Lucy in China? I'm curious about her adventures."},{"id":"m5_2","who":"M","text":"No, we can't, Amy."},{"id":"m5_3","who":"M","text":"China time is eight hours ahead of the UK."},{"id":"m5_4","who":"M","text":"It must be 2 o'clock in the morning there."}]},{"id":"m6","title":"材料 6（第 6—7 题）","cn":"对话：打车去中央车站","qs":[6,7],"start":0,"end":0,"src":"assets/listen.mp3","transcript":[{"id":"m6_1","who":"W","text":"Thanks for picking me up."},{"id":"m6_2","who":"W","text":"Buses aren't running often, and the rain is really coming down."},{"id":"m6_3","who":"M","text":"No worries. Where are you headed?"},{"id":"m6_4","who":"W","text":"Just 10 blocks downtown to Grand Central Station."},{"id":"m6_5","who":"M","text":"That's so close. Are you running late for a train?"},{"id":"m6_6","who":"W","text":"I just wanted to get out of the rain."},{"id":"m6_7","who":"W","text":"I hope you don't mind a short trip."},{"id":"m6_8","who":"M","text":"Not at all. I'm glad to help."},{"id":"m6_9","who":"W","text":"I haven't been in a taxi in ages."},{"id":"m6_10","who":"W","text":"Ever since I moved across the street from my office, I've barely even ridden my bicycle."},{"id":"m6_11","who":"M","text":"That must be so convenient."},{"id":"m6_12","who":"M","text":"Well, here we are now. Your total is just $5.45."},{"id":"m6_13","who":"W","text":"OK, here you are."}]},{"id":"m7","title":"材料 7（第 8—9 题）","cn":"对话：机场等延误的航班","qs":[8,9],"start":0,"end":0,"src":"assets/listen.mp3","transcript":[{"id":"m7_1","who":"M","text":"Hi, I'm sorry I am late."},{"id":"m7_2","who":"M","text":"There was heavy traffic near the bridge. Cars were backed up for miles."},{"id":"m7_3","who":"W","text":"That's okay."},{"id":"m7_4","who":"W","text":"I tried to call your mobile phone, but you must have turned it off."},{"id":"m7_5","who":"W","text":"Our flight has been [[delayed]] by three hours."},{"id":"m7_6","who":"M","text":"Oh, it must be because of the thunderstorm. It's pouring outside."},{"id":"m7_7","who":"W","text":"Yes."},{"id":"m7_8","who":"W","text":"But the weather should clear up by this evening, and at least now we'll have time to get something to eat."},{"id":"m7_9","who":"W","text":"I am hungry. Let's go and get some lunch."}]},{"id":"m8","title":"材料 8（第 10—12 题）","cn":"采访：费德勒谈职业生涯","qs":[10,11,12],"start":0,"end":0,"src":"assets/listen.mp3","transcript":[{"id":"m8_1","who":"W","text":"Hello everyone. This is Face-to-Face from Radio One."},{"id":"m8_2","who":"W","text":"With us today is the great tennis player Roger Federer. Welcome, Mr Federer."},{"id":"m8_3","who":"M","text":"Thank you for having me here."},{"id":"m8_4","who":"W","text":"So, Mr. Federer, we all know that you [[retire|retired]] at the age of 41."},{"id":"m8_5","who":"W","text":"How long did your [[professional]] tennis career last?"},{"id":"m8_6","who":"M","text":"Well, I picked up tennis when I was three and turned [[professional]] at the age of 17."},{"id":"m8_7","who":"W","text":"What's your most unforgettable match in your [[professional]] tennis career?"},{"id":"m8_8","who":"M","text":"It was the 2017 Australian Open."},{"id":"m8_9","who":"M","text":"At that time, I hadn't trained for almost six months because of a [[severe]] knee injury."},{"id":"m8_10","who":"M","text":"I had an operation and it took me a long time to [[recover]]."},{"id":"m8_11","who":"M","text":"I hadn't expected that I would make it to the final and win the title."},{"id":"m8_12","who":"W","text":"Amazing. How did you do that?"},{"id":"m8_13","who":"M","text":"I guess it was my firm belief and desire to win."},{"id":"m8_14","who":"M","text":"As I always say, if you believe you can go really far in your life."}]},{"id":"m9","title":"材料 9（第 13—16 题）","cn":"对话：善意的传递","qs":[13,14,15,16],"start":0,"end":0,"src":"assets/listen.mp3","transcript":[{"id":"m9_1","who":"W","text":"Mr. Smith is a really nice person."},{"id":"m9_2","who":"W","text":"When he knew I couldn't [[afford]] the medical [[treatment]] he paid for me. He saved my daughter's life."},{"id":"m9_3","who":"M","text":"When his daughter was four years old, he was helped by someone too."},{"id":"m9_4","who":"W","text":"Really? What happened to his daughter then?"},{"id":"m9_5","who":"M","text":"There was something wrong with his daughter's left foot."},{"id":"m9_6","who":"M","text":"It required good medical [[treatment]] or it had to be removed."},{"id":"m9_7","who":"M","text":"Mr. Smith was poor then. He didn't want his daughter to lose her foot, but he could do nothing."},{"id":"m9_8","who":"M","text":"The situation seemed hopeless."},{"id":"m9_9","who":"W","text":"Then he was offered some help?"},{"id":"m9_10","who":"M","text":"Yes, a rich old gentleman heard about his story and offered to help him."},{"id":"m9_11","who":"M","text":"When Mr. Smith succeeded in his business later, he decided to pass on the kindness."},{"id":"m9_12","who":"W","text":"I should pass on the kindness too."},{"id":"m9_13","who":"W","text":"Isn't it great that there are kind people around us?"},{"id":"m9_14","who":"M","text":"Yes, indeed, they make our world more wonderful."}]},{"id":"m10","title":"材料 10（第 17—20 题）","cn":"独白：达·芬奇","qs":[17,18,19,20],"start":0,"end":0,"src":"assets/listen.mp3","transcript":[{"id":"m10_1","who":"W","text":"Today I'll talk about a great artist, Leonardo da Vinci."},{"id":"m10_2","who":"W","text":"He was born in 1452 in the town of Vinci, near Florence, Italy."},{"id":"m10_3","who":"W","text":"At 15 Leonardo went to work with a famous artist."},{"id":"m10_4","who":"W","text":"At the age of 20 he was already a master painter."},{"id":"m10_5","who":"W","text":"Although da Vinci was a great painter, he never gave up his interest in other subjects."},{"id":"m10_6","who":"W","text":"For example, he drew a flying machine 400 years before the airplane was invented."},{"id":"m10_7","who":"W","text":"In all, da Vinci designed more than 1000 inventions."},{"id":"m10_8","who":"W","text":"As a matter of fact, da Vinci started many projects that he never finished."},{"id":"m10_9","who":"W","text":"He was always more interested in planning projects than doing them."},{"id":"m10_10","who":"W","text":"He often quickly lost interest in one project and couldn't wait to start another."},{"id":"m10_11","who":"W","text":"So, he completed very few paintings."},{"id":"m10_12","who":"W","text":"Da Vinci took four years to paint the Mona Lisa."},{"id":"m10_13","who":"W","text":"Unfortunately, the man who ordered the painting didn't like it and refused to pay him."},{"id":"m10_14","who":"W","text":"However, 10 years later, da Vinci sold it to the king of France."},{"id":"m10_15","who":"W","text":"The king hung it in the Louvre palace in Paris."},{"id":"m10_16","who":"W","text":"Today, the Mona Lisa still hangs in the Louvre, which is now a museum."}]}],"questions":[{"q":1,"ans":"A","group":"m1","stem":"What will the man do this evening?","stem_cn":"男士今晚要做什么？","opts":[{"k":"A","en":"Do some training.","cn":"做训练。","ev":["m1_4"],"note":"have to train for next week's basketball game → 今晚要为下周的篮球赛训练。"},{"k":"B","en":"Watch a movie.","cn":"看电影。","ev":["m1_1"],"note":"看电影是女士的邀请（outdoor movie），男士拒绝了。"},{"k":"C","en":"Watch a football game.","cn":"看足球赛。","ev":[],"note":"原文是 basketball game，football 是偷换概念。"}]},{"q":2,"ans":"A","group":"m2","stem":"Who will give the lecture now?","stem_cn":"现在由谁来上课？","opts":[{"k":"A","en":"Prof. Brookings.","cn":"布鲁金斯教授。","ev":["m2_1","m2_5"],"note":"第一个男声邀请 Dr. White 讲下午安排，被女声称为 Prof. Brookings；最后他说 I'll begin the lecture now，即由他本人先讲。"},{"k":"B","en":"Dr. Mildens.","cn":"米尔登斯博士。","ev":["m2_4"],"note":"Dr. Mildens 是提醒他 White 迟到的那位（女声），不是讲课人。"},{"k":"C","en":"Dr. Kathleen White.","cn":"凯瑟琳·怀特博士。","ev":["m2_3"],"note":"White 堵车要迟到，下午才来讲 afternoon 的安排。"}]},{"q":3,"ans":"A","group":"m3","stem":"What happened to Mary last night?","stem_cn":"昨晚 Mary 出了什么事？","opts":[{"k":"A","en":"Her car couldn't start.","cn":"她的车发动不了。","ev":["m3_5"],"note":"直接对应 Her car couldn't start when she passed my house。"},{"k":"B","en":"She was sound asleep.","cn":"她睡得很沉。","ev":["m3_3"],"note":"睡熟的是说话人自己（my phone rang when I was sound asleep），张冠李戴。"},{"k":"C","en":"She received a phone call.","cn":"她接到一个电话。","ev":["m3_3"],"note":"接电话的是说话人，不是 Mary。"}]},{"q":4,"ans":"B","group":"m4","stem":"What might the woman be referring to?","stem_cn":"女士说的可能是什么？","opts":[{"k":"A","en":"A work opportunity.","cn":"一个工作机会。","ev":[],"note":"文中 work 指 he 帮朋友代班 covering for a friend at work，与「机会」无关。"},{"k":"B","en":"A TV show.","cn":"一部电视节目。","ev":["m4_3","m4_4"],"note":"won't watch it until the weekend + this new season + 别剧透，全部指向新一季的剧集。"},{"k":"C","en":"A friend of the man.","cn":"男士的一个朋友。","ev":[],"note":"朋友只是他代班的原因，不是话题中心。"}]},{"q":5,"ans":"C","group":"m5","stem":"What time is it in the UK?","stem_cn":"英国现在几点？","opts":[{"k":"A","en":"2:00 a.m.","cn":"凌晨两点。","ev":["m5_4"],"note":"这是中国时间，不是英国时间。题干问 UK。"},{"k":"B","en":"10:00 a.m.","cn":"上午十点。","ev":[],"note":"把 8 小时时差加反了（2 + 8 = 10）。"},{"k":"C","en":"6:00 p.m.","cn":"下午六点。","ev":["m5_3","m5_4"],"note":"中国比英国早 8 小时：中国 2:00 a.m. − 8 小时 = 前一天 18:00，即 6:00 p.m.。"}]},{"q":6,"ans":"C","group":"m6","stem":"What is the most probable relationship between the speakers?","stem_cn":"说话人之间最可能是什么关系？","opts":[{"k":"A","en":"Friends.","cn":"朋友。","ev":["m6_1"],"note":"Thanks for picking me up 听起来像朋友帮忙，但结尾 $5.45 的收费推翻了这一判断。"},{"k":"B","en":"Co-workers.","cn":"同事。","ev":[],"note":"没有同事关系的任何信息。"},{"k":"C","en":"Taxi driver and passenger.","cn":"出租车司机与乘客。","ev":["m6_2","m6_12"],"note":"Where are you headed、Buses aren't running、Your total is just $5.45 —— 典型的打车场景。"}]},{"q":7,"ans":"C","group":"m6","stem":"How does the woman usually go to work?","stem_cn":"女士平时怎么上班？","opts":[{"k":"A","en":"By bicycle.","cn":"骑自行车。","ev":["m6_10"],"note":"I've barely even ridden my bicycle —— 几乎不骑，正好排除。"},{"k":"B","en":"By bus.","cn":"坐公交。","ev":["m6_2"],"note":"Buses aren't running often 是今天雨天的特殊情况，不是她平时的通勤方式。"},{"k":"C","en":"On foot.","cn":"步行。","ev":["m6_10"],"note":"moved across the street from my office 就住在公司对街，走路几分钟，所以连自行车都很少骑。"}]},{"q":8,"ans":"B","group":"m7","stem":"Why is the man late?","stem_cn":"男士为什么迟到？","opts":[{"k":"A","en":"The weather is too bad.","cn":"天气太糟。","ev":["m7_2"],"note":"暴雨导致的正是「堵车」，A 是 B 的间接原因，问「why late」要答直接原因。"},{"k":"B","en":"There was a terrible traffic jam.","cn":"交通严重堵塞。","ev":["m7_1","m7_2"],"note":"I'm sorry I am late + heavy traffic near the bridge, cars were backed up for miles，因果直接。"},{"k":"C","en":"He went back to get his mobile phone.","cn":"他回去拿手机了。","ev":["m7_4"],"note":"原文是女士打不通（you must have turned it off），男士并没有回去拿手机。"}]},{"q":9,"ans":"C","group":"m7","stem":"What does the woman suggest doing?","stem_cn":"女士建议做什么？","opts":[{"k":"A","en":"Boarding the plane.","cn":"登机。","ev":["m7_5"],"note":"航班延误三小时，现在不可能登机。"},{"k":"B","en":"Making a call.","cn":"打电话。","ev":["m7_4"],"note":"打电话是她已经做过的事（I tried to call your mobile phone），不是建议。"},{"k":"C","en":"Having a meal.","cn":"去吃饭。","ev":["m7_8","m7_9"],"note":"we'll have time to get something to eat / I am hungry. Let's go and get some lunch，用 Let's 明确建议。"}]},{"q":10,"ans":"C","group":"m8","stem":"How long did Roger Federer’s professional career last?","stem_cn":"费德勒的职业生涯持续了多久？","opts":[{"k":"A","en":"14 years.","cn":"14 年。","ev":[],"note":"数字干扰，原文未出现 14。"},{"k":"B","en":"17 years.","cn":"17 年。","ev":["m8_6"],"note":"17 是「转职业的年龄」，不是年限，最易误选。"},{"k":"C","en":"24 years.","cn":"24 年。","ev":["m8_4","m8_6"],"note":"41 岁退役 − 17 岁转职业 = 24 年。听力数字题要边听边记，遇到两个数字先想清楚各自含义。"}]},{"q":11,"ans":"B","group":"m8","stem":"What happened to Federer at the 2017 Australian Open?","stem_cn":"2017 年澳网费德勒发生了什么？","opts":[{"k":"A","en":"He got a sudden knee injury.","cn":"他突然膝伤。","ev":["m8_9"],"note":"伤是赛前近六个月就有的（hadn't trained for almost six months because of a severe knee injury），不是「sudden」。"},{"k":"B","en":"He had a hard-fought victory.","cn":"他经历苦战夺冠。","ev":["m8_9","m8_11"],"note":"半年没训练、做了手术、没指望能进决赛却夺冠 —— 正是 hard-fought（艰难取得的）胜利。"},{"k":"C","en":"He faced a series of losses.","cn":"他接连失利。","ev":[],"note":"与 win the title 相反。"}]},{"q":12,"ans":"B","group":"m8","stem":"Which of the following words best describes Federer?","stem_cn":"哪个词最能形容费德勒？","opts":[{"k":"A","en":"Kind-hearted.","cn":"心地善良。","ev":[],"note":"本段没有涉及他帮助他人的内容，属材料错位（善良的是下一篇的 Mr. Smith）。"},{"k":"B","en":"Determined.","cn":"坚定的。","ev":["m8_13","m8_14"],"note":"my firm belief and desire to win / if you believe you can go really far —— 信念与渴望，正是 determined。"},{"k":"C","en":"Humorous.","cn":"幽默的。","ev":[],"note":"全段语气平实，没有幽默的信息。"}]},{"q":13,"ans":"B","group":"m9","stem":"What did Mr. Smith do for the woman?","stem_cn":"Smith 先生为这位女士做了什么？","opts":[{"k":"A","en":"He called on others to donate money.","cn":"他号召别人捐款。","ev":[],"note":"发起募捐的是那位「富有的老先生」，不是 Smith。"},{"k":"B","en":"He paid for the medical treatment.","cn":"他支付了医疗费。","ev":["m9_2"],"note":"When he knew I couldn't afford the medical treatment he paid for me. He saved my daughter's life."},{"k":"C","en":"He took care of her daughter.","cn":"他照顾她的女儿。","ev":[],"note":"原文只说付钱救了命，没有「照顾」的信息。"}]},{"q":14,"ans":"A","group":"m9","stem":"How was Mr. Smith’s daughter saved?","stem_cn":"Smith 先生的女儿是怎么得救的？","opts":[{"k":"A","en":"A rich man paid the medical expenses.","cn":"一位富人支付了医疗费。","ev":["m9_10"],"note":"a rich old gentleman heard about his story and offered to help him 直接对应。"},{"k":"B","en":"Her father afforded the medical treatment.","cn":"她父亲负担了治疗费。","ev":["m9_7"],"note":"原文明确 Mr. Smith was poor then ... he could do nothing。"},{"k":"C","en":"The doctor treated her for free.","cn":"医生免费给她治疗。","ev":[],"note":"材料中没有提到医生免费治疗。"}]},{"q":15,"ans":"C","group":"m9","stem":"What does the woman decide to do?","stem_cn":"女士决定做什么？","opts":[{"k":"A","en":"Give Mr. Smith the money back.","cn":"把钱还给 Smith 先生。","ev":[],"note":"无依据。"},{"k":"B","en":"Thank the old gentleman.","cn":"去感谢那位老人。","ev":[],"note":"老人是 Smith 的恩人，与女士无直接往来。"},{"k":"C","en":"Help others in need.","cn":"帮助需要帮助的人。","ev":["m9_11","m9_12"],"note":"I should pass on the kindness too —— pass on the kindness 就是把善意传递下去、去帮别人。"}]},{"q":16,"ans":"B","group":"m9","stem":"What is Mr. Smith probably?","stem_cn":"Smith 先生可能是做什么的？","opts":[{"k":"A","en":"A driver.","cn":"司机。","ev":[],"note":"没有相关信息。"},{"k":"B","en":"A businessman.","cn":"商人。","ev":["m9_11"],"note":"When Mr. Smith succeeded in his business later —— 做生意成功，故最可能是商人。"},{"k":"C","en":"A doctor.","cn":"医生。","ev":[],"note":"他是付医疗费的人，不是提供治疗的人。"}]},{"q":17,"ans":"A","group":"m10","stem":"When did Leonardo da Vinci become a master painter?","stem_cn":"达·芬奇什么时候成为绘画大师？","opts":[{"k":"A","en":"In 1472.","cn":"1472 年。","ev":["m10_2","m10_4"],"note":"生于 1452 年，20 岁成为 master painter：1452 + 20 = 1472。听力里的年份需要当场换算。"},{"k":"B","en":"In 1467.","cn":"1467 年。","ev":["m10_3"],"note":"1467 是 15 岁去跟名师学艺的年份（1452 + 15），偷换了事件。"},{"k":"C","en":"In 1452.","cn":"1452 年。","ev":["m10_2"],"note":"这是出生年份。"}]},{"q":18,"ans":"B","group":"m10","stem":"Why did Leonardo da Vinci finish very few paintings?","stem_cn":"达·芬奇为什么完成的画作很少？","opts":[{"k":"A","en":"He lost interest in painting.","cn":"他对绘画失去兴趣。","ev":["m10_5"],"note":"he never gave up his interest in other subjects —— 是「同时保持对其他学科的兴趣」，不是对绘画失去兴趣。"},{"k":"B","en":"He often gave up his paintings halfway.","cn":"他常常半途放弃画作。","ev":["m10_8","m10_10"],"note":"started many projects that he never finished + often quickly lost interest in one project and couldn't wait to start another，即半途而废。"},{"k":"C","en":"He didn’t put his whole heart into painting.","cn":"他没全心投入绘画。","ev":["m10_9"],"note":"强干扰。原文说 more interested in planning projects than doing them，指「爱构思胜过动手」，不等于「不用心」。"}]},{"q":19,"ans":"A","group":"m10","stem":"How many years did Leonardo da Vinci spend painting the Mona Lisa?","stem_cn":"达·芬奇画《蒙娜丽莎》花了多少年？","opts":[{"k":"A","en":"Four.","cn":"四年。","ev":["m10_12"],"note":"Da Vinci took four years to paint the Mona Lisa，原文直给。"},{"k":"B","en":"Six.","cn":"六年。","ev":[],"note":"干扰数字，原文没有 6 年。"},{"k":"C","en":"Ten.","cn":"十年。","ev":["m10_14"],"note":"10 年后他把画卖给了法国国王，是出售时间，不是创作时间。"}]},{"q":20,"ans":"C","group":"m10","stem":"What do we know about Leonardo da Vinci?","stem_cn":"关于达·芬奇我们知道什么？","opts":[{"k":"A","en":"He preferred inventing things to painting.","cn":"他更喜欢发明而非绘画。","ev":["m10_9"],"note":"强干扰。原文是比较「构思项目」与「动手完成项目」，不是比较发明与绘画。"},{"k":"B","en":"He was not good at planning things.","cn":"他不擅长规划。","ev":["m10_8","m10_9"],"note":"与原文相反：他更喜欢 planning，设计了 1000 多项发明。"},{"k":"C","en":"He was before his time with his ideas.","cn":"他的想法超越了他所处的时代。","ev":["m10_6"],"note":"400 年前就画出飞行器 —— before one's time 意为「思想超前于时代」，是对这一细节的概括。"}]}],"vocab":[{"w":"retire","i":"/rɪˈtaɪə(r)/","p":"v.","m":"退休；退役","forms":["retired"]},{"w":"professional","i":"/prəˈfeʃənl/","p":"adj. & n.","m":"职业的；专业人员"},{"w":"severe","i":"/sɪˈvɪə(r)/","p":"adj.","m":"严重的；严厉的"},{"w":"recover","i":"/rɪˈkʌvə(r)/","p":"v.","m":"恢复；康复"},{"w":"treatment","i":"/ˈtriːtmənt/","p":"n.","m":"治疗；对待"},{"w":"afford","i":"/əˈfɔːd/","p":"v.","m":"负担得起"},{"w":"delayed","i":"/dɪˈleɪd/","p":"adj.","m":"延误的；推迟的"},{"w":"invention","i":"/ɪnˈvenʃn/","p":"n.","m":"发明；发明物"}]},{"id":"a","tab":"阅读 A","type":"reading","banner":"应用文（场馆参观指南）。小标题 + 表格信息，三题分别考「行前准备」「场馆功能对应」「年龄区间匹配」。","answers":["21. D　22. B　23. A"],"passage":{"blocks":[{"t":"title","text":"Exploring our galleries with your school group"},{"t":"p","sents":[{"id":"a1","text":"Our science-themed [[gallery|galleries]] cover dinosaurs, space, [[fossil|fossils]] and wildlife, fitting students of all ages."},{"id":"a2","text":"We provide featured [[gallery|galleries]] and downloadable teaching resources to help you plan your school visit."},{"id":"a3","text":"You can check the full [[gallery]] lists and download a museum map on our Explore the Museum page."}]},{"t":"h","text":"Gallery announcements"},{"t":"p","sents":[{"id":"a4","text":"We sometimes need to close areas of the Museum for [[renovation]]."},{"id":"a5","text":"Check these updates before your visit."}]},{"t":"h","text":"Gallery activity guides"},{"t":"p","sents":[{"id":"a6","text":"These theme-based guides for specific [[gallery|galleries]] can be printed as booklets or single pages."}]},{"t":"p","sents":[{"id":"a7","text":"• [[fossil]] Marine Reptiles [[gallery]] — Discover pioneering [[palaeontologist]] Mary Anning and explore some of the [[fossil|fossils]] she found."},{"id":"a8","text":"• Volcanoes and Earthquakes Gallery — Find out more about these ground-breaking natural events and how they shape our changing planet."},{"id":"a9","text":"• Fixing Our Broken Planet Gallery — Explore challenges facing the planet with professional guidance."},{"id":"a10","text":"• Dinosaur Theme Gallery — Discover various dinosaur [[fossil|fossils]] and prehistoric creatures with engaging, hands-on activities."}]},{"t":"h","text":"General activity worksheets"},{"t":"p","sents":[{"id":"a11","text":"Suitable for Key Stage 1 (aged 5 — 7), Key Stage 2 (aged 8 — 11) and Key Stage 3 (aged 12 — 14), these worksheets link to [[curriculum]] themes such as literacy, art and science, and contain tips to help you prepare for and follow up on your visit."}]},{"t":"p","text":"Activity　|　Key Stage　|　Description"},{"t":"p","sents":[{"id":"a12","text":"Photo postcard — KS1 — 2 (aged 5 — 11) — Draw a favorite [[exhibit]] and write about the museum trip."},{"id":"a13","text":"Learning labels — Upper KS1 — Lower KS3 (aged 7 — 12) — Write [[exhibit]] labels for younger visitors."},{"id":"a14","text":"Museum trumps (card game) — Upper KS1 — Lower KS3 (aged 7 — 12) — Create an animal-themed game based on museum displays."},{"id":"a15","text":"My own [[exhibit]] — KS1 — 3 (aged 5 — 14) — Select [[specimen|specimens]] for a personal exhibition and explain your choices."}]},{"t":"h","text":"Exhibition discounts"},{"t":"p","sents":[{"id":"a16","text":"Pre-booked school and educator groups can enjoy exhibition [[discount|discounts]], with tickets starting at £4 per student."},{"id":"a17","text":"[[discount|Discounts]] apply only on weekdays during school terms."}]}]},"questions":[{"q":21,"ans":"D","group":"set","stem":"What are visitors advised to do before visiting the museum?","stem_cn":"参观博物馆前，建议游客做什么？","opts":[{"k":"A","en":"Book tickets for group visits online.","cn":"在线预订团体参观门票。","ev":["a16"],"note":"a16 只说「提前预订的团体可享折扣」，是「优惠条件」，不是「行前必看的提醒」。答非所问。"},{"k":"B","en":"Finish related school worksheets first.","cn":"先完成相关的学校练习纸。","ev":["a11"],"note":"a11 说这些 worksheets 含「行前准备和行后延伸」的提示，并没说必须先做完。"},{"k":"C","en":"Download a printed booklet in advance.","cn":"提前下载印刷版小册子。","ev":["a6"],"note":"偷换动作：a6 是「可以印成小册子或单页」，印刷地点、时间都没提，更没有「提前下载」。"},{"k":"D","en":"Check the latest gallery closure information.","cn":"查看最新的展厅关闭信息。","ev":["a4","a5"],"note":"»Check these updates before your visit« 直接对应题干的 advised to do before visiting；these updates 指上一句的「闭馆翻新通知」。"}]},{"q":22,"ans":"B","group":"set","stem":"Which gallery helps students learn about natural forces changing the earth?","stem_cn":"哪个展厅帮助学生了解改变地球的自然力量？","opts":[{"k":"A","en":"Fossil Marine Reptiles Gallery.","cn":"海洋爬行动物化石展厅。","ev":["a7"],"note":"a7 的关键词是 Mary Anning 与化石，属于「古生物」，不是「自然力量」。"},{"k":"B","en":"Volcanoes and Earthquakes Gallery.","cn":"火山与地震展厅。","ev":["a8"],"note":"题干的 natural forces 对应 »ground-breaking natural events«，changing the earth 对应 »shape our changing planet«，同义改写。"},{"k":"C","en":"Fixing Our Broken Planet Gallery.","cn":"修复破碎星球展厅。","ev":["a9"],"note":"易错项。a9 讲的是 the planet 面临的 challenges（环保议题），不是地震火山这类自然力量本身。"},{"k":"D","en":"Dinosaur Theme Gallery.","cn":"恐龙主题展厅。","ev":["a10"],"note":"恐龙属于史前生物，与「地质力量」无关。"}]},{"q":23,"ans":"A","group":"set","stem":"Which activity is suitable for a 13-year-old student?","stem_cn":"哪项活动适合 13 岁的学生？","opts":[{"k":"A","en":"Creating a personal museum exhibition.","cn":"策划一个个人博物馆展览。","ev":["a15"],"note":"My own exhibit 的区间是 »KS1 — 3 (aged 5 — 14)«，13 岁落在区间内。"},{"k":"B","en":"Drawing exhibits and writing trip notes.","cn":"画展品并写参观笔记。","ev":["a12"],"note":"Photo postcard 是 »aged 5 — 11«，13 岁超出上限。"},{"k":"C","en":"Making labels for younger visitors.","cn":"为低龄参观者制作标签。","ev":["a13"],"note":"Learning labels 是 »aged 7 — 12«，13 岁超出上限 1 岁，最容易看漏。"},{"k":"D","en":"Designing an animal-themed card game.","cn":"设计动物主题纸牌游戏。","ev":["a14"],"note":"Museum trumps 同样是 »aged 7 — 12«，13 岁不符合。"}]}],"syntax":{"a3":{"pat":"并列谓语","txt":"主干 You can check ... and download ...；»the full gallery lists« 与 »a museum map« 分别是两个谓语的宾语，on our Explore the Museum page 是地点状语。"},"a11":{"pat":"形容词短语作状语 + 分词作定语","txt":"句首 »Suitable for Key Stage 1 ..., Key Stage 2 ... and Key Stage 3 ...« 是形容词短语作状语，逻辑主语是 these worksheets；主干 these worksheets link to curriculum themes and contain tips；»to help you prepare for and follow up on your visit« 是动词不定式作 tips 的后置定语。"},"a16":{"pat":"过去分词作定语 + 独立主格","txt":"主语 Pre-booked school and educator groups 中 »Pre-booked« 为过去分词作定语（被预订的）；»with tickets starting at £4 per student« 是 with 复合结构（with + 宾语 + 现在分词），作伴随状语。"}},"tree":{"label":"A 篇 · 学校团体参观指南","tag":"应用文","note":"全文是「网页式信息栏」，每个小标题对应一类信息，题目就按小标题顺序出。","children":[{"label":"① 总起：有哪些展厅","tag":"引入","clue":"science-themed：dinosaurs / space / fossils / wildlife"},{"label":"② Gallery announcements","tag":"通知","q":[21],"clue":"renovation → Check these updates before your visit → 题 21"},{"label":"③ Gallery activity guides","tag":"分述","q":[22],"clue":"四个展厅一一对应；Volcanoes and Earthquakes → 题 22"},{"label":"④ 活动练习纸 + 年龄表","tag":"表格","q":[23],"clue":"KS 年龄段是唯一判据，逐行比对 13 岁"},{"label":"⑤ Exhibition discounts","tag":"补充","clue":"£4 / weekdays / school terms —— 三个限定条件"}]},"vocab":[{"w":"gallery","i":"/ˈɡæləri/","p":"n.","m":"画廊；展厅","forms":["galleries"]},{"w":"fossil","i":"/ˈfɒsl/","p":"n.","m":"化石","forms":["fossils"]},{"w":"renovation","i":"/ˌrenəˈveɪʃn/","p":"n.","m":"翻新；整修"},{"w":"palaeontologist","i":"/ˌpæliɒnˈtɒlədʒɪst/","p":"n.","m":"古生物学家"},{"w":"curriculum","i":"/kəˈrɪkjələm/","p":"n.","m":"课程；全部课程"},{"w":"exhibit","i":"/ɪɡˈzɪbɪt/","p":"n. & v.","m":"展品；展出"},{"w":"specimen","i":"/ˈspesɪmən/","p":"n.","m":"标本；样本","forms":["specimens"]},{"w":"discount","i":"/ˈdɪskaʊnt/","p":"n.","m":"折扣","forms":["discounts"]}]},{"id":"b","tab":"阅读 B","type":"reading","banner":"记叙文（童年回忆）。以「圣诞礼物」为线索，考细节动机、词义猜测、人物性格、主旨影响。","answers":["24. D　25. B　26. C　27. D"],"passage":{"blocks":[{"t":"p","sents":[{"id":"b1","text":"It was thirty years ago."},{"id":"b2","text":"In my family we were two children, one employed adult, and Christmas was coming."},{"id":"b3","text":"My parents were managing, but only just, and they had started preparing us for a simpler Christmas."}]},{"t":"p","sents":[{"id":"b4","text":"So they told me, their 5-year-old daughter, well in advance that Santa Claus had received so many letters that winter that he had run out of presents."},{"id":"b5","text":"Santa is [[generous]], they explained, but Santa is not [[bottomless]]."},{"id":"b6","text":"Everybody knew, of course, that Santa did not actually [[manufacture]] the gifts."},{"id":"b7","text":"He bought them, like anyone else."}]},{"t":"p","sents":[{"id":"b8","text":"For a 5-year-old, this was a disaster."},{"id":"b9","text":"But children often have an [[unnerving]] ability to solve problems before the adults around them notice."},{"id":"b10","text":"I went to my room, found old toys, and [[wrap|wrapped]] them carefully."},{"id":"b11","text":"One for my mother, one for my father, one for each of my grandparents, and some for myself and my brother."},{"id":"b12","text":"By the morning, I had become, in my own mind, the hero of Christmas."},{"id":"b13","text":"There would be presents under the tree."},{"id":"b14","text":"There would be the best part of Christmas, the opening."},{"id":"b15","text":"I had solved the first money problem of my life and brought joy to my family."}]},{"t":"p","sents":[{"id":"b16","text":"The ending was happier than I expected."},{"id":"b17","text":"Santa, it turned out, had found gifts for the young family after all."},{"id":"b18","text":"The old toys were quietly returned to my bedroom."}]},{"t":"p","sents":[{"id":"b19","text":"And yet, that Christmas has stayed with me my whole life."},{"id":"b20","text":"It is a memory about adapting to something a child has a hard time understanding."},{"id":"b21","text":"It is also a memory about something common, the kind of relative [[shortage]] and [[insecurity]] that exists in many families."},{"id":"b22","text":"That memory, and the dozens that followed, quietly built a way of thinking I never noticed I had."},{"id":"b23","text":"I came to believe that whether we had plenty of money or just about enough, we would manage, and our problems would be [[temporary]]."}]}]},"questions":[{"q":24,"ans":"D","group":"set","stem":"Why did the author’s parents mention Santa Claus in advance?","stem_cn":"作者父母为什么提前跟她提起圣诞老人？","opts":[{"k":"A","en":"To encourage her to share presents.","cn":"鼓励她分享礼物。","ev":[],"note":"父母并未要求她分享，分享礼物是她自己后来的做法。"},{"k":"B","en":"To explain their financial difficulties.","cn":"解释家里的经济困难。","ev":["b3"],"note":"强干扰项。b3 只说 managing, but only just，是叙述者的交代；父母对 5 岁孩子用的是「圣诞老人信太多、礼物发完了」这种说法，目的不是讲清家底，而是让孩子接受一个更简单的圣诞。"},{"k":"C","en":"To introduce how Santa Claus worked.","cn":"介绍圣诞老人是怎么运作的。","ev":["b6","b7"],"note":"b6 的 Everybody knew 是叙述者的旁白（大家都知道礼物是买的），不是父母特意讲的科普。"},{"k":"D","en":"To lower her expectations for Christmas.","cn":"降低她对圣诞节的期待。","ev":["b3","b4","b5"],"note":"»preparing us for a simpler Christmas« 点明动机；用「礼物发完了」让孩子提前接受，就是提前打预防针、降低期待。lower expectations 是 preparing for a simpler Christmas 的同义改写。"}]},{"q":25,"ans":"B","group":"set","stem":"What does the underlined word “unnerving” in paragraph 3 mean?","stem_cn":"第三段画线词 unnerving 是什么意思？","opts":[{"k":"A","en":"Limited.","cn":"有限的。","ev":[],"note":"与下文「5 岁孩子自己解决全家礼物问题」相矛盾：若是「有限的能力」，就解决不了问题。"},{"k":"B","en":"Unbelievable.","cn":"令人难以置信的。","ev":["b9","b10"],"note":"unnerving 本义「令人不安的、使人心慌的」，此处修饰 ability，指这种能力让大人吃惊到有点发慌，与 unbelievable 最接近；破折号后的 b10「直接进房间找旧玩具包起来」正是让大人不敢相信的行为。"},{"k":"C","en":"Lacking.","cn":"缺乏的。","ev":[],"note":"与 A 同义，属同义干扰项；且与后文「解决了问题」矛盾。"},{"k":"D","en":"Trained.","cn":"训练过的。","ev":[],"note":"文中完全没有「训练」的信息，是凭空添加。"}]},{"q":26,"ans":"C","group":"set","stem":"Which of the following best describes the author as a kid?","stem_cn":"下列哪项最能概括童年时的作者？","opts":[{"k":"A","en":"Curious and patient.","cn":"好奇且有耐心。","ev":[],"note":"curious 无依据；patient 更谈不上——她是「当夜就动手」。"},{"k":"B","en":"Honest and sensitive.","cn":"诚实且敏感。","ev":[],"note":"sensitive 勉强能贴（察觉家里的紧张），但没有正面依据；honest 无依据。"},{"k":"C","en":"Creative and generous.","cn":"有创意且大方。","ev":["b10","b11","b15"],"note":"»found old toys and wrapped them carefully« 是把旧物重新包装成礼物的创意；»One for my mother, one for my father, one for each of my grandparents ...« 给所有人备礼，是 generous。"},{"k":"D","en":"Reliable and determined.","cn":"可靠且坚定。","ev":[],"note":"determined 有一点影子，但 reliable 无从体现；两个词必须同时成立，故排除。"}]},{"q":27,"ans":"D","group":"set","stem":"What influence did that Christmas memory have on the author?","stem_cn":"那段圣诞记忆对作者产生了什么影响？","opts":[{"k":"A","en":"It helped her accept family insecurity.","cn":"帮她接受了家庭的不安全感。","ev":["b20","b21"],"note":"强干扰项。b20、b21 是在说「这段记忆是关于什么的」（about adapting / about shortage and insecurity），不是「它带来的影响」。"},{"k":"B","en":"It increased her love for Christmas gifts.","cn":"加深了她对圣诞礼物的喜爱。","ev":[],"note":"全文重点不在礼物本身，而在「钱不够也能过下去」的信念。"},{"k":"C","en":"It taught her to avoid money-related troubles.","cn":"教她避开与钱有关的麻烦。","ev":[],"note":"原文是「面对」而不是「避开」：we would manage 是迎上去解决。"},{"k":"D","en":"It helped her form a positive view of hard times.","cn":"帮她形成了对艰难时期的积极看法。","ev":["b22","b23"],"note":"»built a way of thinking« 对应「形成看法」；»we would manage, and our problems would be temporary« 正是对困难的正向判断。"}]}],"syntax":{"b4":{"pat":"so ... that 引导结果状语从句","txt":"主句 they told me that ...；宾语从句中 Santa Claus had received so many letters that winter that he had run out of presents，第一个 that 是定语（那个冬天），第二个 that 引导结果状语从句，与 so many 呼应。"},"b9":{"pat":"不定式作后置定语 + before 引导时间状语从句","txt":"主干 children have an ability；»to solve problems« 修饰 ability；»before the adults around them notice« 是时间状语从句，notice 后省略了 the ability，避免重复。"},"b12":{"pat":"过去完成时 + 插入语","txt":"主干 I had become the hero of Christmas；»in my own mind« 是插入的状语，提示这是「自我感觉」，为后文「礼物其实是圣诞老人准备的」埋下反差。"},"b22":{"pat":"定语从句省略关系词","txt":"主干 That memory ... built a way of thinking；»I never noticed I had« 是省略了 that/which 的定语从句修饰 a way of thinking，从句中 I had 后省略了 a way of thinking。"},"b23":{"pat":"whether ... or ... 让步状语从句 + 宾语从句并列","txt":"I came to believe 后接 that 宾语从句；从句内部 »whether we had plenty of money or just about enough« 是让步状语从句，主句 we would manage, and our problems would be temporary 是两个并列分句。"}},"tree":{"label":"B 篇 · 那个「没有礼物」的圣诞","tag":"记叙文","note":"叙事线：铺垫（家里紧）→ 转折（父母提前打预防针）→ 行动（自己包旧玩具）→ 结局（礼物又回来了）→ 升华（一生的影响）。","children":[{"label":"① 背景：只有一个人有工作","tag":"铺垫","clue":"managing, but only just → simpler Christmas"},{"label":"② 父母的说辞","tag":"起因","q":[24],"clue":"Santa ran out of presents → 题 24 降低期待"},{"label":"③ 5 岁孩子的「解决方案」","tag":"高潮","q":[25,26],"children":[{"label":"找旧玩具、仔细包好","tag":"动作","clue":"unnerving ability → 题 25"},{"label":"给每个人各备一份","tag":"细节","clue":"generous → 题 26"}]},{"label":"④ 结局：礼物又被悄悄送回","tag":"反转","clue":"happier than I expected"},{"label":"⑤ 三十年后的回望","tag":"升华","q":[27],"children":[{"label":"关于「适应」与「短缺」","tag":"定性","clue":"about adapting / about insecurity"},{"label":"「我们总能应付过去」","tag":"主旨","clue":"we would manage → 题 27 积极看法"}]}]},"vocab":[{"w":"bottomless","i":"/ˈbɒtəmləs/","p":"adj.","m":"无底的；取之不尽的"},{"w":"manufacture","i":"/ˌmænjuˈfæktʃə(r)/","p":"v.","m":"（大量）生产；制造"},{"w":"unnerving","i":"/ˌʌnˈnɜːvɪŋ/","p":"adj.","m":"令人不安的；使人气馁的"},{"w":"shortage","i":"/ˈʃɔːtɪdʒ/","p":"n.","m":"短缺；不足"},{"w":"insecurity","i":"/ˌɪnsɪˈkjʊərəti/","p":"n.","m":"不安全；无保障；不安"},{"w":"temporary","i":"/ˈtemprəri/","p":"adj.","m":"暂时的；临时的"},{"w":"wrap","i":"/ræp/","p":"v.","m":"包；裹","forms":["wrapped"]},{"w":"generous","i":"/ˈdʒenərəs/","p":"adj.","m":"慷慨的；大方的"}]},{"id":"c","tab":"阅读 C","type":"reading","banner":"说明文（调查报告）。结构极规整：调查发现 → 专家解读 → 后果与群体差异 → 应对建议。四题正好一段一题。","answers":["28. D　29. C　30. D　31. B"],"passage":{"blocks":[{"t":"p","sents":[{"id":"c1","text":"A new survey conducted by the National Center for Health Statistics has discovered a significant gap between American teens’ [[perception|perceptions]] of the support they receive and what their parents believe they provide."},{"id":"c2","text":"The study showed that only 26% of teens feel they get the social and emotional support they need all the time, while parents are almost three times as likely to think they do."},{"id":"c3","text":"A concerning 20% of teens said they rarely or never received the support they needed, and 3% of parents [[perceive|perceived]] the same issue."},{"id":"c4","text":"This difference tells that parents may be underestimating their children’s need for support."}]},{"t":"p","sents":[{"id":"c5","text":"Dr. Jeffrey Arnett, a developmental psychologist, stressed the importance of the parent-[[adolescent]] relationship, stating that parents play a central role in their children’s lives."},{"id":"c6","text":"Lisa Damour, a psychologist, pointed out a possible disconnect between the type of support parents think they offer and what teens actually need."},{"id":"c7","text":"She noted that while parents often provide advice or guidance, teens are more likely to seek [[empathy]] and [[reassurance]]."}]},{"t":"p","sents":[{"id":"c8","text":"The lack of [[perceive|perceived]] support was linked to poorer health outcomes."},{"id":"c9","text":"Teens who felt less supported reported higher rates of [[depression]] and [[anxiety]]."},{"id":"c10","text":"They also struggled with poor sleep and expressed lower satisfaction with life."},{"id":"c11","text":"The study further revealed that this issue affected specific groups more seriously: Black teens reported feeling less supported than their parents believed, and girls generally felt less supported than boys did."}]},{"t":"p","sents":[{"id":"c12","text":"The US Surgeon General has called attention to the importance of youth mental health."},{"id":"c13","text":"Help them feel connected and step out of their comfort zones — through sports, education, arts, civic engagement, interactive dialogue and more to build broader social connections."},{"id":"c14","text":"Create a safe space at home where teens feel “seen, heard and valued”."},{"id":"c15","text":"Supporting teenagers also involves simply being curious about their experiences and offering [[empathy]], which can be [[therapeutic]] for their mental health."}]}]},"questions":[{"q":28,"ans":"D","group":"set","stem":"What is the main finding of the survey?","stem_cn":"这项调查的主要发现是什么？","opts":[{"k":"A","en":"Parents and teens share similar views on family support.","cn":"父母和青少年对家庭支持的看法相似。","ev":["c1","c2"],"note":"与原文相反：c1 的 gap、c4 的 difference 都强调「不一致」。"},{"k":"B","en":"Most teenagers refuse to discuss their feelings with adults.","cn":"多数青少年拒绝与成人谈感受。","ev":[],"note":"文中没有「拒绝交流」的调查数据，无中生有。"},{"k":"C","en":"Parental problems are the main cause of family arguments.","cn":"父母的问题是家庭争吵的主因。","ev":[],"note":"全文不涉及家庭争吵，属话题偏移。"},{"k":"D","en":"Parents believe they offer more support than teens actually feel.","cn":"父母认为自己提供的支持比青少年实际感受到的更多。","ev":["c2","c3","c4"],"note":"26% 对「近三倍」、20% 对 3% —— 两组数据同向说明父母高估；c4 的 underestimating 换成反向表达就是 D。"}]},{"q":29,"ans":"C","group":"set","stem":"What would Lisa Damour suggest parents do?","stem_cn":"Lisa Damour 会建议父母怎么做？","opts":[{"k":"A","en":"Turn to professional psychologists.","cn":"求助于专业心理医生。","ev":[],"note":"文中提到心理学家是在引述研究，并未建议家长去看心理医生。"},{"k":"B","en":"Stop making choices for their kids.","cn":"不要再替孩子做选择。","ev":[],"note":"无依据；c7 讲的是「给建议 vs 给共情」的区别，不是「替不替孩子做决定」。"},{"k":"C","en":"Put themselves in their kids’ shoes.","cn":"站在孩子的角度想问题。","ev":["c6","c7"],"note":"c6 的 disconnect 指出「父母以为给的是支持，孩子要的不是这个」；c7 的 teens are more likely to seek empathy 说明要换成孩子需要的共情与安慰 —— 即换位思考。"},{"k":"D","en":"Give more practical tips and guidance.","cn":"给更多实用建议和指导。","ev":["c7"],"note":"恰好是原文被否定的一面：parents often provide advice or guidance，但 teens 更想要的是 empathy 和 reassurance。"}]},{"q":30,"ans":"D","group":"set","stem":"What can we infer from paragraph 3?","stem_cn":"从第三段可以推断出什么？","opts":[{"k":"A","en":"Boys are unlikely to suffer from low spirits.","cn":"男孩不太可能情绪低落。","ev":["c11"],"note":"原文只说女孩感到的支持比男孩少，并未说男孩不会情绪低落 —— 典型「过度推断」。"},{"k":"B","en":"Children from wealthy families feel more supported.","cn":"富裕家庭的孩子感到更多支持。","ev":[],"note":"第三段完全没有提到家庭收入，无关信息。"},{"k":"C","en":"Black teens receive less parental support than other teens.","cn":"黑人青少年得到的父母支持比其他青少年少。","ev":["c11"],"note":"强干扰项。原文是 »reported feeling less supported than their parents believed«：说的是「感受」与「父母以为」的落差，不能直接等同于「实际得到的更少」。"},{"k":"D","en":"Black teenage girls might need their parents’ support the most.","cn":"黑人少女可能最需要父母的支持。","ev":["c11"],"note":"把两个结论叠加：Black teens 支持感最低 + girls 支持感低于 boys → 黑人女孩这一交集群体缺口最大；用 might 表述，推断力度恰当。"}]},{"q":31,"ans":"B","group":"set","stem":"What does the last paragraph mainly focus on?","stem_cn":"最后一段主要关注什么？","opts":[{"k":"A","en":"Importance of youth mental health.","cn":"青少年心理健康的重要性。","ev":["c12"],"note":"只对应首句这一句，是「引子」，不能概括整段。以偏概全。"},{"k":"B","en":"Specific measures to support teenagers.","cn":"支持青少年的具体措施。","ev":["c13","c14","c15"],"note":"Help them feel connected / Create a safe space / being curious and offering empathy —— 三条都是祈使句给出的可操作做法。"},{"k":"C","en":"Hidden reasons for parents’ low support.","cn":"父母支持不足的隐藏原因。","ev":[],"note":"原因分析在第二段（type of support 错位），不在最后一段。"},{"k":"D","en":"Harmful effects of teens’ lack of support.","cn":"青少年缺乏支持的有害影响。","ev":["c9","c10"],"note":"这是第三段的内容，张冠李戴。"}]}],"syntax":{"c1":{"pat":"过去分词作定语 + between ... and ... 并列","txt":"主干 A new survey has discovered a significant gap；»conducted by the National Center for Health Statistics« 是过去分词短语作 survey 的后置定语；between 后接两个并列成分：American teens’ perceptions of the support (that) they receive 与 what their parents believe they provide（what 引导宾语从句）。"},"c2":{"pat":"while 引导对比状语从句 + 比较结构","txt":"主句 only 26% of teens feel (that) they get the support；»while parents are almost three times as likely to think they do« 用 while 表对比，three times as likely as 是倍数比较，do 替代 get the support they need。"},"c5":{"pat":"同位语 + 现在分词作伴随状语","txt":"主干 Dr. Jeffrey Arnett stressed the importance of the parent-adolescent relationship；»a developmental psychologist« 是同位语；»stating that ...« 是现在分词短语作伴随状语，其中 that 引导宾语从句。"},"c7":{"pat":"while 让步/对比 + 比较级","txt":"She noted that ...；宾语从句内部 »while parents often provide advice or guidance« 表对比，主句 teens are more likely to seek empathy and reassurance，more likely to do 表示「更倾向于」。"},"c11":{"pat":"冒号解释 + 两个并列分句","txt":"主干 The study revealed that this issue affected specific groups more seriously；冒号后是两个并列分句说明 specific groups：Black teens reported feeling less supported than their parents believed（than 后省略 the support was），and girls felt less supported than boys did（did 替代 felt supported）。"},"c15":{"pat":"动名词作主语 + which 引导非限制性定语从句","txt":"»Supporting teenagers« 是动名词短语作主语，谓语 involves；being curious ... and offering empathy 并列作 involves 的宾语；»which can be therapeutic for their mental health« 中 which 指代前面「保持好奇并给予共情」这件事。"}},"tree":{"label":"C 篇 · 青少年「感到被支持」的调查","tag":"说明文","note":"四段对应四题：发现（28）→ 专家解读（29）→ 后果与差异（30）→ 建议（31）。","children":[{"label":"① 调查发现：26% vs 近三倍","tag":"数据","q":[28],"clue":"gap / difference / underestimating → 题 28"},{"label":"② 两位专家的解读","tag":"归因","q":[29],"children":[{"label":"Arnett：父母角色中心","tag":"观点"},{"label":"Damour：支持类型错位","tag":"观点","clue":"advice/guidance ≠ empathy/reassurance → 题 29"}]},{"label":"③ 后果 + 群体差异","tag":"影响","q":[30],"clue":"Black teens + girls 两条差异叠加 → 题 30"},{"label":"④ 三条可操作建议","tag":"对策","q":[31],"clue":"Help / Create / being curious → 题 31"}]},"vocab":[{"w":"perception","i":"/pəˈsepʃn/","p":"n.","m":"感知；看法；认识","forms":["perceptions"]},{"w":"adolescent","i":"/ˌædəˈlesnt/","p":"n. & adj.","m":"青少年；青春期的"},{"w":"empathy","i":"/ˈempəθi/","p":"n.","m":"共情；同理心"},{"w":"reassurance","i":"/ˌriːəˈʃʊərəns/","p":"n.","m":"安慰；宽慰"},{"w":"depression","i":"/dɪˈpreʃn/","p":"n.","m":"抑郁；沮丧"},{"w":"anxiety","i":"/æŋˈzaɪəti/","p":"n.","m":"焦虑；忧虑"},{"w":"therapeutic","i":"/ˌθerəˈpjuːtɪk/","p":"adj.","m":"有疗效的；治疗性的"},{"w":"perceive","i":"/pəˈsiːv/","p":"v.","m":"察觉；认为","forms":["perceived"]}]},{"id":"d","tab":"阅读 D","type":"reading","banner":"新闻评论（政策争议）。五段结构：政策出台 → 官方理由 → 专家担忧 → 各国对比 → 展望。三题考细节与态度，一题考标题。","answers":["32. A　33. C　34. D　35. B"],"passage":{"blocks":[{"t":"p","sents":[{"id":"d1","text":"Australia will make history as the first country to [[ban]] children under 16 from using social media platforms like Meta, X, and TikTok."},{"id":"d2","text":"This [[groundbreaking]] policy has led to heated global discussion, making Australia a test case for solving one of today’s trickiest youth problems."}]},{"t":"p","sents":[{"id":"d3","text":"The Australian government, led by Prime Minister Anthony Albanese, says the [[ban]] is a necessary response to a growing public health problem."},{"id":"d4","text":"Many studies link too much social media use among young people to higher rates of depression, self-harm, and [[addiction]]."},{"id":"d5","text":"Beyond that, the platforms’ design causes other risks like self-worth damaging."},{"id":"d6","text":"Albanese said, “Social media are doing social harm to our kids. We’ve reduced time on it. We want our kids to have a childhood.”"}]},{"t":"p","sents":[{"id":"d7","text":"However, experts raise serious concerns."},{"id":"d8","text":"Teens who are skilled in technology might use VPNs to avoid the [[ban]], pushing them to less safe parts of the internet."},{"id":"d9","text":"Overly strict selection could also prevent them from using valuable learning resources and social connections, especially for [[marginalized]] youth or kids from other regions seeking real community."},{"id":"d10","text":"Social media companies like Meta and TikTok have blamed the policy, noting they already offer age-suitable safety features."}]},{"t":"p","sents":[{"id":"d11","text":"Globally, other Western nations have taken different [[approach|approaches]]."},{"id":"d12","text":"The EU uses rules to force tech companies to be more serious, while U.S. efforts aren’t worth mentioning — [[federal]] action is prevented by free speech debates, and states have different bans."}]},{"t":"p","sents":[{"id":"d13","text":"As a medium-sized market, Australia’s policy results will offer important lessons for other countries."},{"id":"d14","text":"If the [[ban]] improves teens’ mental health without creating [[unlawful]] digital markets or separating weak groups, it could become a global model."},{"id":"d15","text":"If it fails, it will serve as a warning about the limits of government control in the [[borderless]] digital world."},{"id":"d16","text":"All eyes are on Australia to see how this brave experiment carries on."}]}]},"questions":[{"q":32,"ans":"A","group":"set","stem":"Why did Australia introduce the social media ban for under-16s?","stem_cn":"澳大利亚为什么推出针对 16 岁以下人群的社交媒体禁令？","opts":[{"k":"A","en":"To respond to the overuse of social media.","cn":"为了回应社交媒体的过度使用。","ev":["d3","d4"],"note":"»a necessary response to a growing public health problem« 就是「回应」；d4 的 too much social media use 即 overuse，是原文的同义压缩。"},{"k":"B","en":"To promote local social media platforms.","cn":"为了推广本国社交平台。","ev":[],"note":"文中完全没有「扶持本土平台」的意思，无中生有。"},{"k":"C","en":"To offer teens more online learning resources.","cn":"为了给青少年提供更多在线学习资源。","ev":["d9"],"note":"恰恰相反：d9 说禁令可能让孩子失去 valuable learning resources，是专家担忧的后果。"},{"k":"D","en":"To limit tech companies’ influence on Australia.","cn":"为了限制科技公司对澳大利亚的影响。","ev":[],"note":"这是欧盟的做法（d12 用 rules 强制科技公司），不是澳大利亚出台禁令的初衷。"}]},{"q":33,"ans":"C","group":"set","stem":"What is the experts’ attitude towards Australia’s ban?","stem_cn":"专家对澳大利亚的禁令持什么态度？","opts":[{"k":"A","en":"Positive.","cn":"支持。","ev":[],"note":"支持的是政府一方（d3–d6），专家恰好相反。"},{"k":"B","en":"Unclear.","cn":"不明确。","ev":[],"note":"原文 »raise serious concerns« 态度鲜明，并非含糊。"},{"k":"C","en":"Worried.","cn":"担忧。","ev":["d7","d8","d9"],"note":"»experts raise serious concerns« 是总起句；后面用 might use VPNs、could also prevent 两处虚拟语气列举了他们担心的事。"},{"k":"D","en":"Disappointed.","cn":"失望。","ev":[],"note":"失望指「期待落空」，而政策尚未实施，谈不上失望；程度也不对。"}]},{"q":34,"ans":"D","group":"set","stem":"What may make Australia’s ban successful?","stem_cn":"什么可能让澳大利亚的禁令取得成功？","opts":[{"k":"A","en":"Young people give up using the internet.","cn":"年轻人放弃使用互联网。","ev":[],"note":"禁令只针对 social media，且 d8 明确说青少年会用 VPN 绕过，不可能「放弃互联网」。"},{"k":"B","en":"Other countries copy the policy immediately.","cn":"其他国家立刻照搬该政策。","ev":[],"note":"因果倒置：是他国看澳洲的结果再决定，不是他国效仿带来成功。"},{"k":"C","en":"Tech companies stop updating social media platforms.","cn":"科技公司停止更新社交平台。","ev":[],"note":"无依据，且与 d10「平台称已提供适龄安全功能」无逻辑关联。"},{"k":"D","en":"Australia improve teens’ mental health without side effects.","cn":"澳大利亚在改善青少年心理健康的同时不产生副作用。","ev":["d14"],"note":"d14 的两个条件正好对应：improves teens’ mental health + without creating unlawful digital markets or separating weak groups；题干 without side effects 是对后者两点的概括。"}]},{"q":35,"ans":"B","group":"set","stem":"What is the best title for the text?","stem_cn":"本文最合适的标题是？","opts":[{"k":"A","en":"Tell Differences of Social Media Rules","cn":"讲述社交媒体规则的不同。","ev":["d11","d12"],"note":"各国对比只是第四段一个次要内容，撑不起全文；而且标题语法不地道。"},{"k":"B","en":"Australia’s Under-16 Social Media Ban","cn":"澳大利亚的 16 岁以下社交媒体禁令。","ev":["d1","d2","d16"],"note":"首段点题（first country to ban children under 16）、尾段收束（this brave experiment）都围绕它，覆盖全文。"},{"k":"C","en":"Australia’s Social Media Policy History","cn":"澳大利亚社交媒体政策史。","ev":[],"note":"history 暗示纵向梳理，而本文是一条新政策的横切面评论。"},{"k":"D","en":"Protect Youth from Today’s Social Media","cn":"保护青少年远离当今社交媒体。","ev":[],"note":"太泛：任何国家的任何保护措施都能套上，失去了本文「澳洲首例」的新闻点。"}]}],"syntax":{"d1":{"pat":"ban sb from doing + 最高级","txt":"主干 Australia will make history as the first country；»to ban children under 16 from using social media platforms« 是定语（修饰 the first country）兼说明内容，ban sb from doing sth 结构中 from 不可省。"},"d2":{"pat":"现在分词作结果状语","txt":"主句 This groundbreaking policy has led to heated global discussion；»making Australia a test case ...« 是现在分词短语作结果状语，make + 宾语 + 名词（宾补）。"},"d8":{"pat":"定语从句 + 现在分词作结果状语","txt":"主干 Teens might use VPNs to avoid the ban；»who are skilled in technology« 是定语从句；»pushing them to less safe parts of the internet« 现在分词作结果状语，push sb to 逼到某处。"},"d9":{"pat":"prevent sb from doing + especially 后置补充","txt":"主语 Overly strict selection，谓语 could prevent；them from using valuable learning resources and social connections 是 prevent ... from ... 结构；»especially for marginalized youth or kids from other regions seeking real community« 补充说明受影响最重的人群，seeking 为现在分词作定语。"},"d14":{"pat":"条件状语从句 + 并列宾语","txt":"If 从句中 improves teens’ mental health 与 (does not create) unlawful digital markets or separate weak groups 并列；主句 it could become a global model 用虚拟语气 could，表示「有可能但不必然」。"},"d15":{"pat":"serve as + 抽象名词","txt":"主句 it will serve as a warning；serve as = 充当；»about the limits of government control in the borderless digital world« 是 warning 的后置定语，borderless 是全文的关键形容词（无国界的）。"}},"tree":{"label":"D 篇 · 澳洲未成年人社媒禁令","tag":"新闻评论","note":"「政策—理由—担忧—对比—展望」的评论骨架；态度词 However / concerns / If ... could 是解题信号。","children":[{"label":"① 事件：全球首例","tag":"新闻点","q":[35],"clue":"first country / test case → 题 35 标题"},{"label":"② 官方理由","tag":"支持方","q":[32],"clue":"necessary response / too much use → 题 32"},{"label":"③ 专家担忧","tag":"反对方","q":[33],"children":[{"label":"VPN 绕过 → 更不安全的网络","tag":"担忧 1","clue":"might use VPNs"},{"label":"失去学习资源与社群","tag":"担忧 2","clue":"especially marginalized youth"}]},{"label":"④ 各国做法对比","tag":"背景","clue":"EU 立规 / US 无联邦行动"},{"label":"⑤ 成败两种可能","tag":"展望","q":[34],"clue":"If ... without ... → 题 34"}]},"vocab":[{"w":"ban","i":"/bæn/","p":"v. & n.","m":"禁止；禁令"},{"w":"groundbreaking","i":"/ˈɡraʊndbreɪkɪŋ/","p":"adj.","m":"开创性的；突破性的"},{"w":"marginalized","i":"/ˈmɑːdʒɪnəlaɪzd/","p":"adj.","m":"被边缘化的"},{"w":"federal","i":"/ˈfedərəl/","p":"adj.","m":"联邦的"},{"w":"unlawful","i":"/ʌnˈlɔːfl/","p":"adj.","m":"非法的；违法的"},{"w":"borderless","i":"/ˈbɔːdələs/","p":"adj.","m":"无边界的"},{"w":"addiction","i":"/əˈdɪkʃn/","p":"n.","m":"上瘾；成瘾"},{"w":"approach","i":"/əˈprəʊtʃ/","p":"n. & v.","m":"方法；接近","forms":["approaches"]}]},{"id":"seven","tab":"七选五","type":"seven_pick","banner":"说明文（写作建议）。小标题式结构，五个空里两个是段中小标题、两个是段首/段尾句、一个是正文句。","answers":["36. C　37. D　38. F　39. B　40. E"],"passage":{"blocks":[{"t":"title","text":"Writing tips for travel journals"},{"t":"p","sents":[{"id":"v1","text":"There are many benefits of keeping a journal when you're traveling."},{"id":"v2","text":"It helps you remember your visit and learn more culture and customs."},{"id":"v3","text":"Also, it helps you [[reflect]] on what you have learned. {{36}}"},{"id":"v4","text":"Here are some writing tips for your travel journals."}]},{"t":"h","text":"Write about what you imagine it will be like"},{"t":"p","sents":[{"id":"v5","text":"Sometimes when you travel, your [[destination]] is wildly different than what you expected."},{"id":"v6","text":"Maybe you expected the local food to be bad but it turned out to be delicious. {{37}}"},{"id":"v7","text":"Maybe you thought you would be more comfortable with the language."},{"id":"v8","text":"Whatever it is, write it down before you arrive."},{"id":"v9","text":"It will be interesting to compare these predictions to your actual experiences."}]},{"t":"h","text":"Write during your trip"},{"t":"p","sents":[{"id":"v10","text":"{{38}} Therefore, try and write as much as you can while traveling."},{"id":"v11","text":"Your journals don't have to be long, but you should let them [[highlight]] what you feel."},{"id":"v12","text":"Before going to bed, try and recall what you did that day, what you thought and how you felt."},{"id":"v13","text":"This will serve as a great way to help you [[reflect]] and grow from what you experienced."}]},{"t":"p","sents":[{"id":"v14","text":"{{39}}"}]},{"t":"p","sents":[{"id":"v15","text":"Even though your journal is meant for writing, pictures are still worth a thousand words."},{"id":"v16","text":"Combining pictures with your first-hand [[account|accounts]] of what they represent, or what happened when they were taken will make for an even more [[comprehensive]] [[narrative]] of your travels."}]},{"t":"h","text":"Write about your trip after you leave"},{"t":"p","sents":[{"id":"v17","text":"It is necessary to write about your trip before you arrive. {{40}}"},{"id":"v18","text":"It is important to [[reflect]] on your travels to develop new understandings and apply them to future adventures."},{"id":"v19","text":"This is also a great way to learn about yourself."},{"id":"v20","text":"Step back from all the things you did and try to see the big picture."},{"id":"v21","text":"It may surprise you."}]},{"t":"optbox","title":"选项","items":[{"k":"A","text":"Put activities on the list."},{"k":"B","text":"Add pictures to your journal."},{"k":"C","text":"Such [[reflection]] can be later applied to other parts of your life."},{"k":"D","text":"Maybe you imagined the town to be smaller than it actually is."},{"k":"E","text":"Equally importantly, you should also write about it after you leave."},{"k":"F","text":"It is always easier to remember things when they are fresh in your brain."},{"k":"G","text":"Keeping a travel journal offers opportunities to fix your feelings on the page."}]}]},"questions":[{"q":36,"ans":"C","ev":["v2","v3"],"clue":"空前一句是 reflect on what you have learned，C 用 Such reflection 直接指代，话题从「反思」接到「反思能用到生活的别处」，再自然收束到 Here are some writing tips。三段首尾的衔接看代词。"},{"q":37,"ans":"D","ev":["v6","v7"],"clue":"空前后是两个 Maybe 并列举例（食物、语言），D 以 Maybe you imagined 开头，句式完全对齐；内容也是「想象与现实不符」，与首句 wildly different 呼应。A 项 Put activities on the list 与此处话题无关。"},{"q":38,"ans":"F","ev":["v10","v11"],"clue":"空后紧跟 Therefore，说明前面必须是一个「原因」。F 讲趁记忆新鲜记下来更容易，正好推出「所以旅行中要尽量多写」。看到 Therefore / So 就要往空里找原因句。"},{"q":39,"ans":"B","ev":["v15"],"clue":"这个空单独成行、下面一段全是「照片」：pictures are worth a thousand words、combining pictures with your accounts。所以空里必须是能当小标题的祈使句，B 的 Add pictures 正好统领全段。G 讲的是记感受，与照片无关。"},{"q":40,"ans":"E","ev":["v17","v18"],"clue":"小标题是 Write about your trip after you leave，而空前一句只说 before you arrive，两者形成 before / after 对照，E 用 Equally importantly ... after you leave 把这一层补齐。G 虽然也提 journal，但没有「行后写」这个时间对照。"}],"tree":{"label":"七选五 · 旅行日记写作建议","tag":"说明文","note":"全文是「总—分」结构：一段总述好处，后四个小标题各给一条建议，最后一条建议是行后再写。五个空全部落在「衔接处」。","children":[{"label":"① 总述：记日记的三大好处","tag":"引入","q":[36],"children":[{"label":"记住旅程、了解文化","tag":"好处 1"},{"label":"帮你反思所学","tag":"好处 2","clue":"reflect → 空 36 用 Such reflection 承接"}]},{"label":"② 出发前：写下你的想象","tag":"建议 1","q":[37],"clue":"Maybe ... Maybe ... 排比 → 空 37"},{"label":"③ 旅途中：尽量多写","tag":"建议 2","q":[38],"clue":"空后 Therefore → 空内须是原因"},{"label":"④ 加照片：图文结合","tag":"建议 3","q":[39],"clue":"空独占一行 = 小标题位置"},{"label":"⑤ 回来后：再写一次","tag":"建议 4","q":[40],"clue":"before / after 对照 → 空 40"}]},"vocab":[{"w":"reflect","i":"/rɪˈflekt/","p":"v.","m":"反思；反映；反射"},{"w":"reflection","i":"/rɪˈflekʃn/","p":"n.","m":"反思；映像"},{"w":"comprehensive","i":"/ˌkɒmprɪˈhensɪv/","p":"adj.","m":"全面的；综合的"},{"w":"narrative","i":"/ˈnærətɪv/","p":"n. & adj.","m":"叙述；叙事的"},{"w":"highlight","i":"/ˈhaɪlaɪt/","p":"v. & n.","m":"突出；最精彩的部分"},{"w":"destination","i":"/ˌdestɪˈneɪʃn/","p":"n.","m":"目的地"},{"w":"account","i":"/əˈkaʊnt/","p":"n.","m":"描述；账户","forms":["accounts"]}]},{"id":"cloze","tab":"完形","type":"cloze","banner":"记叙文（个人成长）。写「怕写作 → 做科研被迫写论文 → 明白写作需要反复修改 → 爱上写作」。情感线：恐惧—狂喜—恐慌—释然。","answers":["41. C　42. D　43. A　44. B　45. C","46. A　47. B　48. D　49. A　50. C","51. B　52. C　53. A　54. C　55. C"],"passage":{"blocks":[{"t":"p","label":"①","sents":[{"id":"k1","text":"I hated writing growing up."},{"id":"k2","text":"However, English writing classes were [[mandatory]] (必修的) in high school."},{"id":"k3","text":"So, there I sat, {{41}} to write these fearful essays."},{"id":"k4","text":"Worse still, my teacher would return my {{42}} covered with red marks."},{"id":"k5","text":"Maybe I wasn’t {{43}} writing, and I didn’t have to be good at everything."}]},{"t":"p","label":"②","sents":[{"id":"k6","text":"In college, I studied {{44}}, and I joined a research lab, hoping to get more [[hands-on]] experience."},{"id":"k7","text":"My professor assigned me to {{45}} an efficient [[inductor]] (电感器)."},{"id":"k8","text":"Finally, after a year of {{46}}, I created one that could cut energy losses in half."},{"id":"k9","text":"I was {{47}} — until the professor told me to write that research paper."}]},{"t":"p","label":"③","sents":[{"id":"k10","text":"If you want to become an [[academic]], you will need to spend time {{48}} papers."},{"id":"k11","text":"But with my {{49}} [[track record]] with writing, I was scared of failing."},{"id":"k12","text":"In a {{50}}, I asked a graduate in my lab for help."},{"id":"k13","text":"When asking him for {{51}}, I soon found the paper covered with red marks."}]},{"t":"p","label":"④","sents":[{"id":"k14","text":"Before I could back off in [[defeat]], though, the graduate {{52}} that red didn’t mean I was a poor writer."},{"id":"k15","text":"Writing isn’t a one-and-done thing."},{"id":"k16","text":"All papers require {{53}}, often several times."},{"id":"k17","text":"It {{54}} me, “Hadn’t I done the same thing while designing the [[inductor]]?”"}]},{"t":"p","label":"⑤","sents":[{"id":"k18","text":"From then on, writing has become one favorite part of research."},{"id":"k19","text":"I’ve even {{55}} writing popular science articles."},{"id":"k20","text":"It’s a future I could never have imagined before."}]}]},"questions":[{"q":41,"ans":"C","clue":"hated writing + fearful essays：坐在那里「艰难地」写。四个动作里只有 struggling 能带 to do 且含「吃力」义。","opts":[{"k":"A","en":"choosing","pos":"v.-ing","cn":"选择","ev":["k3"],"note":"choose to write 语法通，但下一句说「怕这些论文」，不是「选择」的问题。"},{"k":"B","en":"preferring","pos":"v.-ing","cn":"更喜欢","ev":["k1"],"note":"与首句 I hated writing 直接矛盾。"},{"k":"C","en":"struggling","pos":"v.-ing","cn":"挣扎；艰难地做","ev":["k1","k3"],"note":"struggle to do = 费力地做某事，正好修饰 there I sat 的状态，与下句 red marks 呼应。"},{"k":"D","en":"refusing","pos":"v.-ing","cn":"拒绝","ev":["k2"],"note":"课程是 mandatory 必修的，拒绝不了。"}]},{"q":42,"ans":"D","clue":"返回（return）来的、被红笔批满的东西，在写作课上就是 papers。","opts":[{"k":"A","en":"project","pos":"n.","cn":"项目","ev":["k4"],"note":"project 一般不用 red marks 批改；且此时场景是写作课作业。"},{"k":"B","en":"photos","pos":"n.","cn":"照片","ev":[],"note":"与写作课场景无关，无中生有。"},{"k":"C","en":"proposals","pos":"n.","cn":"提案；方案","ev":[],"note":"高中写作课不交 proposal，是生词干扰。"},{"k":"D","en":"papers","pos":"n.","cn":"论文；文章；试卷","ev":["k2","k4"],"note":"paper 既可指「文章/论文」也可指「试卷」，与 covered with red marks 搭配最自然。"}]},{"q":43,"ans":"A","clue":"be cut out for sth = 天生适合做某事。四个 cut 短语要按介词区分。","opts":[{"k":"A","en":"cut out for","pos":"phr.","cn":"天生适合……","ev":["k1","k5"],"note":"Maybe I wasn't cut out for writing = 也许我天生不是写作的料，正是自我怀疑。"},{"k":"B","en":"caught up in","pos":"phr.","cn":"陷入；忙于","ev":[],"note":"be caught up in writing 意思变成「忙于写作」，与 didn't have to be good at everything 接不上。"},{"k":"C","en":"cut back on","pos":"phr.","cn":"削减","ev":[],"note":"cut back on writing = 少写，逻辑与后文「不必样样擅长」不搭。"},{"k":"D","en":"cut off from","pos":"phr.","cn":"与……隔绝","ev":[],"note":"be cut off from writing 是「被隔离在写作之外」，语义过重且无依据。"}]},{"q":44,"ans":"B","clue":"后文的 research lab、inductor（电感器）、energy losses 全部指向工科。","opts":[{"k":"A","en":"nursing","pos":"n.","cn":"护理学","ev":[],"note":"护理专业不做电感器实验。"},{"k":"B","en":"engineering","pos":"n.","cn":"工程学","ev":["k7","k8"],"note":"电感器、能量损耗是电气工程的典型研究对象，hands-on experience 也符合工科。"},{"k":"C","en":"marketing","pos":"n.","cn":"市场营销","ev":[],"note":"与 research lab 场景不符。"},{"k":"D","en":"writing","pos":"n.","cn":"写作","ev":["k1"],"note":"强干扰项：他讨厌写作，不可能大学去学 writing；且后文正是「被迫写论文」的反差。"}]},{"q":45,"ans":"C","clue":"教授给的任务：做出一个高效电感器 —— 从无到有，是「设计」。","opts":[{"k":"A","en":"fix","pos":"v.","cn":"修理","ev":[],"note":"若要修，文中会有 broken 之类的信息，没有。"},{"k":"B","en":"assess","pos":"v.","cn":"评估","ev":[],"note":"评估不会导致「造出一个」。"},{"k":"C","en":"design","pos":"v.","cn":"设计","ev":["k7","k8"],"note":"design ... → I created one 前后呼应，造出前先设计。"},{"k":"D","en":"purchase","pos":"v.","cn":"购买","ev":[],"note":"买一个就不能说 I created one 了。"}]},{"q":46,"ans":"A","clue":"Finally 之前一定是反复尝试的过程；a year of trials = 一年的反复试验。","opts":[{"k":"A","en":"trials","pos":"n.","cn":"试验；尝试","ev":["k8"],"note":"trial and error 是科研常态，与 Finally 的时间跨度匹配。"},{"k":"B","en":"deals","pos":"n.","cn":"交易","ev":[],"note":"实验室里不做交易，语境不符。"},{"k":"C","en":"successes","pos":"n.","cn":"成功","ev":[],"note":"若一年都是成功，Finally 就没有转折意味了。"},{"k":"D","en":"accesses","pos":"n.","cn":"使用权；通道","ev":[],"note":"不可数名词 access 一般不用复数，且与语义无关。"}]},{"q":47,"ans":"B","clue":"把能量损耗减半，是重大成果；破折号后的 until 表示情绪即将反转。","opts":[{"k":"A","en":"nervous","pos":"adj.","cn":"紧张的","ev":[],"note":"刚做出成果，不是紧张的时候。"},{"k":"B","en":"overjoyed","pos":"adj.","cn":"欣喜若狂的","ev":["k8","k9"],"note":"over- 表「极度」，与 cut energy losses in half 的成就感匹配，也让 until 的转折更有落差。"},{"k":"C","en":"shocked","pos":"adj.","cn":"震惊的","ev":[],"note":"shocked 偏负面，且他做了整整一年，结果在预期之内。"},{"k":"D","en":"disappointed","pos":"adj.","cn":"失望的","ev":[],"note":"与成果相反。"}]},{"q":48,"ans":"D","clue":"spend time doing sth；pen 作动词 = 写，penning papers 与下文论文写作呼应。","opts":[{"k":"A","en":"reading","pos":"v.-ing","cn":"读","ev":[],"note":"spend time reading papers 语法对，但下文他怕的是「写」，重点在 output。"},{"k":"B","en":"copying","pos":"v.-ing","cn":"抄写","ev":[],"note":"学术写作不等于抄，且后文强调 revise，不是 copy。"},{"k":"C","en":"reviewing","pos":"v.-ing","cn":"审阅；复习","ev":[],"note":"review 是「审别人的稿」，此处是他自己要写。"},{"k":"D","en":"penning","pos":"v.-ing","cn":"撰写（pen 作动词）","ev":["k10","k16"],"note":"pen = write，是最贴切的高级动词；与下句 all papers require revising 形成「写」的完整链条。"}]},{"q":49,"ans":"A","clue":"but 转折 + scared of failing：说明过去的写作记录很差。","opts":[{"k":"A","en":"terrible","pos":"adj.","cn":"糟糕的","ev":["k1","k4","k11"],"note":"track record 指「过往成绩」，terrible track record 与从头到尾的红笔批注一致。"},{"k":"B","en":"impressive","pos":"adj.","cn":"令人印象深刻的","ev":[],"note":"与 scared of failing 矛盾。"},{"k":"C","en":"inexpensive","pos":"adj.","cn":"不贵的","ev":[],"note":"搭配不当：track record 不谈价格，属形近词干扰。"},{"k":"D","en":"reliable","pos":"adj.","cn":"可靠的","ev":[],"note":"可靠的记录就不会怕失败了。"}]},{"q":50,"ans":"C","clue":"in a panic = 惊慌失措地；上文 scared of failing 是原因。","opts":[{"k":"A","en":"way","pos":"n.","cn":"方式","ev":[],"note":"in a way 意思是「在某种程度上」，接不上后面的求助行为。"},{"k":"B","en":"hurry","pos":"n.","cn":"匆忙","ev":[],"note":"in a hurry 是「赶时间」，文中没有时间紧迫的信息。"},{"k":"C","en":"panic","pos":"n.","cn":"惊慌","ev":["k11","k12"],"note":"scared of failing → in a panic → 立刻找师兄帮忙，情绪与行为链条完整。"},{"k":"D","en":"word","pos":"n.","cn":"话","ev":[],"note":"in a word = 总之，是总结用语，此处不是总结。"}]},{"q":51,"ans":"B","clue":"求助的目的是让师兄看稿子；结果 paper covered with red marks，说明他要的是「反馈」。","opts":[{"k":"A","en":"support","pos":"n.","cn":"支持","ev":[],"note":"过于笼统，无法解释「稿子被批满红字」这一具体结果。"},{"k":"B","en":"feedback","pos":"n.","cn":"反馈意见","ev":["k13"],"note":"ask sb for feedback 是固定搭配，后文红笔批注正是 feedback 的形态。"},{"k":"C","en":"attitude","pos":"n.","cn":"态度","ev":[],"note":"ask for attitude 搭配不成立。"},{"k":"D","en":"reflection","pos":"n.","cn":"反思","ev":[],"note":"reflection 是自己的内省，不能向别人「要」。"}]},{"q":52,"ans":"C","clue":"后接 that 宾语从句，内容是「解释红字不代表写得差」——是在讲道理。","opts":[{"k":"A","en":"predicted","pos":"v.","cn":"预测","ev":[],"note":"红字已经出现，不需要预测。"},{"k":"B","en":"complained","pos":"v.","cn":"抱怨","ev":[],"note":"若抱怨，不会接着安慰他 red didn't mean I was a poor writer。"},{"k":"C","en":"explained","pos":"v.","cn":"解释","ev":["k14"],"note":"explain that ... 后接完整从句，把「红字=修改建议」这层道理讲清楚，是全文转折点。"},{"k":"D","en":"remembered","pos":"v.","cn":"记得","ev":[],"note":"remember that 语气是回忆，与「点醒他」的语境不符。"}]},{"q":53,"ans":"A","clue":"one-and-done 的反面 + often several times：论文要反复「改」。","opts":[{"k":"A","en":"revising","pos":"v.-ing","cn":"修改；修订","ev":["k15","k16"],"note":"require revising 主动表被动（需要被修改），several times 正说明改多轮。"},{"k":"B","en":"registering","pos":"v.-ing","cn":"注册","ev":[],"note":"与论文无关，纯形近干扰。"},{"k":"C","en":"applying","pos":"v.-ing","cn":"申请；应用","ev":[],"note":"require applying 后缺宾语，且语义不通。"},{"k":"D","en":"delivering","pos":"v.-ing","cn":"递交；交付","ev":[],"note":"deliver 只发生一次，与 several times 矛盾。"}]},{"q":54,"ans":"C","clue":"It hit me = 我忽然想到。后面直接引语提出反问，是「顿悟」。","opts":[{"k":"A","en":"reminded","pos":"v.","cn":"提醒","ev":[],"note":"remind sb of sth / remind sb that；此处 It reminded me 后直接跟引号，缺少宾语补足，搭配不完整。"},{"k":"B","en":"beat","pos":"v.","cn":"打败","ev":[],"note":"beat me 是「打败我」，与顿悟无关。"},{"k":"C","en":"hit","pos":"v.","cn":"（想法）突然击中","ev":["k17"],"note":"It hit me 是固定表达「我突然意识到」，后接引语或从句，正好对应他联想到做电感器时也反复试。"},{"k":"D","en":"questioned","pos":"v.","cn":"质疑","ev":[],"note":"question me 是「质问我」，方向反了。"}]},{"q":55,"ans":"C","clue":"even 表递进：从「不怕写」到「主动写科普」；future I could never have imagined 说明是新起点。","opts":[{"k":"A","en":"missed","pos":"v.","cn":"错过","ev":[],"note":"miss doing 是「遗憾没做」，与 even 的递进语气相反。"},{"k":"B","en":"risked","pos":"v.","cn":"冒险","ev":[],"note":"risk doing 含负面风险，与 favorite part 矛盾。"},{"k":"C","en":"started","pos":"v.","cn":"开始","ev":["k18","k19"],"note":"start doing sth，与 even 递进、与结尾「从没想过的未来」呼应。"},{"k":"D","en":"continued","pos":"v.","cn":"继续","ev":[],"note":"continue 暗示早已在做，与前面「从讨厌到喜欢」的转变不符。"}]}],"syntax":{"k3":{"pat":"现在分词作伴随状语","txt":"主干 there I sat（完全倒装，正常语序为 I sat there）；»struggling to write these fearful essays« 是现在分词短语作伴随状语，说明 sat 的状态。"},"k8":{"pat":"介词短语前置 + 定语从句","txt":"»Finally, after a year of trials« 是时间状语前置；主句 I created one；»that could cut energy losses in half« 是定语从句修饰 one，cut ... in half 意为「把……减半」。"},"k9":{"pat":"破折号 + until 时间状语","txt":"I was overjoyed 是主句；»until the professor told me to write that research paper« 是时间状语，破折号起强调作用，暗示情绪即将反转（欣喜 → 害怕）。"},"k11":{"pat":"with 复合结构作原因状语","txt":"»with my terrible track record with writing« 是 with 复合结构（with + 名词 + 介词短语），作原因状语，说明 scared of failing 的原因；主句 I was scared of failing，of 后接动名词。"},"k14":{"pat":"before 时间状语从句 + 宾语从句 + 插入语","txt":"»Before I could back off in defeat« 是时间状语从句；»though« 是插入的转折副词；主句 the graduate explained that ...，that 从句中 red didn't mean I was a poor writer 又套了一个宾语从句。"},"k17":{"pat":"形式主语 it + 直接引语中的反问","txt":"It hit me 中 it 指「这个道理」；引号内 Hadn't I done the same thing ...? 是否定疑问句表肯定，意为「我不也做过同样的事吗」，while designing the inductor 是时间状语。"}},"vocab":[{"w":"mandatory","i":"/ˈmændətəri/","p":"adj.","m":"强制的；必修的"},{"w":"inductor","i":"/ɪnˈdʌktə/","p":"n.","m":"电感器"},{"w":"academic","i":"/ˌækəˈdemɪk/","p":"n. & adj.","m":"学者；学术的"},{"w":"track record","i":"/træk ˈrekɔːd/","p":"n.","m":"过往成绩；业绩记录"},{"w":"revise","i":"/rɪˈvaɪz/","p":"v.","m":"修改；修订","forms":["revising"]},{"w":"defeat","i":"/dɪˈfiːt/","p":"n. & v.","m":"失败；击败"},{"w":"feedback","i":"/ˈfiːdbæk/","p":"n.","m":"反馈；反馈意见"},{"w":"hands-on","i":"/ˌhændz ˈɒn/","p":"adj.","m":"亲身实践的；动手的"}]},{"id":"gfill","tab":"语法填空","type":"gfill","banner":"说明文（中国茶艺）。10 空覆盖：非谓语 2、被动 1、定语从句 1、冠词 1、介词 1、形式宾语 1、副词 1、连词/副词 1、主谓一致 1。","answers":["56. regarded　57. significantly　58. is poured　59. which　60. the","61. to improve　62. as　63. it　64. However　65. continues / is continuing"],"passage":{"blocks":[{"t":"p","sents":[{"id":"g1","text":"Chinese tea art, widely {{56}} (regard) as a living expression of traditional culture, shows the [[harmony]] between nature and daily life."},{"id":"g2","text":"Its origins can trace back to the Tang Dynasty, when tea drinking developed from a daily habit into an art form, and it has developed {{57}} (significant) over the centuries, absorbing various cultural influences along the way."}]},{"t":"p","sents":[{"id":"g3","text":"The preparation of tea requires great care and attention."},{"id":"g4","text":"First, hot water {{58}} (pour) over tea leaves in a teapot."},{"id":"g5","text":"This process, {{59}} not only awakens the tea’s [[aroma]] (香味) but also cleans the leaves, is [[crucial]] for {{60}} final taste."},{"id":"g6","text":"A traditional Chinese tea set usually consists of a teapot, cups, and a tea tray, all carefully designed {{61}} (improve) the tea experience."},{"id":"g7","text":"The tea itself is then served to guests {{62}} a sign of respect, following a graceful and [[deliberate]] process."}]},{"t":"p","sents":[{"id":"g8","text":"Many people find {{63}} challenging to master the art of tea [[brew|brewing]], as it takes years of practice and a calm, attentive mindset."},{"id":"g9","text":"{{64}}, the [[philosophy]] behind tea art — emphasizing peace and respect — {{65}} (continue) to attract followers worldwide today, serving as a gentle reminder of [[mindfulness]] and cultural [[heritage]] in our fast-paced modern lives."}]}]},"questions":[{"q":56,"ans":"regarded","cue":"（有提示词）","sent":"Chinese tea art, widely {{56}} (regard) as a living expression of traditional culture, shows the harmony between nature and daily life.","ana":"主干 Chinese tea art shows the harmony；»widely regarded as ...« 是过去分词短语作后置定语，修饰 tea art。逻辑上 tea art 是「被看作」，故用过去分词；前面有逗号，说明是插入的非限制性定语，相当于 which is widely regarded as ...","note":"be regarded as = 被视为。类似：be known as / be referred to as。"},{"q":57,"ans":"significantly","cue":"（有提示词）","sent":"…and it has developed {{57}} (significant) over the centuries, absorbing various cultural influences along the way.","ana":"主句 it has developed（现在完成时）；空格修饰谓语动词 develop，须用副词。»absorbing various cultural influences« 是现在分词作伴随状语。","note":"形容词 → 副词：significant → significantly（注意 -ly 前保留 -ant）。"},{"q":58,"ans":"is poured","cue":"（有提示词）","sent":"First, hot water {{58}} (pour) over tea leaves in a teapot.","ana":"主语 hot water 是动作的承受者（水被倒），用被动语态；全文描述泡茶程序，用一般现在时；主语不可数，谓语用单数 → is poured。","note":"程序说明常用一般现在时被动：First, ... is poured ...；Then ... is served ..."},{"q":59,"ans":"which","cue":"（无提示词）","sent":"This process, {{59}} not only awakens the tea’s aroma but also cleans the leaves, is crucial for the final taste.","ana":"主干 This process is crucial for the final taste；两个逗号之间是插入的非限制性定语从句，先行词是物（this process），从句中缺主语 → which。","note":"非限制性定语从句不能用 that；指物用 which，指人用 who。"},{"q":60,"ans":"the","cue":"（无提示词）","sent":"This process ... is crucial for {{60}} final taste.","ana":"final taste 在此特指「（前面说的这泡茶的）最终口感」，是双方共知的特指，故用定冠词 the。","note":"the + 形容词 + 名词表特指；若泛指口感则用 a。"},{"q":61,"ans":"to improve","cue":"（有提示词）","sent":"A traditional Chinese tea set usually consists of a teapot, cups, and a tea tray, all carefully designed {{61}} (improve) the tea experience.","ana":"主干 A tea set consists of ...；»all carefully designed to improve the tea experience« 是过去分词短语作后置定语（all 指代前面的三件茶具），其中 »to improve ...« 是动词不定式作目的状语。","note":"be designed to do sth = 被设计用来做某事，固定用 to do。"},{"q":62,"ans":"as","cue":"（无提示词）","sent":"The tea itself is then served to guests {{62}} a sign of respect, following a graceful and deliberate process.","ana":"主句 The tea is served to guests（被动）；»as a sign of respect« 是介词短语作方式状语，as = 作为。»following a graceful and deliberate process« 是现在分词作伴随状语。","note":"as a sign of = 作为一种……的标志；同类：as a symbol of / as a token of。"},{"q":63,"ans":"it","cue":"（无提示词）","sent":"Many people find {{63}} challenging to master the art of tea brewing, as it takes years of practice and a calm, attentive mindset.","ana":"find it + adj. + to do sth 结构：it 是形式宾语，真正的宾语是后面的不定式 to master the art of tea brewing，challenging 是宾语补足语。»as it takes years ...« 是原因状语从句。","note":"能用于此结构的不只是 find：think / consider / make / feel + it + adj. + to do。"},{"q":64,"ans":"However","cue":"（无提示词）","sent":"{{64}}, the philosophy behind tea art — emphasizing peace and respect — continues to attract followers worldwide today.","ana":"上一段说「泡茶很难，要练多年」，本段说「茶道理念至今仍吸引人」，前后是转折关系；空格后有逗号，用副词 However 作独立成分（连接副词），不能用连词 but 单独连接。","note":"However + 逗号 = 然而；but 后面不加逗号，且必须连接两个分句。"},{"q":65,"ans":"continues / is continuing","cue":"（有提示词）","sent":"However, the philosophy behind tea art — emphasizing peace and respect — {{65}} (continue) to attract followers worldwide today, serving as a gentle reminder ...","ana":"主语是 the philosophy（单数），两个破折号之间是插入的解释成分（不影响主谓一致）；today 提示用一般现在时 → continues；若强调「仍在持续」也可用现在进行时 is continuing。句末 »serving as ...« 是现在分词作伴随状语。","note":"看到破折号、插入语先跳过，主语仍是 philosophy，谓语用单数第三人称。"}],"vocab":[{"w":"harmony","i":"/ˈhɑːməni/","p":"n.","m":"和谐；融洽"},{"w":"aroma","i":"/əˈrəʊmə/","p":"n.","m":"香气；香味"},{"w":"crucial","i":"/ˈkruːʃl/","p":"adj.","m":"至关重要的"},{"w":"deliberate","i":"/dɪˈlɪbərət/","p":"adj.","m":"从容的；故意的"},{"w":"mindfulness","i":"/ˈmaɪndflnəs/","p":"n.","m":"正念；专注当下"},{"w":"heritage","i":"/ˈherɪtɪdʒ/","p":"n.","m":"遗产；传统"},{"w":"philosophy","i":"/fəˈlɒsəfi/","p":"n.","m":"哲学；理念"},{"w":"brew","i":"/bruː/","p":"v.","m":"泡（茶）；酿造","forms":["brewing"]}]},{"id":"words","tab":"单词拼写","type":"gfill","banner":"B1U1–U4 词汇。10 题都是「中文提示 → 词形变化」，重点在词性判断 + 派生拼写（-tion / -ment / in- / ab-）。","answers":["66. efficiency　67. recognition　68. anxiety　69. definitely　70. Immediately","71. inflexibly　72. acquisition　73. beneficial　74. admiration　75. abnormal"],"passage":{"blocks":[{"t":"p","text":"用 B1U1–U4 词汇填空。下方每题给出完整句子与空格所在位置，右侧逐题给出句子成分分析与词形变化说明。"},{"t":"p","text":"66. Since these technologies can improve {{66}}（效率） by more than fifty percent, they have been widely applied to the industrial process in the past few years."},{"t":"p","text":"67. The young writer hoped that his works could win the {{67}}（认可） of readers from different age groups and backgrounds."},{"t":"p","text":"68. Regular walks in the open air can help people ease the {{68}}（焦虑） caused by busy daily life."},{"t":"p","text":"69. We cannot predict everything in life, but a positive attitude will {{69}}（肯定，确实；确切地） help us face difficulties better."},{"t":"p","text":"70. {{70}}（一……就……） he caught sight of the familiar figure standing at the gate, he rushed toward and gave his best friend a warm hug."},{"t":"p","text":"71. If you stick {{71}}（flexible） to a single method without considering changes in the surroundings, you are likely to get trapped when unexpected problems turn up."},{"t":"p","text":"72. His most prized {{72}}（acquire） from the trip was a hand-woven carpet from the local market."},{"t":"p","text":"73. This mild homemade drink contains many natural ingredients that are {{73}}（benefit） to the health of your stomach."},{"t":"p","text":"74. Sam has worked in the company for 20 years, and his honesty has earned him great respect and {{74}}（admire）."},{"t":"p","text":"75. The test showed {{75}}（normal） sugar levels in the blood, so the doctor advised him to have a further examination."}]},"questions":[{"q":66,"ans":"efficiency","cue":"（效率）","sent":"Since these technologies can improve {{66}} by more than fifty percent, they have been widely applied to the industrial process in the past few years.","ana":"主句 they have been widely applied to the industrial process in the past few years（现在完成时被动）；Since 引导原因状语从句，从句主干 these technologies can improve ___，improve 后缺宾语，需名词 → efficiency。","note":"efficient adj. 高效的 → efficiency n. 效率。拼写易错点在 -cien-。"},{"q":67,"ans":"recognition","cue":"（认可）","sent":"The young writer hoped that his works could win the {{67}} of readers from different age groups and backgrounds.","ana":"主句 The young writer hoped；that 引导宾语从句 his works could win the ___ of readers；win 后缺宾语，the ... of 结构中间必须放名词 → recognition。","note":"recognize v. 认出/认可 → recognition n.；注意 -nition 结尾。"},{"q":68,"ans":"anxiety","cue":"（焦虑）","sent":"Regular walks in the open air can help people ease the {{68}} caused by busy daily life.","ana":"主语 Regular walks in the open air（in the open air 为后置定语）；谓语 can help people (to) ease the ___；ease 是及物动词，后缺宾语 → 名词 anxiety；»caused by busy daily life« 是过去分词作后置定语修饰 anxiety。","note":"anxious adj. 焦虑的 → anxiety n.；复数 anxieties（y 变 i 加 es）。"},{"q":69,"ans":"definitely","cue":"（肯定，确实；确切地）","sent":"We cannot predict everything in life, but a positive attitude will {{69}} help us face difficulties better.","ana":"but 连接两个并列分句；第二分句主干 a positive attitude will help us (to) face difficulties better；空格修饰谓语动词 help，须用副词 → definitely。","note":"definite adj. 明确的 → definitely adv.；-ite 结尾的形容词变副词直接加 -ly。"},{"q":70,"ans":"Immediately","cue":"（一……就……）","sent":"{{70}} he caught sight of the familiar figure standing at the gate, he rushed toward and gave his best friend a warm hug.","ana":"句首空格引导时间状语从句 he caught sight of the familiar figure；主句 he rushed toward and gave his best friend a warm hug（两个并列谓语）；»standing at the gate« 是现在分词作后置定语修饰 figure。Immediately 在此作连词，= as soon as。","note":"句首必须大写；同类表达：the moment / the instant / as soon as / hardly ... when。"},{"q":71,"ans":"inflexibly","cue":"（flexible）","sent":"If you stick {{71}} to a single method without considering changes in the surroundings, you are likely to get trapped when unexpected problems turn up.","ana":"If 引导条件状语从句，从句主干 you stick ___ to a single method；stick to 是固定搭配，空格修饰动词 stick，须用副词；再结合「死守一种方法、不考虑变化」的语境，应是「不灵活地」→ inflexibly。","note":"这一题要同时做两处变化：加否定前缀 in- + 变副词 -ly。flexible → inflexible → inflexibly。"},{"q":72,"ans":"acquisition","cue":"（acquire）","sent":"His most prized {{72}} from the trip was a hand-woven carpet from the local market.","ana":"主干 His most prized ___ was a hand-woven carpet；prized 是形容词作定语，其后必须跟名词中心词 → acquisition；from the trip 是后置定语，说明「从旅途中获得的（东西）」。","note":"acquire v. 获得 → acquisition n. 获得物/获得；此处取「获得物」义，指那块地毯。"},{"q":73,"ans":"beneficial","cue":"（benefit）","sent":"This mild homemade drink contains many natural ingredients that are {{73}} to the health of your stomach.","ana":"主句 This mild homemade drink contains many natural ingredients；that 引导定语从句修饰 ingredients，从句主干 (that) are ___ to the health of your stomach；be ___ to 结构中需形容词 → beneficial。","note":"be beneficial to = 对……有益；benefit n./v.；beneficial 是 -ial 结尾的形容词。"},{"q":74,"ans":"admiration","cue":"（admire）","sent":"Sam has worked in the company for 20 years, and his honesty has earned him great respect and {{74}}.","ana":"and 连接两个并列分句；第二分句主干 his honesty has earned him great respect and ___；earn sb sth 是双宾语结构，and 并列两个名词 → admiration。","note":"admire v. 钦佩 → admiration n.；earn sb respect and admiration 是常见搭配。"},{"q":75,"ans":"abnormal","cue":"（normal）","sent":"The test showed {{75}} sugar levels in the blood, so the doctor advised him to have a further examination.","ana":"主句 The test showed ___ sugar levels in the blood；空格修饰名词 sugar levels，须用形容词；so 引导结果，从「医生建议进一步检查」反推结果不正常 → abnormal。","note":"ab- 是否定前缀（偏离），normal → abnormal 不正常的；abnormally adv.。"}],"vocab":[{"w":"efficiency","i":"/ɪˈfɪʃnsi/","p":"n.","m":"效率；功效"},{"w":"recognition","i":"/ˌrekəɡˈnɪʃn/","p":"n.","m":"认可；认出"},{"w":"anxiety","i":"/æŋˈzaɪəti/","p":"n.","m":"焦虑；担心"},{"w":"definitely","i":"/ˈdefɪnətli/","p":"adv.","m":"肯定地；明确地"},{"w":"inflexibly","i":"/ɪnˈfleksəbli/","p":"adv.","m":"不灵活地；固执地"},{"w":"acquisition","i":"/ˌækwɪˈzɪʃn/","p":"n.","m":"获得；获得物"},{"w":"beneficial","i":"/ˌbenɪˈfɪʃl/","p":"adj.","m":"有益的；有利的"},{"w":"admiration","i":"/ˌædməˈreɪʃn/","p":"n.","m":"钦佩；赞赏"},{"w":"abnormal","i":"/æbˈnɔːml/","p":"adj.","m":"不正常的；反常的"}]},{"id":"sentg","tab":"单句语法","type":"gfill","banner":"76–81 定语从句专项（关系代词/关系副词/介词+whom/whose/as），82–85 综合（倒装、并列宾语从句、短语动词、宾语从句）。","answers":["76. which　77. where　78. that　79. whom　80. whose","81. as　82. are　83. that　84. on　85. what"],"passage":{"blocks":[{"t":"p","text":"76–81 为定语从句专项，每空一词；82–85 为综合语法。右侧逐题给出句子成分分析与判定依据。"},{"t":"p","text":"76. The cost of travelling has risen sharply, {{76}} forces many people to change their holiday plans.　（定语从句）"},{"t":"p","text":"77. It is a challenging job {{77}} you need to stay calm and make quick decisions when troubles turn up.　（定语从句）"},{"t":"p","text":"78. The Yang-Mills theory is the very scientific basis {{78}} forms the most important part of Chen-Ning Yang’s scientific [[legacy]] (遗产).　（定语从句）"},{"t":"p","text":"79. The experts to {{79}} we delivered daily necessities were deeply moved by our continuous care.　（定语从句·介词提前）"},{"t":"p","text":"80. We came to a peaceful small town {{80}} streets are lined with ancient trees and colourful flower baskets that attract lots of visitors every spring.　（定语从句）"},{"t":"p","text":"81. The new rule, {{81}} many teachers have pointed out, needs further [[adjustment]] to fit the real situation in different classes.　（定语从句·插入）"},{"t":"p","text":"82. Hidden beneath the leaves {{82}} (be) small insects that hardly attract the notice of passers-by.　（be）"},{"t":"p","text":"83. I’ve been told that many traditional skills are fading away little by little and {{83}} young people have a duty to pass them down to future generations.　（名词性从句）"},{"t":"p","text":"84. As the sun sank slowly below the [[horizon]], the quiet lake took {{84}} a warm golden colour that impressed every visitor deeply.　（介词）"},{"t":"p","text":"85. We should carefully consider {{85}} support and guidance they need if we hope them to [[settle]] into their new life smoothly.　（名词性从句）"}]},"questions":[{"q":76,"ans":"which","cue":"（定语从句）","sent":"The cost of travelling has risen sharply, {{76}} forces many people to change their holiday plans.","ana":"主句 The cost of travelling has risen sharply；逗号后是非限制性定语从句，先行词是前面整件事（出行成本大涨），从句缺主语 → which。从句谓语 forces 用第三人称单数，说明其主语是单数概念，可反向验证。","note":"非限制性定语从句指代前句整体时只能用 which，不能用 that。"},{"q":77,"ans":"where","cue":"（定语从句）","sent":"It is a challenging job {{77}} you need to stay calm and make quick decisions when troubles turn up.","ana":"主句 It is a challenging job；___ you need to stay calm and make quick decisions 是定语从句修饰 job；从句 you need to stay calm and make quick decisions 主谓宾齐全，缺的是「在什么情况下/在哪个位置」的状语 → where（= in which）。","note":"先行词是 job / situation / case / point / stage 等抽象名词、从句成分完整时，用 where。"},{"q":78,"ans":"that","cue":"（定语从句）","sent":"The Yang-Mills theory is the very scientific basis {{78}} forms the most important part of Chen-Ning Yang’s scientific legacy (遗产).","ana":"主句 The Yang-Mills theory is the very scientific basis；___ forms the most important part ... 是定语从句修饰 basis，从句缺主语 → 关系代词；先行词被 the very 修饰，只能用 that。","note":"先行词被 the very / the only / 序数词 / 最高级修饰时，关系代词只用 that。"},{"q":79,"ans":"whom","cue":"（定语从句·介词提前）","sent":"The experts to {{79}} we delivered daily necessities were deeply moved by our continuous care.","ana":"主句 The experts were deeply moved by our continuous care；»to whom we delivered daily necessities« 是定语从句修饰 experts；介词 to 提前，指人用 whom；deliver sth to sb 决定介词用 to。","note":"介词 + 关系代词：指人用 whom，指物用 which，两者都不能换成 that 或 who。"},{"q":80,"ans":"whose","cue":"（定语从句）","sent":"We came to a peaceful small town {{80}} streets are lined with ancient trees and colourful flower baskets that attract lots of visitors every spring.","ana":"主句 We came to a peaceful small town；»whose streets are lined with ...« 是定语从句修饰 town，whose 作 streets 的定语，表所属（小镇的街道）；句末 »that attract lots of visitors every spring« 是另一个定语从句，修饰 trees and baskets。","note":"whose + 名词 = 「其……的」，先行词是人或物都可以。"},{"q":81,"ans":"as","cue":"（定语从句·插入）","sent":"The new rule, {{81}} many teachers have pointed out, needs further adjustment to fit the real situation in different classes.","ana":"主干 The new rule needs further adjustment；两个逗号之间是插入的非限制性定语从句，as 指代整个主句内容（这项新规……），在从句中作 pointed out 的宾语，意为「正如许多老师指出的那样」。","note":"as 引导的非限制性定语从句可位于句首、句中、句末；which 不能放句首。"},{"q":82,"ans":"are","cue":"（be）","sent":"Hidden beneath the leaves {{82}} (be) small insects that hardly attract the notice of passers-by.","ana":"完全倒装：表语 Hidden beneath the leaves 提到句首，真正的主语是后面的 small insects（复数），故用 are；»that hardly attract the notice of passers-by« 是定语从句修饰 insects。","note":"倒装句先找真正主语；从句谓语 attract 用原形，可反证主语是复数。"},{"q":83,"ans":"that","cue":"（名词性从句）","sent":"I’ve been told that many traditional skills are fading away little by little and {{83}} young people have a duty to pass them down to future generations.","ana":"主句 I've been told；其后是 that 引导的宾语从句，从句内部 and 并列两个分句：many traditional skills are fading away little by little 与 ___ young people have a duty to pass them down；并列的第二个宾语从句必须补出 that，否则会被读成两个独立分句。","note":"两个宾语从句并列时，第二个 that 通常保留；若省略，读者容易断句错误。"},{"q":84,"ans":"on","cue":"（介词）","sent":"As the sun sank slowly below the horizon, the quiet lake took {{84}} a warm golden colour that impressed every visitor deeply.","ana":"As 引导时间状语从句；主句 the quiet lake took ___ a warm golden colour；take on 是固定短语动词，意为「呈现（某种外观、颜色）」；»that impressed every visitor deeply« 是定语从句修饰 colour。","note":"take on 呈现；take off 起飞/脱下；take up 占据/开始从事；take in 吸收/理解。"},{"q":85,"ans":"what","cue":"（名词性从句）","sent":"We should carefully consider {{85}} support and guidance they need if we hope them to settle into their new life smoothly.","ana":"主句 We should carefully consider ___；空格引导宾语从句，从句 they need 缺宾语，且空格后还有名词 support and guidance 作中心词 → what（= the support and guidance that they need）；if 引导条件状语从句。","note":"what + 名词 = 「（他们）所需要的那些……」；此处不能填 which，因为前面没有给出选择范围。"}],"vocab":[{"w":"legacy","i":"/ˈleɡəsi/","p":"n.","m":"遗产；遗留问题"},{"w":"horizon","i":"/həˈraɪzn/","p":"n.","m":"地平线；眼界"},{"w":"settle","i":"/ˈsetl/","p":"v.","m":"安顿；定居；解决"},{"w":"adjustment","i":"/əˈdʒʌstmənt/","p":"n.","m":"调整；调节"}]}]};
+</script>
+<script data-page-node-id="GUUQG8WEyBSDvy4spZeOb3" data-pnid-children="0nAgO0MvvePPpgKM8grIcJ">
+/* ==========================================================================
+   试卷精讲 · 交互引擎
+   纯静态、零依赖、可离线双击打开。所有内容来自 window.__PAPER__（由 build.py 注入）。
+   题型：reading / listening / seven_pick / cloze / gfill / writing
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var D = window.__PAPER__ || { sections: [] };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  /* 去掉行内标记，取纯文本（用于引用句） */
+  function plain(s) {
+    return String(s == null ? '' : s)
+      .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function (m, a, b) { return b || a; })
+      .replace(/»([\s\S]+?)«/g, '$1')
+      .replace(/\{\{[^}]*\}\}/g, '____')
+      .replace(/<[^>]+>/g, '');
+  }
+  /* 引用块：原文本身是引语（已带弯引号）就不再重复加引号 */
+  function quoteHTML(txt, pos) {
+    var q = plain(txt);
+    var pre = /^[“"]/.test(q) ? '' : '“';
+    var suf = /[”"]$/.test(q) ? '' : '”';
+    return '<div class="quote">' + pre + esc(q) + suf +
+      '<span class="from">依据位置：' + esc(pos) + '</span></div>';
+  }
+  /* 行内标记解析：»红强调« / [[词|显示形式]] / {{题号}} */
+  function P(t) {
+    var s = esc(t);
+    s = s.replace(/»([\s\S]+?)«/g, '<span class="em">$1</span>');
+    s = s.replace(/\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g, function (m, key, disp) {
+      var k = key.trim();
+      return '<span class="vw" data-v="' + esc(k.toLowerCase()) + '">' + esc(disp || k) + '</span>';
+    });
+    s = s.replace(/\{\{([0-9A-Za-z\-]+)\}\}/g, function (m, n) {
+      return '<span class="blank" data-q="' + esc(n) + '">' + n + '</span>';
+    });
+    return s;
+  }
+  function circ(n) {
+    var c = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮';
+    return c.charAt(n - 1) || ('第' + n + '段');
+  }
+  function fmt(sec) {
+    if (sec == null || isNaN(sec)) return '--:--';
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  /* ------------------------------------------------------------------ 状态 */
+  var state = { sec: null, pane: {}, pick: {}, reveal: false, fs: 17, fs2: 14, tree: 13.5, bq: null };
+  var VOC = {};        // 全局词表（小写 -> 词条）
+  var DEBUG = /[?&]debug/.test(location.search) || location.hash === '#debug';
+  var TEXT = {};       // secId -> { sid -> 纯文本 }
+  var LOC = {};        // secId -> { sid -> 位置说明 }
+  var BLANK = {};      // secId -> { 题号 -> 含该空号的句子 sid }
+
+  function mergeVocab() {
+    function add(v) {
+      var k = String(v.w || v.word || '').toLowerCase();
+      if (!k || VOC[k]) return;
+      VOC[k] = v;
+    }
+    (D.vocab || []).forEach(add);
+    (D.sections || []).forEach(function (s) { (s.vocab || []).forEach(add); });
+  }
+
+  function indexSection(sec) {
+    var T = {}, L = {}, B = {}, n = 0, head = '';
+
+    /* 记录「哪个空号在哪一句里」，用于点空号时把依据句标出来 */
+    function scanBlank(id, txt) {
+      var re = /\{\{([0-9A-Za-z-]+)\}\}/g, m;
+      while ((m = re.exec(String(txt || ''))) !== null) {
+        if (id) B[m[1]] = id;
+      }
+    }
+
+    ((sec.passage && sec.passage.blocks) || []).forEach(function (b) {
+      var t = b.t || 'p';
+      if (t === 'h') { head = plain(b.text); return; }
+      if (b.sents && b.sents.length) {
+        n++;
+        var lab = b.label || circ(n);
+        b.sents.forEach(function (s) {
+          if (s.id) { T[s.id] = plain(s.text); L[s.id] = lab + (head ? '「' + head + '」' : ''); }
+          scanBlank(s.id, s.text);
+        });
+        if (b.id) { T[b.id] = plain(b.sents.map(function (s) { return s.text; }).join(' ')); L[b.id] = lab; }
+      } else if (t === 'p') {
+        n++;
+        var lb = b.label || circ(n);
+        if (b.id) { T[b.id] = plain(b.text); L[b.id] = lb + (head ? '「' + head + '」' : ''); }
+        scanBlank(b.id, b.text);
+      }
+    });
+    BLANK[sec.id] = B;
+    (sec.audio_groups || []).forEach(function (g) {
+      (g.transcript || []).forEach(function (t) {
+        if (!t.id) return;
+        T[t.id] = (t.who ? t.who + ': ' : '') + plain(t.text);
+        L[t.id] = g.title || '听力材料';
+      });
+    });
+    (sec.questions || []).forEach(function (q) {
+      if (!q.sent) return;
+      T['q' + q.q] = plain(q.sent);
+      L['q' + q.q] = '第 ' + q.q + ' 空所在句';
+    });
+    TEXT[sec.id] = T;
+    LOC[sec.id] = L;
+  }
+
+  /* -------------------------------------------------------------- 左栏渲染 */
+  function blockHTML(sec, b) {
+    var t = b.t || 'p';
+    if (t === 'title') return '<h1 class="doc-title">' + P(b.text) + '</h1>';
+    if (t === 'sub') return '<div class="doc-sub">' + P(b.text) + '</div>';
+    if (t === 'h') return '<h2 class="h">' + P(b.text) + '</h2>';
+    if (t === 'hr') return '<hr class="rule">';
+    if (t === 'img') {
+      return '<figure class="fig"><img src="' + esc(b.src || '') + '" alt="">' +
+        (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : '') + '</figure>';
+    }
+    if (t === 'optbox') {
+      var items = (b.items || []).map(function (o) {
+        return '<div class="ob" data-k="' + esc(o.k) + '"><span class="k">' + esc(o.k) + '</span><span>' +
+          P(o.text || o.en || '') + '</span></div>';
+      }).join('');
+      return '<div class="optbox"><div class="obt">' + esc(b.title || 'Options') + '</div>' + items + '</div>';
+    }
+    if (t === 'quote') return '<blockquote class="pq">' + P(b.text) + '</blockquote>';
+
+    /* 题面列表：把该板块的题干与选项按原卷样式排在左栏（听力、完形常用） */
+    if (t === 'qlist') {
+      var rg = b.range || null;
+      var qs = (sec.questions || []).filter(function (q) {
+        return !rg || (Number(q.q) >= Number(rg[0]) && Number(q.q) <= Number(rg[1]));
+      });
+      var items = qs.map(function (q) {
+        var os = (q.opts || []).map(function (o) {
+          return '<span><b>' + esc(o.k) + '</b>. ' + P(o.en || '') + '</span>';
+        }).join('');
+        return '<div class="qli"><span class="qln">' + esc(q.q) + '</span><div class="qlb">' +
+          (q.stem ? '<div class="qls">' + P(q.stem) + '</div>' : '') +
+          (os ? '<div class="qlo">' + os + '</div>' : '') + '</div></div>';
+      }).join('');
+      return '<div class="qlist">' + items + '</div>';
+    }
+
+    var label = b.label ? '<span class="plabel">' + esc(b.label) + '</span>' : '';
+    var pid = b.id ? ' data-sid="' + esc(b.id) + '"' : '';
+    if (b.sents && b.sents.length) {
+      var spans = b.sents.map(function (s) {
+        return '<span class="s"' + (s.id ? ' data-sid="' + esc(s.id) + '"' : '') + '>' +
+          P(s.text || '') + ' </span>';
+      }).join('');
+      return '<p class="para"' + pid + '>' + label + spans + '</p>';
+    }
+    return '<p class="para"' + pid + '>' + label + P(b.text || '') + '</p>';
+  }
+
+  function renderPaper(sec) {
+    var out = '';
+    if (sec.banner) out += '<div class="banner">' + P(sec.banner) + '</div>';
+    ((sec.passage && sec.passage.blocks) || []).forEach(function (b) { out += blockHTML(sec, b); });
+    if (!out) out = '<div class="empty">这一板块还没有内容：在 JSON 里补 <code>passage.blocks</code> 即可。</div>';
+    $('#paper').innerHTML = out;
+  }
+
+  /* -------------------------------------------------------------- 右栏渲染 */
+  function panesFor(sec) {
+    var p;
+    switch (sec.type) {
+      case 'reading':    p = [['q', '题目精讲'], ['v', '高频词'], ['s', '段落结构']]; break;
+      case 'listening':  p = [['q', '逐题精讲'], ['t', '听力原文'], ['v', '高频词']]; break;
+      case 'cloze':      p = [['q', '逐题精讲'], ['v', '高频词'], ['s', '段落结构']]; break;
+      case 'seven_pick': p = [['s', '段落结构'], ['v', '高频词']]; break;
+      case 'gfill':      p = [['q', '句子结构'], ['v', '高频词']]; break;
+      case 'writing':    p = [['q', '写作指导'], ['v', '高频词']]; break;
+      default:           p = [['q', '讲解']];
+    }
+    /* 没有对应数据就不出这个标签页，避免点进去是空白 */
+    return p.filter(function (x) {
+      if (x[0] === 's') return !!sec.tree;
+      if (x[0] === 'v') return (sec.vocab || []).length > 0;
+      if (x[0] === 't') return (sec.audio_groups || []).length > 0;
+      return true;
+    });
+  }
+
+  function answersHTML(sec) {
+    if (!sec.answers) return '';
+    var a = Array.isArray(sec.answers)
+      ? sec.answers.map(function (x) { return esc(x); }).join('<br>')
+      : esc(sec.answers);
+    return '<div class="answers"><span class="alab">答案速查</span>' +
+      '<b>' + a + '</b>' +
+      '<span class="ans-hint">已隐藏 · 点右上「显示答案」核对</span></div>';
+  }
+
+  function renderSide(sec) {
+    var panes = panesFor(sec);
+    var cur = state.pane[sec.id];
+    if (!cur || !panes.some(function (p) { return p[0] === cur; })) cur = panes[0][0];
+    state.pane[sec.id] = cur;
+
+    var h = answersHTML(sec);
+    if (panes.length > 1) {
+      h += '<div class="subtabs">' + panes.map(function (p) {
+        return '<button data-pane="' + p[0] + '" class="' + (p[0] === cur ? 'on' : '') + '">' + esc(p[1]) + '</button>';
+      }).join('') + '</div>';
+    }
+    panes.forEach(function (p) {
+      h += '<div class="pane" data-p="' + p[0] + '"' + (p[0] === cur ? '' : ' hidden') + '>' +
+        paneHTML(sec, p[0]) + '</div>';
+    });
+    $('#side').innerHTML = h;
+  }
+
+  function paneHTML(sec, key) {
+    if (key === 'q') {
+      if (sec.type === 'gfill') return gfillHTML(sec);
+      if (sec.type === 'writing') return writingHTML(sec);
+      return questionsHTML(sec);
+    }
+    if (key === 'v') return vocabHTML(sec);
+    if (key === 's') return treeHTML(sec);
+    if (key === 't') return transcriptsHTML(sec);
+    return '';
+  }
+
+  function findQ(sec, qn) {
+    return (sec.questions || []).filter(function (q) { return String(q.q) === String(qn); })[0];
+  }
+
+  function optHTML(sec, q, o) {
+    var isCloze = sec.type === 'cloze';
+    var cn = (!isCloze && o.cn) ? '<span class="cn">' + P(o.cn) + '</span>' : '';
+    return '<button class="opt" data-q="' + esc(q.q) + '" data-o="' + esc(o.k) + '">' +
+      '<span class="k">' + esc(o.k) + '</span>' +
+      '<span class="ot"><span class="en">' + P(o.en || '') + '</span>' + cn +
+      '<span class="mean"></span></span></button>';
+  }
+
+  function audioBarHTML(sec, q) {
+    var groups = sec.audio_groups || [];
+    var g = groups.filter(function (x) { return x.id === q.group; })[0] || groups[0] || {};
+    var src = q.audio || g.src || '';
+    var st = (q.start != null) ? q.start : (g.start || 0);
+    var en = (q.end != null) ? q.end : (g.end != null ? g.end : '');
+    var name = g.title || '材料';
+    return '<div class="abar" data-src="' + esc(src) + '" data-start="' + st + '" data-end="' + esc(en) + '">' +
+      '<button class="play" data-act="play" title="播放本段">▶</button>' +
+      '<span class="abar-t">' + esc(name) + '</span>' +
+      '<span class="seg"><i></i></span>' +
+      '<span class="abar-time">' + fmt(st) + (en !== '' ? ' / ' + fmt(+en) : '') + '</span></div>';
+  }
+
+  function transcriptHTML(sec, q) {
+    var g = (sec.audio_groups || []).filter(function (x) { return x.id === q.group; })[0];
+    if (!g || !(g.transcript || []).length) return '';
+    var lines = g.transcript.map(function (t) {
+      return '<div class="tl"' + (t.id ? ' data-sid="' + esc(t.id) + '"' : '') + '>' +
+        (t.who ? '<span class="who">' + esc(t.who) + '</span>' : '') + P(t.text) + '</div>';
+    }).join('');
+    return '<details class="trans"><summary>听力原文（点开对照）</summary><div class="tbody">' + lines + '</div></details>';
+  }
+
+  function questionsHTML(sec) {
+    var qs = sec.questions || [];
+    if (!qs.length) return '<div class="empty">本板块没有题目数据。</div>';
+    return qs.map(function (q) {
+      var collapsible = (sec.type === 'cloze');
+      var opts = (q.opts || []).map(function (o) { return optHTML(sec, q, o); }).join('');
+      var stem = q.stem || (collapsible ? '第 ' + q.q + ' 空' : '');
+      var head = '<div class="qhead" data-q="' + esc(q.q) + '">' +
+        '<span class="qno">' + esc(q.q) + '</span>' +
+        '<div class="qht">' + (stem ? '<span class="stem">' + P(stem) + '</span>' : '') +
+        (q.stem_cn ? '<span class="stem-cn">' + P(q.stem_cn) + '</span>' : '') +
+        (q.cue ? '<span class="cue">' + esc(q.cue) + '</span>' : '') + '</div>' +
+        (collapsible ? '<button class="mini" data-act="ana">解析</button>' : '') + '</div>';
+      return '<div class="q' + (collapsible ? ' collapsible' : '') + '" data-q="' + esc(q.q) + '">' +
+        head +
+        (sec.type === 'listening' ? audioBarHTML(sec, q) : '') +
+        (opts ? '<div class="opts">' + opts + '</div>' : '') +
+        (sec.type === 'listening' ? transcriptHTML(sec, q) : '') +
+        '<div class="fb"></div></div>';
+    }).join('');
+  }
+
+  function gfillHTML(sec) {
+    return (sec.questions || []).map(function (q) {
+      return '<div class="q gq" data-q="' + esc(q.q) + '">' +
+        '<div class="qhead" data-q="' + esc(q.q) + '">' +
+        '<span class="qno">' + esc(q.q) + '</span>' +
+        '<div class="qht">' +
+        (q.cue ? '<span class="cue">' + esc(q.cue) + '</span>' : '') +
+        '<div class="gsent" data-sid="q' + esc(q.q) + '">' + P(q.sent || '') + '</div></div>' +
+        '<b class="abadge">' + esc(q.ans || '') + '</b></div>' +
+        '<div class="fb">' +
+        (q.ana ? '<div class="ana"><div class="pat">〔句子结构〕</div><div>' + P(q.ana) + '</div></div>' : '') +
+        (q.note ? '<div class="note">' + P(q.note) + '</div>' : '') +
+        '</div></div>';
+    }).join('') || '<div class="empty">本板块没有填空题数据。</div>';
+  }
+
+  function writingHTML(sec) {
+    var h = '';
+    if ((sec.guide || []).length) {
+      h += '<div class="q"><div class="qhead"><span class="qno">✎</span><div class="qht">' +
+        '<span class="stem">写作要点</span></div></div><div class="fb" style="border:0;padding-top:0">' +
+        '<div class="note"><ol style="margin:0;padding-left:20px">' +
+        sec.guide.map(function (g) { return '<li style="margin:4px 0">' + P(g) + '</li>'; }).join('') +
+        '</ol></div></div></div>';
+    }
+    if (sec.model && (sec.model.blocks || []).length) {
+      h += '<div class="q"><div class="qhead"><span class="qno">★</span><div class="qht">' +
+        '<span class="stem">参考范文</span></div></div>' +
+        sec.model.blocks.map(function (b) {
+          return '<p class="para" style="font-size:calc(var(--fs2) * 1.02);text-indent:0;margin-bottom:10px">' +
+            P(b.text || '') + '</p>';
+        }).join('') + '</div>';
+    }
+    return h || '<div class="empty">本板块没有写作数据。</div>';
+  }
+
+  function vocabHTML(sec) {
+    var vs = sec.vocab || [];
+    if (!vs.length) return '<div class="empty">本板块没有词表：在 JSON 里加 <code>vocab</code> 数组，正文会自动荧光高亮。</div>';
+    var rows = vs.map(function (v, i) {
+      return '<div class="vrow"><span class="n">' + (i + 1) + '</span>' +
+        '<span class="w">' + esc(v.w || v.word || '') + '</span>' +
+        '<span class="i">' + esc(v.i || v.ipa || '') + '</span>' +
+        '<span class="p">' + esc(v.p || '') + '</span>' +
+        '<span class="m">' + esc(v.m || v.mean || '') + '</span></div>';
+    }).join('');
+    return '<div class="vlist">' +
+      '<div class="vrow vhead"><span>#</span><span>English</span><span>音标</span><span>词性</span><span>中文</span></div>' +
+      rows + '</div>' +
+      '<p class="vextra">左栏正文中这些词已荧光高亮，点击即可就地查看释义。</p>';
+  }
+
+  function nodeHTML(node, depth) {
+    if (!node) return '';
+    var q = node.q || [];
+    var chips = q.map(function (n) { return '<span class="qchip" data-goto-q="' + esc(n) + '">' + esc(n) + '</span>'; }).join('');
+    var label = '<span class="node' + (depth === 0 ? '' : ' p') + '">' + P(node.label || '') + '</span>';
+    var tag = node.tag ? '<em>' + esc(node.tag) + '</em>' : '';
+    var clue = node.clue ? '<span class="clue">' + P(node.clue) + '</span>' : '';
+    var kids = (node.children || []).map(function (c) { return nodeHTML(c, depth + 1); }).join('');
+    return '<li' + (q.length ? ' data-q="' + esc(q[0]) + '"' : '') + '>' + label + tag + chips + clue +
+      (kids ? '<ul>' + kids + '</ul>' : '') + '</li>';
+  }
+
+  function treeHTML(sec) {
+    if (!sec.tree) {
+      return '<div class="empty">本板块没有结构树：在 JSON 里加 <code>tree</code> 字段（label / tag / clue / q / children）。</div>';
+    }
+    var body = '<div class="treebar"><span>缩放</span>' +
+      '<button data-act="tree-" title="缩小">A−</button>' +
+      '<button data-act="tree0" title="复位">100%</button>' +
+      '<button data-act="tree+" title="放大">A+</button></div>' +
+      '<div class="tree" id="treeBox"><ul>' + nodeHTML(sec.tree, 0) + '</ul>' +
+      (sec.tree.note ? '<p class="vextra">' + P(sec.tree.note) + '</p>' : '') + '</div>';
+    if (sec.type === 'seven_pick') {
+      body += '<p class="vextra">七选五不出题：空号已标在结构树上，点击左栏空号会定位到对应节点并高亮逻辑线索。</p>';
+    }
+    return body;
+  }
+
+  function transcriptsHTML(sec) {
+    var gs = sec.audio_groups || [];
+    if (!gs.length) return '<div class="empty">没有听力材料。</div>';
+    return gs.map(function (g) {
+      var lines = (g.transcript || []).map(function (t) {
+        return '<div class="tl"' + (t.id ? ' data-sid="' + esc(t.id) + '"' : '') + '>' +
+          (t.who ? '<span class="who">' + esc(t.who) + '</span>' : '') + P(t.text) + '</div>';
+      }).join('');
+      var qs = (sec.questions || []).filter(function (q) { return q.group === g.id; })
+        .map(function (q) { return q.q; }).join(' / ');
+      return '<div class="q"><div class="qhead"><span class="qno">♪</span><div class="qht">' +
+        '<span class="stem">' + esc(g.title || '材料') + '</span>' +
+        '<span class="stem-cn">对应第 ' + esc(qs || '—') + ' 题' +
+        (g.cn ? '　' + esc(g.cn) : '') + '</span></div></div>' +
+        '<div class="fb" style="border:0;padding-top:0">' + lines + '</div></div>';
+    }).join('');
+  }
+
+  /* ---------------------------------------------------------------- 交互 */
+  function markDone(sec) {
+    var b = $('#tabs button[data-sec="' + sec.id + '"]');
+    if (b) b.classList.add('done');
+  }
+
+  function hlEvid(sec, ids, scroll) {
+    var paper = $('#paper');
+    $$('[data-sid]', paper).forEach(function (el) { el.classList.remove('evid'); });
+    if (!ids || !ids.length) return;
+    var first = null;
+    ids.forEach(function (id) {
+      $$('[data-sid="' + String(id).replace(/"/g, '\\"') + '"]', paper).forEach(function (el) {
+        el.classList.add('evid');
+        if (!first) first = el;
+      });
+    });
+    if (first && scroll !== false) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function fbHTML(sec, q, o) {
+    var h = '';
+    var ok = String(o.k) === String(q.ans);
+    if (state.reveal) {
+      h += '<div class="fbline"><span class="tag ' + (ok ? 'ok' : 'no') + '">' + (ok ? '正确' : '错误') + '</span>' +
+        (ok ? '答案 <b class="red">' + esc(o.k) + '</b>' : '你选了 ' + esc(o.k) + '，正确答案 <b class="red">' + esc(q.ans) + '</b>') +
+        '</div>';
+    } else {
+      h += '<div class="fbline"><span class="tag sel">已选 ' + esc(o.k) + '</span>' +
+        '<span class="muted">' + ((o.ev || []).length
+          ? '依据已在左栏标出，核对前可先让学生自己找'
+          : '文中找不到支持这一项的句子，先让学生自己排除') + '</span></div>';
+    }
+    var evs = o.ev || [];
+    if (!evs.length) {
+      h += '<div class="noev">✦ 该选项在文中没有对应依据 —— 无中生有／张冠李戴，可优先排除。</div>';
+    } else {
+      evs.forEach(function (id) {
+        var txt = (TEXT[sec.id] || {})[id];
+        if (txt) {
+          var pos = (LOC[sec.id] || {})[id] || '';
+          h += quoteHTML(txt, pos + (DEBUG ? '　[' + id + ']' : ''));
+        }
+        var sy = (sec.syntax || {})[id];
+        if (sy) {
+          h += '<div class="ana"><div class="pat">〔' + esc(sy.pat || '长难句分析') + '〕</div>' +
+            '<div>' + P(sy.txt || '') + '</div>' +
+            (sy.tip ? '<div class="tip">' + P(sy.tip) + '</div>' : '') + '</div>';
+        }
+      });
+    }
+    if (o.note) h += '<div class="note">' + P(o.note) + '</div>';
+    return h;
+  }
+
+  function onOpt(sec, qn, key, el) {
+    var q = findQ(sec, qn);
+    if (!q) return;
+    var o = (q.opts || []).filter(function (x) { return String(x.k) === String(key); })[0];
+    if (!o) return;
+
+    state.pick[sec.id] = state.pick[sec.id] || {};
+    state.pick[sec.id][qn] = key;
+    markDone(sec);
+    hideEvp();
+
+    var card = $('.q[data-q="' + qn + '"]', $('#side'));
+    var isCloze = sec.type === 'cloze';
+
+    $$('.opt[data-q="' + qn + '"]', card || document).forEach(function (x) { x.classList.remove('sel'); });
+    el.classList.add('sel');
+
+    if (isCloze) {
+      var m = $('.mean', el);
+      if (m) {
+        m.textContent = (o.pos ? o.pos + ' ' : '') + (o.cn || '');
+        m.classList.add('on');
+      }
+      hlEvid(sec, o.ev || []);
+      if (card) {
+        var fb = $('.fb', card);
+        if (fb) fb.innerHTML = clozeFb(sec, q, o);
+      }
+      return;
+    }
+
+    hlEvid(sec, o.ev || []);
+    if (card) {
+      var box = $('.fb', card);
+      if (box) box.innerHTML = fbHTML(sec, q, o);
+      card.classList.add('open');
+    }
+  }
+
+  function clozeFb(sec, q, o) {
+    var h = '<div class="fbline"><span class="tag sel">第 ' + esc(q.q) + ' 空</span>' +
+      '<b class="abadge">' + esc(q.ans || '') + '</b>' +
+      '<span class="muted">' + esc((o.pos ? o.pos + ' ' : '') + (o.cn || '')) + '</span></div>';
+    if (q.clue) h += '<div class="ana"><div class="pat">〔复现／搭配线索〕</div><div>' + P(q.clue) + '</div></div>';
+    var evs = o.ev || [];
+    evs.forEach(function (id) {
+      var txt = (TEXT[sec.id] || {})[id];
+      if (txt) {
+        var pos = (LOC[sec.id] || {})[id] || '';
+        h += quoteHTML(txt, pos + (DEBUG ? '　[' + id + ']' : ''));
+      }
+    });
+    if (o.note) h += '<div class="note">' + P(o.note) + '</div>';
+    return h;
+  }
+
+  function gotoQ(qn) {
+    var card = $('.q[data-q="' + qn + '"]', $('#side'));
+    if (!card) return false;
+    var side = $('#side');
+    var top = card.getBoundingClientRect().top - side.getBoundingClientRect().top + side.scrollTop;
+    /* 顶部的依据卡是 sticky 的，滚动时要把它的高度让出来，否则卡片开头会被压住 */
+    var off = 24 + ((evp && !evp.hidden) ? evp.offsetHeight + 12 : 0);
+    var want = Math.max(0, Math.round(top - off));
+    /* .side 上有 scroll-behavior:smooth，直接赋值会被「动画化」，
+       某些环境（无头截图 / 关闭动画）停在原处，所以临时关掉再落位。 */
+    var prev = side.style.scrollBehavior;
+    side.style.scrollBehavior = 'auto';
+    side.scrollTop = want;
+    side.style.scrollBehavior = prev;
+    card.classList.add('flash');
+    setTimeout(function () { card.classList.remove('flash'); }, 1500);
+    return true;
+  }
+
+  /* ------------------------------------------------- 依据卡（右栏顶部常驻） */
+  var evp = null;
+  function ensureEvp() {
+    var side = $('#side');
+    if (!side) return null;
+    if (!evp) {
+      evp = document.createElement('div');
+      evp.className = 'evcard';
+      evp.id = 'evCard';
+    }
+    /* 插在「答案速查 / 标签页」之下、题目卡片之上：既不挡答案条，也随滚动常驻 */
+    var anchor = $('.subtabs', side);
+    if (anchor) side.insertBefore(evp, anchor);
+    else side.insertBefore(evp, side.firstChild);
+    return evp;
+  }
+  function hideEvp() {
+    if (evp) { evp.hidden = true; evp.innerHTML = ''; }
+  }
+
+  /* 这一空/这题可以标在原卷上的依据句 id */
+  function evidenceFor(sec, q, extra) {
+    var ids = [];
+    var push = function (x) {
+      var k = String(x);
+      if (ids.indexOf(k) < 0 && (TEXT[sec.id] || {})[k]) ids.push(k);
+    };
+    (extra || []).forEach(push);
+    if (q) {
+      (q.ev || []).forEach(push);
+      /* 空号所在句只对「有上下文的题型」算依据；语法填空是考语法，标本句没意义 */
+      var contextual = (sec.type === 'seven_pick' || sec.type === 'cloze');
+      var own = (BLANK[sec.id] || {})[q.q];
+      if (own && contextual) push(own);
+      /* 完形：顺带把正确选项的依据句也带上（点空号时先看清该看哪一句） */
+      if (sec.type === 'cloze') {
+        var ansOpt = (q.opts || []).filter(function (o) { return String(o.k) === String(q.ans); })[0];
+        if (ansOpt) (ansOpt.ev || []).forEach(push);
+      }
+    }
+    return ids;
+  }
+
+  function showEv(sec, q, ids) {
+    if (!q || !ids.length) { hideEvp(); return; }
+    var h = '<div class="evph"><span class="evpq">第 ' + esc(q.q) + ' 空</span>' +
+      '<b class="abadge">' + esc(q.ans || '') + '</b>' +
+      '<span class="evpt">依据已在原卷标红</span>' +
+      '<button class="evpx" data-act="evp-close" title="关闭">×</button></div>';
+    if (q.clue) h += '<div class="evpc">' + P(q.clue) + '</div>';
+    ids.forEach(function (id) {
+      h += quoteHTML((TEXT[sec.id] || {})[id] || '', (LOC[sec.id] || {})[id] || '');
+    });
+    var box = ensureEvp();
+    if (!box) return;
+    box.innerHTML = h;
+    box.hidden = false;
+  }
+
+  function onBlank(sec, qn) {
+    var q = findQ(sec, qn);
+    state.bq = qn;
+    $$('#paper .blank.on').forEach(function (x) { x.classList.remove('on'); });
+    $$('#paper .blank[data-q="' + String(qn).replace(/"/g, '\\"') + '"]').forEach(function (x) {
+      x.classList.add('on');
+    });
+
+    var ids = evidenceFor(sec, q);
+    if (ids.length) {
+      hlEvid(sec, ids, false);
+      showEv(sec, q, ids);
+    } else {
+      hideEvp();
+    }
+    markAnsOpt(sec);
+
+    var li = $('#treeBox li[data-q="' + qn + '"]');
+    if (li) {
+      li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $$('#treeBox li.hot').forEach(function (x) { x.classList.remove('hot'); });
+      li.classList.add('hot');
+    }
+    /* 右栏有对应卡片就一起跳过去（等依据卡插进去、布局稳定后再滚） */
+    if (q && $('.q[data-q="' + qn + '"]', $('#side'))) {
+      setTimeout(function () { gotoQ(qn); }, 80);
+      return;
+    }
+    if (q && !li && !ids.length) toast('这一空在右栏没有对应讲解');
+  }
+
+  /* ------------------------------------------------------------- 音频播放 */
+  var AU = null, curRange = null, curBar = null;
+
+  function ensureAudio() {
+    if (AU) return AU;
+    AU = new Audio();
+    AU.preload = 'metadata';
+    AU.addEventListener('timeupdate', onTime);
+    AU.addEventListener('ended', function () { resetPlay(); });
+    AU.addEventListener('error', function () { toast('音频加载失败：请确认 assets 里的文件名与 JSON 一致'); });
+    return AU;
+  }
+  function resetPlay() {
+    curRange = null;
+    if (curBar) {
+      var b = $('.play', curBar);
+      if (b) b.textContent = '▶';
+      var i = $('.seg i', curBar);
+      if (i) i.style.width = '0';
+      curBar = null;
+    }
+    $$('.abar .play').forEach(function (b) { b.textContent = '▶'; });
+  }
+  function onTime() {
+    if (!curRange || !curBar) return;
+    var t = AU.currentTime;
+    var end = (curRange.en == null) ? AU.duration : curRange.en;
+    if (curRange.en != null && t >= curRange.en - 0.02) {
+      AU.pause();
+      try { AU.currentTime = curRange.st; } catch (e) {}
+      resetPlay();
+      return;
+    }
+    var p = (t - curRange.st) / Math.max(0.1, (end - curRange.st));
+    var i = $('.seg i', curBar);
+    if (i) i.style.width = Math.max(0, Math.min(1, p)) * 100 + '%';
+    var tm = $('.abar-time', curBar);
+    if (tm) tm.textContent = fmt(t) + (curRange.en != null ? ' / ' + fmt(end) : '');
+  }
+  function onPlay(btn) {
+    var bar = btn.closest('.abar');
+    if (!bar) return;
+    var src = bar.dataset.src;
+    if (!src) { toast('这一题还没绑定音频：在 JSON 里给 group 填 src'); return; }
+    var st = parseFloat(bar.dataset.start) || 0;
+    var en = (bar.dataset.end === '' || bar.dataset.end == null) ? null : parseFloat(bar.dataset.end);
+
+    ensureAudio();
+    if (curBar === bar && !AU.paused) { AU.pause(); btn.textContent = '▶'; return; }
+
+    if (AU.dataset.src !== src) {
+      AU.dataset.src = src;
+      AU.src = src;
+    }
+    curRange = { st: st, en: en };
+    curBar = bar;
+    $$('.abar .play').forEach(function (b) { if (b !== btn) b.textContent = '▶'; });
+    btn.textContent = '❚❚';
+
+    var seek = function () { try { AU.currentTime = st; } catch (e) {} };
+    if (AU.readyState >= 1) seek();
+    else AU.addEventListener('loadedmetadata', seek, { once: true });
+
+    var pr = AU.play();
+    if (pr && pr.catch) pr.catch(function () { toast('浏览器拦下了播放，再点一次即可'); btn.textContent = '▶'; });
+  }
+
+  /* --------------------------------------------------------------- 提示条 */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  }
+
+  /* --------------------------------------------------------------- 词义浮层 */
+  var pop = document.createElement('div');
+  pop.className = 'pop';
+  document.body.appendChild(pop);
+
+  function showPop(el) {
+    var k = String(el.dataset.v || '').toLowerCase();
+    var v = VOC[k];
+    if (!v) { pop.style.display = 'none'; return; }
+    pop.innerHTML = '<b>' + esc(v.w || v.word || k) + '</b>' +
+      ((v.i || v.ipa) ? '<i>' + esc(v.i || v.ipa) + '</i>' : '') +
+      (v.p ? '<em>' + esc(v.p) + '</em>' : '') +
+      '<span class="pm">' + esc(v.m || v.mean || '') + '</span>';
+    pop.style.display = 'block';
+    var r = el.getBoundingClientRect();
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var left = Math.min(Math.max(8, r.left), window.innerWidth - w - 10);
+    var top = r.bottom + 8;
+    if (top + h > window.innerHeight - 8) top = r.top - h - 8;
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+
+  /* --------------------------------------------------------------- 事件绑定 */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+
+    var vw = t.closest ? t.closest('.vw') : null;
+    if (vw) { showPop(vw); e.stopPropagation(); return; }
+    pop.style.display = 'none';
+
+    var opt = t.closest ? t.closest('.opt') : null;
+    if (opt && state.sec) { onOpt(state.sec, opt.dataset.q, opt.dataset.o, opt); return; }
+
+    var bl = t.closest ? t.closest('.blank') : null;
+    if (bl && state.sec) { onBlank(state.sec, bl.dataset.q); return; }
+
+    var act = t.closest ? t.closest('[data-act]') : null;
+    if (act) {
+      var a = act.dataset.act;
+      if (a === 'ana') {
+        var card = act.closest('.q');
+        if (card) card.classList.toggle('open');
+        return;
+      }
+      if (a === 'play') { onPlay(act); return; }
+      if (a === 'tree+') { setTree(state.tree + 1); return; }
+      if (a === 'tree-') { setTree(state.tree - 1); return; }
+      if (a === 'tree0') { setTree(13.5); return; }
+      if (a === 'evp-close') { hideEvp(); return; }
+    }
+
+    var gq = t.closest ? t.closest('[data-goto-q]') : null;
+    if (gq) { onBlank(state.sec, gq.dataset.gotoQ); return; }
+  });
+
+  document.addEventListener('click', function (e) {
+    var p = e.target.closest ? e.target.closest('.subtabs button') : null;
+    if (p && state.sec) {
+      var sec = state.sec;
+      state.pane[sec.id] = p.dataset.pane;
+      $$('.subtabs button').forEach(function (b) { b.classList.toggle('on', b === p); });
+      $$('.pane').forEach(function (d) { d.hidden = (d.dataset.p !== p.dataset.pane); });
+      $('#side').scrollTop = 0;
+      return;
+    }
+  });
+
+  /* --------------------------------------------------------------- 字号/开关 */
+  function setFs(v) {
+    state.fs = Math.max(13, Math.min(32, v));
+    document.documentElement.style.setProperty('--fs', state.fs + 'px');
+    $('#fsVal').textContent = state.fs;
+  }
+  function setFs2(v) {
+    state.fs2 = Math.max(11, Math.min(26, v));
+    document.documentElement.style.setProperty('--fs2', state.fs2 + 'px');
+    $('#fs2Val').textContent = state.fs2;
+  }
+  function setTree(v) {
+    state.tree = Math.max(10, Math.min(30, v));
+    document.documentElement.style.setProperty('--tree', state.tree + 'px');
+    var box = $('#treeBox');
+    if (box) box.style.fontSize = state.tree + 'px';
+  }
+
+  /* 七选五选项框：只给「当前这个空」的答案项标红 */
+  function markAnsOpt(sec) {
+    $$('#paper .ob').forEach(function (o) { o.classList.remove('right'); });
+    if (!state.reveal || !sec || sec.type !== 'seven_pick') return;
+    var q = findQ(sec, state.bq);
+    if (!q || !q.ans) return;
+    var ob = $('#paper .ob[data-k="' + String(q.ans).replace(/"/g, '\\"') + '"]');
+    if (ob) ob.classList.add('right');
+  }
+
+  function applyReveal() {    document.body.classList.toggle('reveal', state.reveal);
+    var sec = state.sec;
+    if (!sec) return;
+    $$('.q', $('#side')).forEach(function (card) {
+      var q = findQ(sec, card.dataset.q);
+      if (!q) return;
+      $$('.opt', card).forEach(function (o) {
+        o.classList.toggle('right', state.reveal && String(o.dataset.o) === String(q.ans));
+      });
+    });
+    /* 七选五：只标「刚点的那个空」对应的答案项，不要把 A–G 一起标红 */
+    markAnsOpt(sec);
+
+    var picks = state.pick[sec.id] || {};
+    Object.keys(picks).forEach(function (qn) {
+      var q = findQ(sec, qn);
+      if (!q) return;
+      var o = (q.opts || []).filter(function (x) { return String(x.k) === String(picks[qn]); })[0];
+      if (!o) return;
+      var card = $('.q[data-q="' + qn + '"]', $('#side'));
+      if (card && sec.type !== 'cloze') {
+        var fb = $('.fb', card);
+        if (fb && fb.innerHTML) fb.innerHTML = fbHTML(sec, q, o);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------ 路由 */
+  function route() {
+    var id = (location.hash || '').replace('#', '');
+    var sec = (D.sections || []).filter(function (s) { return s.id === id; })[0] || (D.sections || [])[0];
+    if (!sec) return;
+    state.sec = sec;
+    hideEvp();
+    $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.sec === sec.id); });
+    indexSection(sec);
+    renderPaper(sec);
+    renderSide(sec);
+    applyReveal();
+    $('#paper').scrollTop = 0;
+    $('#side').scrollTop = 0;
+    document.title = ((D.meta && D.meta.title) || '试卷精讲') + ' · ' + (sec.tab || '');
+  }
+
+  /* ------------------------------------------------------------------ 启动 */
+  function boot() {
+    mergeVocab();
+    var meta = D.meta || {};
+    $('#brandTitle').textContent = meta.title || '试卷精讲';
+    $('#brandSub').textContent = meta.subtitle || '';
+
+    $('#tabs').innerHTML = (D.sections || []).map(function (s) {
+      return '<button data-sec="' + esc(s.id) + '">' + esc(s.tab || s.id) + '</button>';
+    }).join('');
+
+    $('#tabs').addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) location.hash = b.dataset.sec;
+    });
+
+    $('#fsUp').onclick = function () { setFs(state.fs + 1); };
+    $('#fsDn').onclick = function () { setFs(state.fs - 1); };
+    $('#fs2Up').onclick = function () { setFs2(state.fs2 + 1); };
+    $('#fs2Dn').onclick = function () { setFs2(state.fs2 - 1); };
+    $('#revealBtn').onclick = function () {
+      state.reveal = !state.reveal;
+      $('#revealBtn').classList.toggle('on', state.reveal);
+      $('#revealBtn').textContent = state.reveal ? '隐藏答案' : '显示答案';
+      applyReveal();
+    };
+    $('#focusBtn').onclick = function () {
+      document.body.classList.toggle('focus');
+      $('#focusBtn').classList.toggle('on', document.body.classList.contains('focus'));
+      $('#focusBtn').textContent = document.body.classList.contains('focus') ? '退出专注' : '专注原文';
+    };
+
+    document.addEventListener('keydown', function (e) {
+      if (e.target && /input|textarea/i.test(e.target.tagName)) return;
+      var list = D.sections || [];
+      var i = list.indexOf(state.sec);
+      if (e.key === 'ArrowRight' && i < list.length - 1) location.hash = list[i + 1].id;
+      if (e.key === 'ArrowLeft' && i > 0) location.hash = list[i - 1].id;
+      if (e.key === '=' || e.key === '+') setFs(state.fs + 1);
+      if (e.key === '-') setFs(state.fs - 1);
+    });
+
+    window.addEventListener('hashchange', route);
+    window.addEventListener('resize', function () { pop.style.display = 'none'; });
+
+    route();
+    setFs(state.fs);
+    setFs2(state.fs2);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>

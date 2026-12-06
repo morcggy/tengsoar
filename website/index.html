@@ -60,21 +60,54 @@
 
     /* 搜索框 */
     .search-wrap {
-      position: relative; width: 100%; margin-bottom: 24px;
+      position: relative; 
+      width: 100%; 
+      margin-bottom: 24px;
       animation: pclEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
     }
+
     .search-wrap input {
-      width: 100%; padding: 16px 24px 16px 52px; font-size: 16px;
-      border: 2px solid transparent; border-radius: var(--pcl-radius);
-      background: var(--pcl-card); backdrop-filter: blur(10px);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); outline: none;
+      width: 100%; 
+      padding: 16px 24px 16px 52px; 
+      font-size: 16px;
+      border: 2px solid transparent; 
+      border-radius: var(--pcl-radius);
+      background: var(--pcl-card); 
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); 
+      outline: none;
       transition: all 0.3s ease;
       -webkit-appearance: none; 
+      /* 💡 相对定位，确保它有自己的层级 */
+      position: relative;
+      z-index: 1; 
     }
-    .search-wrap input:focus { border-color: var(--pcl-blue); background: #fff; transform: translateY(-2px); }
+    
+    .search-wrap input:focus { 
+      border-color: var(--pcl-blue); 
+      background: #fff; 
+      transform: translateY(-2px); 
+    }
+
     .search-wrap::before {
-      content: "🔍"; position: absolute; left: 18px; top: 50%;
-      transform: translateY(-50%); font-size: 18px; opacity: 0.4;
+      content: "🔎"; 
+      position: absolute; 
+      left: 18px; 
+      top: 50%; 
+      transform: translateY(-50%); 
+      font-size: 18px; 
+      opacity: 0.5; /* 稍微加深一点点，更明显 */
+      
+      /* 💡 核心修复：把放大镜的层级提到 input 之上 */
+      z-index: 2; 
+      pointer-events: none; /* 穿透点击，不影响输入 */
+      
+      transition: all 0.3s ease;
+    }
+
+    /* 聚焦时放大镜跟着上移 */
+    .search-wrap:has(input:focus)::before {
+      transform: translateY(calc(-50% - 2px));
     }
 
     /* 分类栏 */
@@ -278,8 +311,43 @@
         allFiles = data
           .filter(file => 
             !file.name.startsWith('.') &&
-            (file.name.endsWith('.html') || file.name.endsWith('.pdf') || file.name.endsWith('.mp3') || file.name.endsWith('.docx') || file.name.endsWith('.pptx') || file.name.endsWith('.xlsx') || file.name.endsWith('.zip') || file.name.endsWith('.rar'))
+            (
+              // 1. 文档与讲义类
+              file.name.endsWith('.pdf') || 
+              file.name.endsWith('.docx') || file.name.endsWith('.doc') || 
+              file.name.endsWith('.pptx') || file.name.endsWith('.ppt') || 
+              file.name.endsWith('.xlsx') || file.name.endsWith('.xls') || 
+              file.name.endsWith('.txt') ||
+              file.name.endsWith('.enbx') || // 希沃白板课件
+              
+              // 2. 音视频类
+              file.name.endsWith('.mp3') || 
+              file.name.endsWith('.wav') || 
+              file.name.endsWith('.m4a') || 
+              file.name.endsWith('.mp4') || 
+              file.name.endsWith('.webm') || 
+              
+              // 3. 图片类
+              file.name.endsWith('.jpg') || file.name.endsWith('.jpeg') || 
+              file.name.endsWith('.png') || 
+              file.name.endsWith('.gif') || 
+              file.name.endsWith('.webp') || 
+              file.name.endsWith('.svg') || 
+              
+              // 4. 压缩包类
+              file.name.endsWith('.zip') || 
+              file.name.endsWith('.rar') || 
+              file.name.endsWith('.7z') || 
+              
+              // 5. 代码与网页类
+              file.name.endsWith('.html') || file.name.endsWith('.htm') || 
+              file.name.endsWith('.css') || 
+              file.name.endsWith('.js') || 
+              file.name.endsWith('.py') || 
+              file.name.endsWith('.json')
+            )
           )
+
           .map(file => {
             const originalName = file.name;
             const lowerName = originalName.toLowerCase();
