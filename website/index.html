@@ -245,17 +245,19 @@
     const BRANCH = "main"; 
     const CF_DOMAIN = "tengx.pages.dev"; 
     
-    // 超过这个大小(MB)的文件，不走 jsDelivr，直接走 gh-proxy 加速下载
-    const BIG_FILE_THRESHOLD_MB = 0; 
+    // 超过这个大小(MB)的文件，不走 Cloudflare 预览（因为传不上去），直接走 gh-proxy 下载
+    const BIG_FILE_THRESHOLD_MB = 20; 
 
     // 科目配置
     const SUBJECTS = [
-      { id: 'chinese', name: '语文', keywords: ['语', 'chinese', 'ch'], color: 'badge-red', notice: "📖 语文：故事开始，你的语文课还剩20%" },
-      { id: 'math', name: '数学', keywords: ['数', 'maths', 'ma'], color: 'badge-green', notice: "📐 数学：这是显然的" },
-      { id: 'english', name: '英语', keywords: ['英', 'english', 'en'], color: 'badge-blue', notice: "🌍 英语：我们有全死角的监控" },
-      { id: 'physics', name: '物理', keywords: ['物', 'physics', 'ph'], color: 'badge-purple', notice: "🔭 物理：臭水平，歇国拉倒了" },
-      { id: 'chemistry', name: '化学', keywords: ['化', 'chemistry', 'he'], color: 'badge-orange', notice: "🧪 化学：你同学说的就一定对吗" },
-      { id: 'biology', name: '生物', keywords: ['生', 'biology', 'bi'], color: 'badge-teal', notice: "🌿 生物：emm , 开发者目前还没想到" }
+      { id: 'chinese', name: '语文', keywords: ['语', 'chinese', 'yw'], color: 'badge-red', notice: "📖 语文：故事开始，你的语文课还剩20%" },
+      { id: 'math', name: '数学', keywords: ['数', 'maths', 'sx'], color: 'badge-green', notice: "📐 数学：这是显然的" },
+      // 英语只匹配中文“英”和英文明确词汇
+      { id: 'english', name: '英语', keywords: ['英', 'english', 'yy'], color: 'badge-blue', notice: "🌍 英语：我们有全死角的监控" },
+      { id: 'physics', name: '物理', keywords: ['物', 'physics', 'wl'], color: 'badge-purple', notice: "🔭 物理：臭水平，歇国拉倒了" },
+      // 加入了 he 作为化学的匹配词
+      { id: 'chemistry', name: '化学', keywords: ['化', 'chemistry', 'hx'], color: 'badge-orange', notice: "🧪 化学：你同学说的就一定对吗" },
+      { id: 'biology', name: '生物', keywords: ['生', 'biology', 'sw'], color: 'badge-teal', notice: "🌿 生物：emm , 开发者目前还没想到" }
     ];
 
     const DEFAULT_NOTICE = "📢 欢迎来到一班资源站！咕咕嘎嘎！";
@@ -269,7 +271,7 @@
     const searchInput = document.getElementById('search-input');
     const noticeContainer = document.getElementById('notice-container');
 
-    // 渲染提示框（通过销毁重建触发入场动画）
+    // 渲染提示框
     function renderNotice(text) {
       noticeContainer.innerHTML = ''; 
       const div = document.createElement('div');
@@ -300,7 +302,7 @@
             const sizeMB = (file.size / 1024 / 1024).toFixed(1);
             const isBigFile = file.size > BIG_FILE_THRESHOLD_MB * 1024 * 1024;
             
-            // 原始 GitHub 链接
+            // 原始 GitHub 链接（用于 gh-proxy 拼接）
             const rawGithubUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/blob/${BRANCH}/files/${file.name}`;
             
             return {
@@ -308,7 +310,6 @@
               rawName: file.name,
               sizeMB: sizeMB,
               isBigFile: isBigFile,
-              downloadUrl: `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}@${BRANCH}/files/${file.name}`,
               ghProxyUrl: `https://gh-proxy.com/${rawGithubUrl}`, // gh-proxy 加速链接
               subjectId: subject ? subject.id : 'other',
               subjectName: subject ? subject.name : '其他',
@@ -366,45 +367,33 @@
         let icon = "→";
         let href = "";
 
-        // ==========================================
-        // 💡 核心分流逻辑：根据大小决定走哪个通道
-        // ==========================================
-        if (file.isBigFile) {
-          // 🚨 大文件：强制走 gh-proxy 加速下载
+        if (file.rawName.endsWith('.html')) {
+          if (file.isBigFile) {
+            fileType = `点击下载 (${file.sizeMB}MB)`;
+            icon = "⬇";
+            href = file.ghProxyUrl;
+            a.setAttribute('download', file.rawName);
+          } else {
+            fileType = "点击阅读";
+            icon = "📖";
+            href = `https://${CF_DOMAIN}/files/${file.rawName}`;
+            a.target = '_blank'; 
+          }
+        } else {
           fileType = `点击下载 (${file.sizeMB}MB)`;
           icon = "⬇";
           href = file.ghProxyUrl;
           a.setAttribute('download', file.rawName);
-        } else {
-          // 🟢 小文件：走 jsDelivr / Cloudflare
-          if (file.rawName.endsWith('.html')) {
-            fileType = "点击阅读";
-            icon = "📖";
-            href = `https://${CF_DOMAIN}/files/${file.rawName}`;
-            a.target = '_blank';
-          } else if (file.rawName.endsWith('.pdf') || file.rawName.endsWith('.docx') || file.rawName.endsWith('.pptx')) {
-            fileType = `点击下载 (${file.sizeMB}MB)`;
-            icon = "⬇";
-            href = file.downloadUrl;
-            a.setAttribute('download', file.rawName);
-          } else if (file.rawName.endsWith('.mp3')) {
-            fileType = `点击欣赏 (${file.sizeMB}MB)`;
-            icon = "🎵";
-            href = file.downloadUrl;
-            a.setAttribute('download', file.rawName);
-          } else {
-            fileType = `点击下载 (${file.sizeMB}MB)`;
-            icon = "⬇";
-            href = file.downloadUrl;
-            a.setAttribute('download', file.rawName);
-          }
         }
 
         a.href = href;
         
         a.innerHTML = `
           <div class="card-text">
-            <h2>${file.name} <span class="badge ${file.colorClass}">${file.subjectName}</span></h2>
+            <div class="title-row">
+              <h2>${file.name}</h2>
+              <span class="badge ${file.colorClass}">${file.subjectName}</span>
+            </div>
             <p>${fileType}</p>
           </div>
           <span class="arrow">${icon}</span>
