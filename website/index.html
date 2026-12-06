@@ -78,7 +78,6 @@
       outline: none;
       transition: all 0.3s ease;
       -webkit-appearance: none; 
-      /* 💡 相对定位，确保它有自己的层级 */
       position: relative;
       z-index: 1; 
     }
@@ -96,16 +95,12 @@
       top: 50%; 
       transform: translateY(-50%); 
       font-size: 18px; 
-      opacity: 0.5; /* 稍微加深一点点，更明显 */
-      
-      /* 💡 核心修复：把放大镜的层级提到 input 之上 */
+      opacity: 0.5; 
       z-index: 2; 
-      pointer-events: none; /* 穿透点击，不影响输入 */
-      
+      pointer-events: none; 
       transition: all 0.3s ease;
     }
 
-    /* 聚焦时放大镜跟着上移 */
     .search-wrap:has(input:focus)::before {
       transform: translateY(calc(-50% - 2px));
     }
@@ -174,7 +169,6 @@
       display: inline-block;
       margin: 0;
       color: var(--card-title-color, var(--pcl-text));
-      /* 给文字左右加上一点内边距，看起来不那么拥挤 */
       padding-right: 16px; 
     }
 
@@ -189,6 +183,9 @@
     .badge-orange { background: #fff3e0; color: #e65100; border: 1px solid #ffe0b2; }
     .badge-red { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
     .badge-teal { background: #e0f2f1; color: #00695c; border: 1px solid #b2dfdb; }
+    
+    /* 💡 新增：其他类别的灰色标签 */
+    .badge-gray { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
 
     .card-text p { font-size: 13px; color: var(--pcl-text-dim); }
 
@@ -273,13 +270,15 @@
     const CF_DOMAIN = "tengx.pages.dev"; 
     const BIG_FILE_THRESHOLD_MB = 20; 
 
+    // 更新了 SUBJECTS，加入了其他分类和自定义的灰度标签
     const SUBJECTS = [
       { id: 'chinese', name: '语文', keywords: ['yw', '语文', 'chinese'], color: 'badge-red', titleColor: '#c62828', notice: "📖 语文：故事开始，你的语文课还剩20%" },
       { id: 'math', name: '数学', keywords: ['sx', '数学', 'math'], color: 'badge-green', titleColor: '#2e7d32', notice: "📐 数学：这是显然的" },
       { id: 'english', name: '英语', keywords: ['yy', '英语', 'english'], color: 'badge-blue', titleColor: '#1976d2', notice: "🌍 英语：我们有全死角的监控" },
       { id: 'physics', name: '物理', keywords: ['wl', '物理', 'physics'], color: 'badge-purple', titleColor: '#8e24aa', notice: "🔭 物理：臭水平，歇国拉倒了" },
       { id: 'chemistry', name: '化学', keywords: ['hx', '化学', 'chemistry'], color: 'badge-orange', titleColor: '#e65100', notice: "🧪 化学：你同学说的就一定对吗" },
-      { id: 'biology', name: '生物', keywords: ['sw', '生物', 'biology'], color: 'badge-teal', titleColor: '#00695c', notice: "🌿 生物：emm , 开发者目前还没想到" }
+      { id: 'biology', name: '生物', keywords: ['sw', '生物', 'biology'], color: 'badge-teal', titleColor: '#00695c', notice: "🌿 生物：emm , 开发者目前还没想到" },
+      { id: 'other', name: '其他', keywords: ['other'], color: 'badge-gray', titleColor: '#64748b', notice: "📦 其他：I don't know what the hell it is" }
     ];
 
     const DEFAULT_NOTICE = "📢 欢迎来到一班资源站！咕咕嘎嘎！";
@@ -312,42 +311,30 @@
           .filter(file => 
             !file.name.startsWith('.') &&
             (
-              // 1. 文档与讲义类
+              // 文档类
               file.name.endsWith('.pdf') || 
               file.name.endsWith('.docx') || file.name.endsWith('.doc') || 
               file.name.endsWith('.pptx') || file.name.endsWith('.ppt') || 
               file.name.endsWith('.xlsx') || file.name.endsWith('.xls') || 
               file.name.endsWith('.txt') ||
               file.name.endsWith('.enbx') || // 希沃白板课件
-              
-              // 2. 音视频类
-              file.name.endsWith('.mp3') || 
-              file.name.endsWith('.wav') || 
-              file.name.endsWith('.m4a') || 
-              file.name.endsWith('.mp4') || 
+              // 音视频
+              file.name.endsWith('.mp3') || file.name.endsWith('.wav') || 
+              file.name.endsWith('.m4a') || file.name.endsWith('.mp4') || 
               file.name.endsWith('.webm') || 
-              
-              // 3. 图片类
+              // 图片
               file.name.endsWith('.jpg') || file.name.endsWith('.jpeg') || 
-              file.name.endsWith('.png') || 
-              file.name.endsWith('.gif') || 
-              file.name.endsWith('.webp') || 
-              file.name.endsWith('.svg') || 
-              
-              // 4. 压缩包类
-              file.name.endsWith('.zip') || 
-              file.name.endsWith('.rar') || 
+              file.name.endsWith('.png') || file.name.endsWith('.gif') || 
+              file.name.endsWith('.webp') || file.name.endsWith('.svg') || 
+              // 压缩包
+              file.name.endsWith('.zip') || file.name.endsWith('.rar') || 
               file.name.endsWith('.7z') || 
-              
-              // 5. 代码与网页类
+              // 网页类
               file.name.endsWith('.html') || file.name.endsWith('.htm') || 
-              file.name.endsWith('.css') || 
-              file.name.endsWith('.js') || 
-              file.name.endsWith('.py') || 
+              file.name.endsWith('.css') || file.name.endsWith('.js') || 
               file.name.endsWith('.json')
             )
           )
-
           .map(file => {
             const originalName = file.name;
             const lowerName = originalName.toLowerCase();
@@ -361,31 +348,33 @@
               );
             }
             
+            // 如果都没有匹配上，或者匹配到了 other
+            if (!subject || subject.id === 'other') {
+              subject = SUBJECTS.find(s => s.id === 'other');
+            }
+            
             const sizeMB = (file.size / 1024 / 1024).toFixed(1);
             const isBigFile = file.size > BIG_FILE_THRESHOLD_MB * 1024 * 1024;
             const rawGithubUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/blob/${BRANCH}/files/${file.name}`;
             
-            // 💡 核心修改：去掉文件名开头的 "xx_" 前缀，用于显示
             let displayName = originalName;
-            if (subject && subject.keywords.some(k => lowerName.startsWith(k.toLowerCase() + '_'))) {
-              // 如果开头有匹配的关键词加下划线，切掉它
+            if (subject.id !== 'other' && subject.keywords.some(k => lowerName.startsWith(k.toLowerCase() + '_'))) {
               const matchKeyword = subject.keywords.find(k => lowerName.startsWith(k.toLowerCase() + '_'));
               displayName = originalName.substring(matchKeyword.length + 1);
             } else if (originalName.match(/^[a-zA-Z]+_/)) {
-              // 兜底：如果开头是任意字母加下划线，也切掉
               displayName = originalName.replace(/^[a-zA-Z]+_/, '');
             }
 
             return {
-              name: displayName, // 用于显示的干净文件名
-              rawName: file.name, // 真实的文件名（下载和预览需要）
+              name: displayName,
+              rawName: file.name,
               sizeMB: sizeMB,
               isBigFile: isBigFile,
               ghProxyUrl: `https://gh-proxy.com/${rawGithubUrl}`,
-              subjectId: subject ? subject.id : 'other',
-              subjectName: subject ? subject.name : '其他',
-              colorClass: subject ? subject.color : 'badge-blue',
-              titleColor: subject ? subject.titleColor : 'var(--pcl-text)'
+              subjectId: subject.id,
+              subjectName: subject.name,
+              colorClass: subject.color,
+              titleColor: subject.titleColor
             };
           });
 
@@ -459,7 +448,6 @@
 
         a.href = href;
         
-        // 显示去掉前缀的 file.name
         a.innerHTML = `
           <div class="card-text">
             <div class="title-wrapper">
