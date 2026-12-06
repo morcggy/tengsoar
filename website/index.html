@@ -2,7 +2,6 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <!-- 确保移动端不会因为屏幕比例而乱缩放 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>CZYZ腾骧一班非官方主页</title>
   <style>
@@ -94,24 +93,12 @@
     .tab-btn:hover { color: var(--pcl-blue); }
     .tab-btn.active { background: #fff; color: var(--pcl-blue); box-shadow: 0 2px 8px rgba(27,141,242,0.15); }
 
-    /* 提示框容器 */
-    .notice-container {
-      width: 100%;
-      margin-bottom: 20px;
-      min-height: 46px; 
-    }
-
-    /* 提示框本体 */
+    /* 提示框 */
+    .notice-container { width: 100%; margin-bottom: 20px; min-height: 46px; }
     .custom-notice {
-      width: 100%;
-      background: rgba(27, 141, 242, 0.05);
-      border-left: 4px solid var(--pcl-blue);
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 14px;
-      color: var(--pcl-text);
-      line-height: 1.6;
-      animation: pclCardEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      width: 100%; background: rgba(27, 141, 242, 0.05); border-left: 4px solid var(--pcl-blue);
+      border-radius: 8px; padding: 12px 16px; font-size: 14px; color: var(--pcl-text);
+      line-height: 1.6; animation: pclCardEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
     /* 卡片列表 */
@@ -125,16 +112,53 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
       transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
       animation: pclCardEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      overflow: hidden; /* 防止内容溢出 */
     }
     .card:hover { transform: translateY(-4px) scale(1.015); border-color: var(--pcl-blue); background: #fff; }
     .card:active { transform: translateY(0) scale(0.98); transition: all 0.1s ease; }
 
-    .card-text { display: flex; flex-direction: column; gap: 6px; }
-    .card-text h2 { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-    .card-text p { font-size: 13px; color: var(--pcl-text-dim); }
+    .card-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+    
+    /* 💡 标题与标签布局 */
+    .title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
 
-    /* 动态标签颜色 */
-    .badge { font-size: 12px; padding: 3px 10px; border-radius: 8px; font-weight: 600; }
+    /* 文本滚动容器 */
+    .title-scroll-box {
+      flex: 1;
+      overflow: hidden; /* 隐藏超出部分 */
+      position: relative;
+      mask-image: linear-gradient(to right, black 90%, transparent 100%); /* 右侧渐隐 */
+      -webkit-mask-image: linear-gradient(to right, black 90%, transparent 100%);
+    }
+
+    .card-text h2 { 
+      font-size: 18px; 
+      font-weight: 700; 
+      white-space: nowrap; /* 不换行 */
+      display: inline-block;
+      margin: 0;
+    }
+
+    /* 💡 鼠标悬浮时循环滚动 */
+    .card:hover .card-text h2 {
+      animation: marquee 8s linear infinite;
+    }
+    
+    /* 跑马灯动画，需要调整百分比以适配不同长度 */
+    @keyframes marquee {
+      0%, 15% { transform: translateX(0); }
+      85%, 100% { transform: translateX(calc(-100% + 300px)); }
+    }
+
+    .badge { 
+      font-size: 12px; padding: 3px 10px; border-radius: 8px; font-weight: 600; 
+      flex-shrink: 0; /* 标签坚决不换行、不缩小 */
+    }
     .badge-blue { background: #e3f2fd; color: #1976d2; border: 1px solid #bbdefb; }
     .badge-purple { background: #f3e5f5; color: #8e24aa; border: 1px solid #e1bee7; }
     .badge-green { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
@@ -142,64 +166,53 @@
     .badge-red { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
     .badge-teal { background: #e0f2f1; color: #00695c; border: 1px solid #b2dfdb; }
 
+    .card-text p { font-size: 13px; color: var(--pcl-text-dim); }
+
     .arrow {
       display: flex; align-items: center; justify-content: center;
       width: 32px; height: 32px; border-radius: 50%; background: #f0f4f8;
-      color: #b0bec5; transition: all 0.3s;
+      color: #b0bec5; transition: all 0.3s; flex-shrink: 0; margin-left: 10px;
     }
     .card:hover .arrow { background: var(--pcl-blue); color: #fff; transform: translateX(4px); }
 
     /* 右下角悬浮按钮组 */
-    .fab-group {
-      position: fixed; right: 24px; bottom: 24px;
-      display: flex; flex-direction: column; gap: 16px; z-index: 100;
-    }
-    
+    .fab-group { position: fixed; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 16px; z-index: 100; }
     .fab {
-      width: 56px; height: 56px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 28px; cursor: pointer; text-decoration: none;
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 28px; cursor: pointer; text-decoration: none; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
     }
-    
     .fab-echo { background: linear-gradient(135deg, #4facfe, #00f2fe); animation: pulse-blue 2s infinite; }
     .fab-echo:hover { transform: scale(1.15) rotate(-10deg); }
     .fab-egg { background: linear-gradient(135deg, #ff7e5f, #feb47b); animation: pulse-orange 2s infinite; }
     .fab-egg:hover { transform: scale(1.15) rotate(10deg); }
     .fab:active { transform: scale(0.9); }
 
-    /* 加载动画 */
+    /* 加载与动画 */
     .loading { text-align: center; color: var(--pcl-blue); padding: 40px; font-weight: 600; }
-
     @keyframes pclEnter { 0% { opacity: 0; transform: translateY(30px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes pclCardEnter { 0% { opacity: 0; transform: translateX(-20px) scale(0.95); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
     @keyframes pulse-orange { 0% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(255, 126, 95, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0); } }
     @keyframes pulse-blue { 0% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(79, 172, 254, 0); } 100% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0); } }
 
-    /* ==================================================== */
-    /* 💡 移动端与平板专属适配 (屏幕宽度小于 600px 时生效) */
-    /* ==================================================== */
+    /* 移动端适配 */
     @media (max-width: 600px) {
       body { padding: 30px 15px 60px; }
-      
       h1 { font-size: 26px; }
       .subtitle { font-size: 12px; }
-      
       .search-wrap input { padding: 14px 20px 14px 44px; font-size: 15px; }
       .search-wrap::before { left: 14px; font-size: 16px; }
-
       .tabs { width: 100%; justify-content: space-between; padding: 4px; }
       .tab-btn { padding: 6px 10px; font-size: 13px; flex: 1; text-align: center; }
-
       .card { padding: 14px 16px; gap: 10px; }
-      .card-text h2 { font-size: 15px; flex-wrap: wrap; line-height: 1.4; }
+      .card-text h2 { font-size: 15px; }
       .card-text p { font-size: 12px; }
-      
       .arrow { width: 28px; height: 28px; font-size: 14px; }
-
       .fab-group { right: 16px; bottom: 16px; gap: 12px; }
       .fab { width: 48px; height: 48px; font-size: 24px; }
+      /* 手机端改用自动滚动，因为手机端没有 hover */
+      .title-scroll-box { mask-image: none; -webkit-mask-image: none; }
+      .card:hover .card-text h2 { animation: none; }
     }
   </style>
 </head>
@@ -210,30 +223,23 @@
       <p class="subtitle">班级资源自动同步 · 快乐学习每一天</p>
     </div>
 
-    <!-- 搜索框 -->
     <div class="search-wrap">
-      <input type="text" id="search-input" placeholder="搜索你要的科目或课件（如：数学、U4、试卷）...">
+      <input type="text" id="search-input" placeholder="搜索你要的科目或课件...">
     </div>
 
-    <!-- 动态分类栏 -->
     <div class="tabs" id="tabs-container">
       <button class="tab-btn active" data-cat="all">全部资源</button>
     </div>
 
-    <!-- 提示框容器 -->
     <div class="notice-container" id="notice-container">
-      <div class="custom-notice" id="custom-notice">
-        努力加载中， (゜-゜)つロ 干杯~
-      </div>
+      <div class="custom-notice" id="custom-notice">努力加载中， (゜-゜)つロ 干杯~</div>
     </div>
 
-    <!-- 资源列表 -->
     <div class="card-list" id="card-list">
       <div class="loading">正在从 Github 拉取最新班级资源 ing...</div>
     </div>
   </div>
 
-  <!-- 右下角悬浮按钮组 -->
   <div class="fab-group">
     <a href="echo.html" class="fab fab-echo" title="回声洞">🕳️</a>
     <a href="https://spinningrat.online/" target="_blank" class="fab fab-egg" title="千万不要点！">🎁</a>
@@ -244,24 +250,18 @@
     const GITHUB_REPO = "tengsoar"; 
     const BRANCH = "main"; 
     const CF_DOMAIN = "tengx.pages.dev"; 
-    
-    // 超过这个大小(MB)的文件，不走 Cloudflare 预览（因为传不上去），直接走 gh-proxy 下载
     const BIG_FILE_THRESHOLD_MB = 20; 
 
-    // 科目配置
     const SUBJECTS = [
-      { id: 'chinese', name: '语文', keywords: ['语', 'chinese', 'yw'], color: 'badge-red', notice: "📖 语文：故事开始，你的语文课还剩20%" },
-      { id: 'math', name: '数学', keywords: ['数', 'maths', 'sx'], color: 'badge-green', notice: "📐 数学：这是显然的" },
-      // 英语只匹配中文“英”和英文明确词汇
-      { id: 'english', name: '英语', keywords: ['英', 'english', 'yy'], color: 'badge-blue', notice: "🌍 英语：我们有全死角的监控" },
-      { id: 'physics', name: '物理', keywords: ['物', 'physics', 'wl'], color: 'badge-purple', notice: "🔭 物理：臭水平，歇国拉倒了" },
-      // 加入了 he 作为化学的匹配词
-      { id: 'chemistry', name: '化学', keywords: ['化', 'chemistry', 'hx'], color: 'badge-orange', notice: "🧪 化学：你同学说的就一定对吗" },
-      { id: 'biology', name: '生物', keywords: ['生', 'biology', 'sw'], color: 'badge-teal', notice: "🌿 生物：emm , 开发者目前还没想到" }
+      { id: 'chinese', name: '语文', keywords: ['yw', '语文', 'chinese'], color: 'badge-red', notice: "📖 语文：故事开始，你的语文课还剩20%" },
+      { id: 'math', name: '数学', keywords: ['sx', '数学', 'math'], color: 'badge-green', notice: "📐 数学：这是显然的" },
+      { id: 'english', name: '英语', keywords: ['yy', '英语', 'english'], color: 'badge-blue', notice: "🌍 英语：我们有全死角的监控" },
+      { id: 'physics', name: '物理', keywords: ['wl', '物理', 'physics'], color: 'badge-purple', notice: "🔭 物理：臭水平，歇国拉倒了" },
+      { id: 'chemistry', name: '化学', keywords: ['hx', '化学', 'chemistry'], color: 'badge-orange', notice: "🧪 化学：你同学说的就一定对吗" },
+      { id: 'biology', name: '生物', keywords: ['sw', '生物', 'biology'], color: 'badge-teal', notice: "🌿 生物：emm , 开发者目前还没想到" }
     ];
 
     const DEFAULT_NOTICE = "📢 欢迎来到一班资源站！咕咕嘎嘎！";
-
     let allFiles = [];
     let currentCategory = 'all';
     let searchQuery = '';
@@ -271,7 +271,6 @@
     const searchInput = document.getElementById('search-input');
     const noticeContainer = document.getElementById('notice-container');
 
-    // 渲染提示框
     function renderNotice(text) {
       noticeContainer.innerHTML = ''; 
       const div = document.createElement('div');
@@ -295,14 +294,15 @@
           )
           .map(file => {
             const originalName = file.name;
-            const nameWithoutExt = originalName.replace(/\.[^/.]+$/, "");
-            let subject = SUBJECTS.find(s => s.keywords.some(k => nameWithoutExt.toLowerCase().includes(k)));
+            const lowerName = originalName.toLowerCase();
             
-            // 获取文件大小并判断是否是大文件
+            // 💡 严格按前缀匹配科目
+            let subject = SUBJECTS.find(s => 
+              s.keywords.some(k => lowerName.startsWith(k.toLowerCase()) || lowerName.includes(k.toLowerCase() + '_'))
+            );
+            
             const sizeMB = (file.size / 1024 / 1024).toFixed(1);
             const isBigFile = file.size > BIG_FILE_THRESHOLD_MB * 1024 * 1024;
-            
-            // 原始 GitHub 链接（用于 gh-proxy 拼接）
             const rawGithubUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/blob/${BRANCH}/files/${file.name}`;
             
             return {
@@ -310,7 +310,7 @@
               rawName: file.name,
               sizeMB: sizeMB,
               isBigFile: isBigFile,
-              ghProxyUrl: `https://gh-proxy.com/${rawGithubUrl}`, // gh-proxy 加速链接
+              ghProxyUrl: `https://gh-proxy.com/${rawGithubUrl}`,
               subjectId: subject ? subject.id : 'other',
               subjectName: subject ? subject.name : '其他',
               colorClass: subject ? subject.color : 'badge-blue'
@@ -337,10 +337,9 @@
 
         renderNotice(DEFAULT_NOTICE);
         renderCards();
-
       } catch (error) {
         cardList.innerHTML = `<div class="loading" style="color:#c62828">获取失败：${error.message}</div>`;
-        renderNotice("⚠️ 数据加载失败了，请检查网络或稍后再试~"); 
+        renderNotice("⚠️ 数据加载失败了..."); 
       }
     }
 
@@ -388,10 +387,13 @@
 
         a.href = href;
         
+        // 💡 布局调整：将标签固定在右侧，文字使用滚动容器
         a.innerHTML = `
           <div class="card-text">
-            <div class="title-row">
-              <h2>${file.name}</h2>
+            <div class="title-wrapper">
+              <div class="title-scroll-box">
+                <h2>${file.name}</h2>
+              </div>
               <span class="badge ${file.colorClass}">${file.subjectName}</span>
             </div>
             <p>${fileType}</p>
@@ -416,7 +418,6 @@
         const selectedSubject = SUBJECTS.find(s => s.id === currentCategory);
         const newText = selectedSubject ? selectedSubject.notice : DEFAULT_NOTICE;
         renderNotice(newText);
-
         renderCards();
       }
     });
