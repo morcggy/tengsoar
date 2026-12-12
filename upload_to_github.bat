@@ -64,8 +64,8 @@ echo [4/4] 正在推送到 GitHub，请稍候...
 git push -u origin main
 if %errorlevel% neq 0 (
     echo.
-    echo [警告] 推送失败。可能原因：网络问题、认证失败、或远程又有新提交。
-    echo 请检查后重新运行本脚本，不要盲目强制推送。
+    echo [警告] 推送失败。可能原因：网络问题、认证失败、或远程又有新提交
+    echo 请检查后重新运行本脚本 不要盲目强制推送
     pause
     exit /b 1
 )
