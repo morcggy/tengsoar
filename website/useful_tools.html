@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>实用工具推荐 · CZYZ腾骧一班</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pcl-blue: #1b8df2;
+      --pcl-bg: #eef2f6;
+      --pcl-card: rgba(255, 255, 255, 0.85);
+      --pcl-text: #2c3e50;
+      --pcl-text-dim: #7f8c8d;
+      --pcl-radius: 14px;
+    }
+
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background-color: var(--pcl-bg);
+      background-image:
+        radial-gradient(circle at 15% 50%, rgba(27, 141, 242, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(27, 141, 242, 0.05), transparent 25%);
+      color: var(--pcl-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px 80px;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+      animation: pclEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--pcl-blue);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(27, 141, 242, 0.15);
+    }
+
+    .subtitle { color: var(--pcl-text-dim); font-size: 14px; font-weight: 500; }
+
+    /* 搜索框 */
+    .search-wrap {
+      position: relative;
+      width: 100%;
+      margin-bottom: 24px;
+      animation: pclEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 16px 24px 16px 52px;
+      font-size: 16px;
+      border: 2px solid transparent;
+      border-radius: var(--pcl-radius);
+      background: var(--pcl-card);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+      outline: none;
+      transition: all 0.3s ease;
+      -webkit-appearance: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--pcl-blue);
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
+    .search-wrap::before {
+      content: "🔎";
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      opacity: 0.5;
+      z-index: 2;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    /* 分类栏 */
+    .tabs {
+      display: flex; gap: 8px; margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.5); padding: 6px;
+      border-radius: var(--pcl-radius); backdrop-filter: blur(10px);
+      width: fit-content; flex-wrap: wrap;
+      animation: pclEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+    }
+    .tab-btn {
+      padding: 8px 18px; font-size: 14px; font-weight: 600; color: var(--pcl-text-dim);
+      background: transparent; border: none; border-radius: 10px; cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .tab-btn:hover { color: var(--pcl-blue); }
+    .tab-btn.active { background: #fff; color: var(--pcl-blue); box-shadow: 0 2px 8px rgba(27,141,242,0.15); }
+
+    /* 提示框 */
+    .notice-container { width: 100%; margin-bottom: 20px; min-height: 46px; }
+    .custom-notice {
+      width: 100%; background: rgba(27, 141, 242, 0.05); border-left: 4px solid var(--pcl-blue);
+      border-radius: 8px; padding: 12px 16px; font-size: 14px; color: var(--pcl-text);
+      line-height: 1.6; animation: pclCardEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    /* 卡片列表 */
+    .card-list { display: flex; flex-direction: column; gap: 16px; min-height: 200px; }
+
+    .card {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--pcl-card); backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.9); border-radius: var(--pcl-radius);
+      padding: 18px 24px; text-decoration: none; color: inherit;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      animation: pclCardEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      overflow: hidden;
+    }
+    .card:hover { transform: translateY(-4px) scale(1.015); border-color: var(--pcl-blue); background: #fff; }
+    .card:active { transform: translateY(0) scale(0.98); transition: all 0.1s ease; }
+
+    .card-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+
+    .title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .title-scroll-box {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-text h2 {
+      font-size: 18px;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-block;
+      margin: 0;
+      color: var(--card-title-color, var(--pcl-text));
+      padding-right: 16px;
+    }
+
+    .badge {
+      font-size: 12px; padding: 3px 10px; border-radius: 8px; font-weight: 600;
+      flex-shrink: 0;
+    }
+    .badge-blue { background: #e3f2fd; color: #1976d2; border: 1px solid #bbdefb; }
+    .badge-purple { background: #f3e5f5; color: #8e24aa; border: 1px solid #e1bee7; }
+    .badge-green { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+    .badge-orange { background: #fff3e0; color: #e65100; border: 1px solid #ffe0b2; }
+    .badge-red { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+    .badge-teal { background: #e0f2f1; color: #00695c; border: 1px solid #b2dfdb; }
+    .badge-gray { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
+
+    .card-text p { font-size: 13px; color: var(--pcl-text-dim); line-height: 1.5; }
+
+    .arrow {
+      display: flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 50%; background: #f0f4f8;
+      color: #b0bec5; transition: all 0.3s; flex-shrink: 0; margin-left: 10px;
+    }
+    .card:hover .arrow { background: var(--pcl-blue); color: #fff; transform: translateX(4px); }
+
+    /* 悬浮按钮 */
+    .fab-group { position: fixed; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 16px; z-index: 100; }
+    .fab {
+      width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 28px; cursor: pointer; text-decoration: none; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+    .fab-home { background: linear-gradient(135deg, #6a9cf5, #1b8df2); animation: pulse-blue 2s infinite; }
+    .fab-home:hover { transform: scale(1.15) rotate(-8deg); }
+    .fab:active { transform: scale(0.9); }
+
+    /* 加载与动画 */
+    .loading { text-align: center; color: var(--pcl-blue); padding: 40px; font-weight: 600; }
+    @keyframes pclEnter { 0% { opacity: 0; transform: translateY(30px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes pclCardEnter { 0% { opacity: 0; transform: translateX(-20px) scale(0.95); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes pulse-blue { 0% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(79, 172, 254, 0); } 100% { box-shadow: 0 0 0 0 rgba(79, 172, 254, 0); } }
+
+    @media (max-width: 600px) {
+      body { padding: 30px 15px 60px; }
+      h1 { font-size: 26px; }
+      .subtitle { font-size: 12px; }
+      .search-wrap input { padding: 14px 20px 14px 44px; font-size: 15px; }
+      .search-wrap::before { left: 14px; font-size: 16px; }
+      .tabs { width: 100%; justify-content: space-between; padding: 4px; }
+      .tab-btn { padding: 6px 10px; font-size: 13px; flex: 1; text-align: center; }
+      .card { padding: 14px 16px; gap: 10px; }
+      .card-text h2 { font-size: 15px; }
+      .card-text p { font-size: 12px; }
+      .arrow { width: 28px; height: 28px; font-size: 14px; }
+      .fab-group { right: 16px; bottom: 16px; gap: 12px; }
+      .fab { width: 48px; height: 48px; font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>实用工具推荐</h1>
+      <p class="subtitle">精选 Windows / Android 软件与 GitHub 仓库 · 一班出品</p>
+    </div>
+
+    <div class="search-wrap">
+      <input type="text" id="search-input" placeholder="搜索工具名称或关键词...">
+    </div>
+
+    <div class="tabs" id="tabs-container">
+      <button class="tab-btn active" data-cat="all">全部</button>
+    </div>
+
+    <div class="notice-container" id="notice-container">
+      <div class="custom-notice" id="custom-notice">正在加载工具列表... (゜-゜)つロ</div>
+    </div>
+
+    <div class="card-list" id="card-list">
+      <div class="loading">正在读取 tools.js...</div>
+    </div>
+  </div>
+
+  <div class="fab-group">
+    <a href="index.html" class="fab fab-home" title="返回主页">🏠</a>
+  </div>
+
+  <!-- 数据文件：后缀用 .js，直接定义全局变量 -->
+  <script src="website/tools.js"></script>
+  <script>
+    // 分类定义
+    const CATEGORIES = [
+      { id: 'windows', name: 'Windows', color: 'badge-blue', titleColor: '#1976d2' },
+      { id: 'android', name: 'Android', color: 'badge-green', titleColor: '#2e7d32' },
+      { id: 'github', name: 'GitHub', color: 'badge-purple', titleColor: '#8e24aa' },
+      { id: 'other', name: '其他', color: 'badge-gray', titleColor: '#64748b' }
+    ];
+
+    const DEFAULT_NOTICE = "📢 这里收录了一些好用的工具，持续更新中~";
+    let allTools = [];
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    const cardList = document.getElementById('card-list');
+    const tabsContainer = document.getElementById('tabs-container');
+    const searchInput = document.getElementById('search-input');
+    const noticeContainer = document.getElementById('notice-container');
+
+    function renderNotice(text) {
+      noticeContainer.innerHTML = '';
+      const div = document.createElement('div');
+      div.className = 'custom-notice';
+      div.textContent = text;
+      noticeContainer.appendChild(div);
+    }
+
+    // 读取 tools.js 中定义的全局变量 TOOLS_DATA
+    function loadTools() {
+      try {
+        if (typeof TOOLS_DATA === 'undefined' || !Array.isArray(TOOLS_DATA)) {
+          throw new Error("TOOLS_DATA 未定义或格式错误");
+        }
+
+        allTools = TOOLS_DATA.map(item => {
+          const cat = CATEGORIES.find(c => c.id === item.category) || CATEGORIES.find(c => c.id === 'other');
+          return {
+            ...item,
+            catName: cat.name,
+            colorClass: cat.color,
+            titleColor: cat.titleColor
+          };
+        });
+
+        // 生成分类标签
+        const activeCats = new Set(allTools.map(t => t.category));
+        CATEGORIES.forEach(cat => {
+          if (activeCats.has(cat.id)) {
+            const btn = document.createElement('button');
+            btn.className = 'tab-btn';
+            btn.dataset.cat = cat.id;
+            btn.textContent = cat.name;
+            tabsContainer.appendChild(btn);
+          }
+        });
+
+        renderNotice(DEFAULT_NOTICE);
+        renderCards();
+      } catch (error) {
+        cardList.innerHTML = `<div class="loading" style="color:#c62828">加载失败：${error.message}</div>`;
+        renderNotice("⚠️ 数据加载失败了，请检查 tools.js 是否存在。");
+      }
+    }
+
+    function renderCards() {
+      cardList.innerHTML = '';
+
+      const filtered = allTools.filter(tool => {
+        const matchCat = currentCategory === 'all' || tool.category === currentCategory;
+        const q = searchQuery.toLowerCase();
+        const matchSearch = !q ||
+          tool.name.toLowerCase().includes(q) ||
+          (tool.desc && tool.desc.toLowerCase().includes(q)) ||
+          (tool.tags && tool.tags.some(t => t.toLowerCase().includes(q)));
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        cardList.innerHTML = '<div class="loading">没有找到相关工具哦，换个词试试？</div>';
+        return;
+      }
+
+      filtered.forEach((tool, index) => {
+        const a = document.createElement('a');
+        a.className = 'card';
+        a.style.animationDelay = `${index * 0.04}s`;
+        a.href = tool.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+
+        const icon = tool.icon || "🔗";
+        const desc = tool.desc || "点击访问";
+
+        a.innerHTML = `
+          <div class="card-text">
+            <div class="title-wrapper">
+              <div class="title-scroll-box">
+                <h2 style="--card-title-color: ${tool.titleColor};">${escapeHTML(tool.name)}</h2>
+              </div>
+              <span class="badge ${tool.colorClass}">${tool.catName}</span>
+            </div>
+            <p>${escapeHTML(desc)}</p>
+          </div>
+          <span class="arrow">${icon}</span>
+        `;
+        cardList.appendChild(a);
+
+        // 标题滚动
+        const scrollBox = a.querySelector('.title-scroll-box');
+        const titleH2 = scrollBox.querySelector('h2');
+        if (titleH2.scrollWidth > scrollBox.clientWidth) {
+          const distance = titleH2.scrollWidth - scrollBox.clientWidth;
+          const duration = Math.max(distance / 30, 1.5);
+          titleH2.animate([
+            { transform: 'translateX(0)' },
+            { transform: `translateX(-${distance}px)` }
+          ], {
+            duration: duration * 1000,
+            iterations: Infinity,
+            direction: 'alternate',
+            easing: 'ease-in-out',
+            endDelay: 800
+          });
+          scrollBox.style.maskImage = 'none';
+          scrollBox.style.webkitMaskImage = 'none';
+        }
+      });
+    }
+
+    function escapeHTML(str) {
+      if (typeof str !== 'string') return '';
+      return str.replace(/[&<>"]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        if (m === '"') return '&quot;';
+        return m;
+      }).replace(/'/g, '&#39;');
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderCards();
+    });
+
+    tabsContainer.addEventListener('click', (e) => {
+      if (e.target.classList.contains('tab-btn')) {
+        document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+        e.target.classList.add('active');
+        currentCategory = e.target.dataset.cat;
+        renderCards();
+      }
+    });
+
+    loadTools();
+  </script>
+</body>
+</html>
