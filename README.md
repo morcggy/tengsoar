@@ -16,6 +16,8 @@ tengsoar/
 ├── README.md               # 仓库说明文档（本文件）
 ├── website/                # 🌐 前端代码目录 (由 Cloudflare Pages 托管)
 │   ├── index.html          # 官网主页面（包含动态渲染、搜索、分类功能）
+│   ├── useful_tools.html   # 实用工具交互页面
+│   ├── tools.json          # 实用工具内容文件
 │   ├── echo.html           # "回声洞"交互页面
 │   └── echo.json           # "回声洞"内容文件
 ├── files/                  # 📦 核心资源库 (通过 GitHub 仓库存储)
@@ -33,7 +35,7 @@ tengsoar/
 2. **数据获取**：网页加载时，通过 `GitHub REST API` 动态读取 `files/` 目录下的全部文件数据（文件名、大小等）。
 3. **双通道下载策略**：
    - **小体积 HTML 课件**：至 Cloudflare 节点，实现在线预览。
-   - **大体积音视频/文档**：通过 `gh-proxy.com` 代理走高速下载。
+   - **大体积音视频/文档**：通过 `gh-proxy.com` 代理。
 
 ---
 
