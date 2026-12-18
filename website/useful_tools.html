@@ -611,7 +611,7 @@
             // 静默失败
           }
         });
-      await Promise.allSettled(tasks);
+      await Promise.all(tasks.map(p => p.catch(e => e)));
     }
 
     /* 把各种形式的 repo 字段统一成 "owner/name" */
