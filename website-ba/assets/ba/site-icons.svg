@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="siteGiftBlue" x2=".85" y2="1">
+      <stop stop-color="#a2efff"/>
+      <stop offset="1" stop-color="#36b7ed"/>
+    </linearGradient>
+  </defs>
+  <symbol id="nav-gift" viewBox="0 0 64 64">
+    <rect x="11" y="27" width="42" height="27" rx="3" fill="#fff" stroke="#467a99" stroke-width="2.2"/>
+    <path d="M26 31v18" stroke="#78c8e4" stroke-width="2" opacity=".7"/>
+    <rect x="8" y="19" width="48" height="13" rx="3" fill="url(#siteGiftBlue)" stroke="#467a99" stroke-width="2.2"/>
+    <path d="M32 19v35" stroke="#467a99" stroke-width="2.3"/>
+    <path d="M31 19c-8-1-15-2-15-8 0-4 6-5 10-2 3 2 5 6 5 10Zm1 0c8-1 15-2 15-8 0-4-6-5-10-2-3 2-5 6-5 10Z" fill="#fff" stroke="#467a99" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M15 23h32" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+</svg>
