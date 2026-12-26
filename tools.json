@@ -142,5 +142,30 @@
     "source": "github",
     "desc": "粘贴网盘或视频分享链接即可高速下载，支持夸克/UC/迅雷/百度等网盘与 B站/抖音/小红书等平台",
     "tags": ["下载", "网盘", "视频解析", "开源"]
+  },
+    {
+    "name": "Komi Store",
+    "url": "https://github.com/komi-store/komi-store",
+    "repo": "komi-store/komi-store",
+    "os": ["windows", "android", "linux"],
+    "source": "github",
+    "desc": "开源跨平台应用商店，直接从 GitHub Releases 发现、安装并自动更新开源软件，支持 Windows/Android/Linux/macOS",
+    "tags": ["应用商店", "开源", "跨平台"]
+  },
+  {
+    "name": "图吧工具箱",
+    "url": "https://www.tbtool.cn/",
+    "os": "windows",
+    "source": "official",
+    "desc": "硬件信息查看、基准测试与稳定性检查工具合集，装机验机与故障排查常用",
+    "tags": ["硬件检测", "装机", "工具箱"]
+  },
+  {
+    "name": "GeoGebra",
+    "url": "https://www.geogebra.org/download",
+    "os": ["windows", "android", "linux"],
+    "source": "official",
+    "desc": "免费动态数学软件，整合代数、几何、微积分、3D 绘图与概率计算，适合师生教学与自学",
+    "tags": ["数学", "几何", "教学"]
   }
 ]
