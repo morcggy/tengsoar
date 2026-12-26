@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#72daff">
+  <title>回声洞 · CZYZ腾骧一班</title>
+  <link rel="stylesheet" href="assets/ba/ba.css">
+  <link rel="stylesheet" href="assets/ba/ba-variants.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="ba-theme" data-ba-effects="3">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <div class="site-shell ba-shell ba-app-shell">
+    <header class="ba-topbar site-topbar">
+      <h1 class="site-brand">
+        <img data-ba-brand-logo src="assets/ba/brand-logo/site-title.png" alt="CZYZ腾骧一班官网" width="550" height="199">
+      </h1>
+      <div class="site-topbar__aside">
+        <span>CLASS 01 · ECHO CHAMBER</span>
+        <strong><span class="site-topbar__dot" aria-hidden="true"></span>回声洞</strong>
+      </div>
+    </header>
+
+    <main class="site-main" id="main-content">
+      <section class="page-intro" aria-labelledby="page-title">
+        <div class="ba-card site-hero">
+          <div class="site-hero__copy">
+            <p class="ba-eyebrow">CLASS 01 / ECHO CHAMBER</p>
+            <h2 class="ba-heading" id="page-title">回声洞</h2>
+            <p class="site-hero__desc">每一句回声，都值得被听见 · 一班专属。记录课堂内外的声音、趣事与小心情。</p>
+          </div>
+          <div class="hero-stats hero-stats--single" aria-label="回声洞统计">
+            <div class="hero-stat"><b id="stat-echoes">—</b><span>条回声</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="notice-container" id="notice-container" aria-live="polite">
+        <div class="site-notice">
+          <span class="site-notice__label">NOTICE</span>
+          <span class="site-notice__text" id="custom-notice">正在连接回声洞，请稍候...</span>
+        </div>
+      </div>
+
+      <section aria-labelledby="echo-heading">
+        <div class="list-header">
+          <div class="list-header__title">
+            <h2 class="ba-section-title" id="echo-heading">回声墙</h2>
+            <p class="list-summary" id="echo-summary" aria-live="polite">正在读取</p>
+          </div>
+          <div class="list-header__actions">
+            <button class="ba-button" id="compose-echo" type="button">
+              <svg class="inline-icon echo-compose-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 .8-4.2L16.6 4a1.7 1.7 0 0 1 2.4 0l1 1a1.7 1.7 0 0 1 0 2.4L8.2 19.2z"/><path d="m14.8 5.8 3.4 3.4"/></svg>
+              <span>写一条回声</span>
+            </button>
+          </div>
+        </div>
+        <div class="echo-list" id="echo-list" aria-busy="true">
+          <div class="site-state">
+            <span class="site-spinner" aria-hidden="true"></span>
+            <p class="site-state__title">正在读取回声…</p>
+            <p>正在从 GitHub 取回大家留下的声音，请稍候。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">© 2026 CZYZ 腾骧一班 <span aria-hidden="true">/</span> 回声洞</footer>
+  </div>
+
+  <nav class="ba-bottom-nav" aria-label="主导航">
+    <a class="ba-bottom-nav__item" href="index.html">
+      <svg class="ba-bottom-nav__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ba/bottom-nav-icons.svg#nav-resources"></use></svg>
+      <span class="ba-bottom-nav__label">资源库</span>
+    </a>
+    <a class="ba-bottom-nav__item" href="useful_tools.html">
+      <svg class="ba-bottom-nav__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ba/bottom-nav-icons.svg#nav-settings"></use></svg>
+      <span class="ba-bottom-nav__label">实用工具</span>
+    </a>
+    <a class="ba-bottom-nav__item" href="echo.html" aria-current="page">
+      <svg class="ba-bottom-nav__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ba/bottom-nav-icons.svg#nav-messages"></use></svg>
+      <span class="ba-bottom-nav__label">回声洞</span>
+    </a>
+    <a class="ba-bottom-nav__item" href="https://spinningrat.online/" target="_blank" rel="noopener noreferrer" title="千万不要点！">
+      <svg class="ba-bottom-nav__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ba/site-icons.svg#nav-gift"></use></svg>
+      <span class="ba-bottom-nav__label">彩蛋</span>
+    </a>
+    <div class="ba-bottom-nav__meta">
+      <time id="nav-clock">--:--</time>
+      <svg class="ba-motifs" viewBox="0 0 88 18" aria-hidden="true"><use href="assets/ba/navigation.svg#motifs"></use></svg>
+    </div>
+  </nav>
+
+  <dialog class="ba-theme ba-dialog echo-dialog" id="echo-dialog" aria-labelledby="modal-title">
+    <header class="ba-dialog__header">
+      <h2 class="ba-heading" id="modal-title">提交一条回声</h2>
+      <button class="ba-dialog__close" id="modal-close" type="button" aria-label="关闭提交窗口">
+        <i class="ba-icon ba-icon--close" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="ba-dialog__body">
+      <p class="modal-desc">填写内容后，点击下方按钮会复制 JSON 并跳转到 GitHub 编辑页面，把内容粘贴到 <code>echo.json</code> 数组里提交即可。管理员审核合并后，你的回声就会出现在这里啦。</p>
+
+      <div class="form-group">
+        <label for="input-text">回声内容 <span class="req" aria-hidden="true">*</span></label>
+        <textarea class="ba-input" id="input-text" placeholder="说点什么吧…… 支持多行，最多 500 字" maxlength="500" autofocus></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="input-author">昵称</label>
+          <input class="ba-input" type="text" id="input-author" placeholder="留空则显示匿名" maxlength="30">
+        </div>
+        <div class="form-group">
+          <label for="input-tag">标签</label>
+          <input class="ba-input" type="text" id="input-tag" placeholder="如：日常、吐槽" maxlength="20">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <span class="form-label" id="preview-label">生成的内容预览</span>
+        <div class="json-preview" id="json-preview" role="region" aria-labelledby="preview-label" tabindex="0"><span class="placeholder">填写内容后这里会显示自动生成的 JSON 片段</span></div>
+      </div>
+
+      <div class="echo-form-tip">
+        <strong>提示：</strong>先复制 JSON，再编辑到 GitHub 的 <code>echo.json</code> 数组里，记得加逗号。
+      </div>
+      <p class="form-status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+    <footer class="ba-dialog__footer echo-dialog__footer">
+      <button class="ba-button ba-button--secondary" id="btn-copy" type="button">
+        <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+        <span id="btn-copy-label">复制 JSON</span>
+      </button>
+      <button class="ba-button" id="btn-go-github" type="button" disabled>
+        <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>
+        <span>前往 GitHub 提交</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script src="site.js"></script>
+  <script>
+    (function () {
+      const GITHUB_USER = 'morcggy';
+      const GITHUB_REPO = 'tengsoar';
+      const GITHUB_BRANCH = 'main';
+      const GITHUB_FILE_PATH = 'website/echo.json';
+      const RAW_URL = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${GITHUB_FILE_PATH}`;
+      const CDN_URL = `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}@${GITHUB_BRANCH}/${GITHUB_FILE_PATH}`;
+      const DEFAULT_NOTICE = '📢 欢迎来到回声洞！这里记录着一班的声音与趣事~';
+      const DATA_URLS = [
+        'echo.json?t=' + Date.now(),
+        `${RAW_URL}?t=${Date.now()}`,
+        `${CDN_URL}?t=${Date.now()}`
+      ];
+
+      const ICONS = {
+        empty: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H10l-5 3v-3H4z"/><path d="M8 10h8M8 13h5"/></svg>',
+        warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19H3z"/><path d="M12 9.5v4.2M12 16.5v.2"/></svg>',
+        clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>'
+      };
+
+      const echoList = document.getElementById('echo-list');
+      const echoSummary = document.getElementById('echo-summary');
+      const statEchoes = document.getElementById('stat-echoes');
+      const customNotice = document.getElementById('custom-notice');
+      const dialog = document.getElementById('echo-dialog');
+      const composeEcho = document.getElementById('compose-echo');
+      const modalClose = document.getElementById('modal-close');
+      const inputText = document.getElementById('input-text');
+      const inputAuthor = document.getElementById('input-author');
+      const inputTag = document.getElementById('input-tag');
+      const jsonPreview = document.getElementById('json-preview');
+      const copyStatus = document.getElementById('copy-status');
+      const btnGoGithub = document.getElementById('btn-go-github');
+      const btnCopy = document.getElementById('btn-copy');
+      const btnCopyLabel = document.getElementById('btn-copy-label');
+      let copyResetTimer = 0;
+
+      function renderNotice(text) {
+        customNotice.textContent = text;
+      }
+
+      function escapeHTML(value) {
+        if (typeof value !== 'string') return '';
+        return value.replace(/[&<>"]/g, character => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'
+        }[character])).replace(/'/g, '&#39;');
+      }
+
+      function formatTime(timestamp) {
+        if (!timestamp) return '';
+        try {
+          const date = new Date(timestamp);
+          if (isNaN(date.getTime())) return String(timestamp);
+          return date.toLocaleString('zh-CN', {
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit'
+          });
+        } catch (error) {
+          return String(timestamp);
+        }
+      }
+
+      function nowString() {
+        const date = new Date();
+        const pad = number => String(number).padStart(2, '0');
+        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+      }
+
+      function createState(options) {
+        const state = document.createElement('div');
+        state.className = 'site-state' + (options.kind === 'error' ? ' site-state--error' : '');
+        if (options.kind === 'loading') {
+          const spinner = document.createElement('span');
+          spinner.className = 'site-spinner';
+          spinner.setAttribute('aria-hidden', 'true');
+          state.appendChild(spinner);
+        } else {
+          const icon = document.createElement('span');
+          icon.className = 'site-state__icon';
+          icon.innerHTML = options.kind === 'error' ? ICONS.warning : ICONS.empty;
+          state.appendChild(icon);
+        }
+        const title = document.createElement('p');
+        title.className = 'site-state__title';
+        title.textContent = options.title;
+        const text = document.createElement('p');
+        text.textContent = options.text;
+        state.append(title, text);
+        if (options.actionLabel && typeof options.onAction === 'function') {
+          const action = document.createElement('button');
+          action.type = 'button';
+          action.className = 'ba-button';
+          action.textContent = options.actionLabel;
+          action.addEventListener('click', options.onAction);
+          state.appendChild(action);
+        }
+        return state;
+      }
+
+      function renderLoading() {
+        echoList.setAttribute('aria-busy', 'true');
+        echoSummary.textContent = '正在读取';
+        statEchoes.textContent = '—';
+        echoList.replaceChildren(createState({
+          kind: 'loading',
+          title: '正在读取回声…',
+          text: '正在从 GitHub 取回大家留下的声音，请稍候。'
+        }));
+      }
+
+      function renderEchoes(data) {
+        const items = (Array.isArray(data) ? data : []).map(item => {
+          if (typeof item === 'string') {
+            return { text: item, author: '匿名', time: '', tag: '' };
+          }
+          if (!item || typeof item !== 'object') {
+            return { text: '', author: '匿名', time: '', tag: '' };
+          }
+          const text = item.text || item.content || item.message || '';
+          return {
+            text: typeof text === 'string' ? text : String(text),
+            author: String(item.author || item.name || '匿名').trim() || '匿名',
+            time: item.time || item.timestamp || item.date || '',
+            tag: String(item.tag || item.category || '').trim()
+          };
+        }).filter(item => item.text.trim() !== '');
+
+        echoList.setAttribute('aria-busy', 'false');
+
+        if (items.length === 0) {
+          echoSummary.textContent = '共 0 条回声';
+          statEchoes.textContent = '0';
+          echoList.replaceChildren(createState({
+            kind: 'empty',
+            title: '回声洞还静悄悄的',
+            text: '快来留下第一条回声吧~',
+            actionLabel: '写第一条回声',
+            onAction: openDialog
+          }));
+          renderNotice(DEFAULT_NOTICE);
+          return;
+        }
+
+        echoSummary.textContent = `共 ${items.length} 条回声`;
+        statEchoes.textContent = String(items.length);
+        const fragment = document.createDocumentFragment();
+        items.forEach((item, index) => {
+          const card = document.createElement('article');
+          card.className = 'echo-card';
+          card.style.setProperty('--enter-delay', `${Math.min(index * 40, 320)}ms`);
+          const authorInitial = Array.from(item.author)[0].toUpperCase() || '匿';
+          const timeMarkup = item.time
+            ? `<span class="echo-time">${ICONS.clock}<span>${escapeHTML(formatTime(item.time))}</span></span>`
+            : '';
+          const tagMarkup = item.tag
+            ? `<span class="echo-tag"># ${escapeHTML(item.tag)}</span>`
+            : '';
+
+          card.innerHTML = `
+            <div class="echo-content">
+              <p class="echo-text">${escapeHTML(item.text)}</p>
+              <div class="echo-meta">
+                <span class="echo-author">
+                  <span class="avatar-icon" aria-hidden="true">${escapeHTML(authorInitial)}</span>
+                  <span>${escapeHTML(item.author)}</span>
+                </span>
+                ${timeMarkup}
+                ${tagMarkup}
+              </div>
+            </div>
+          `;
+          fragment.appendChild(card);
+        });
+        echoList.replaceChildren(fragment);
+        renderNotice(`回声洞已收录 ${items.length} 条回声，每一句都值得被听见。`);
+      }
+
+      function parseTextEchoes(text) {
+        return text.split(/\r?\n/).filter(line => line.trim() !== '').map(line => {
+          const match = line.match(/^([^:：]+)[:：]\s*(.+)$/);
+          if (match) {
+            return { author: match[1].trim(), text: match[2].trim(), time: '', tag: '' };
+          }
+          return { text: line.trim(), author: '匿名', time: '', tag: '' };
+        });
+      }
+
+      function fetchWithTimeout(url, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        return fetch(url, { cache: 'no-store', signal: controller.signal })
+          .finally(() => clearTimeout(timer));
+      }
+
+      async function fetchFrom(url) {
+        const response = await fetchWithTimeout(url, 9000);
+        if (!response.ok) throw new Error(`HTTP ${response.status} ${response.statusText}`);
+        return response.text();
+      }
+
+      async function fetchEchoes() {
+        renderLoading();
+        renderNotice('正在连接回声洞，请稍候...');
+        let rawText = null;
+        let lastError = null;
+        for (const url of DATA_URLS) {
+          try {
+            rawText = await fetchFrom(url);
+            break;
+          } catch (error) {
+            lastError = error;
+          }
+        }
+
+        if (rawText === null) {
+          echoList.setAttribute('aria-busy', 'false');
+          echoSummary.textContent = '读取失败';
+          statEchoes.textContent = '—';
+          echoList.replaceChildren(createState({
+            kind: 'error',
+            title: '回声获取失败',
+            text: lastError && lastError.message
+              ? `暂时无法连接数据源：${lastError.message}`
+              : '请检查网络，或稍后再试。',
+            actionLabel: '重新连接',
+            onAction: fetchEchoes
+          }));
+          renderNotice('⚠️ 回声洞暂时无法连接 GitHub，请稍后再试~');
+          return;
+        }
+
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseError) {
+          console.warn('JSON 解析失败，尝试按文本格式解析', parseError);
+          data = parseTextEchoes(rawText);
+        }
+
+        if (data && typeof data === 'object' && !Array.isArray(data)) {
+          if (Array.isArray(data.echoes)) data = data.echoes;
+          else if (Array.isArray(data.data)) data = data.data;
+          else if (Array.isArray(data.items)) data = data.items;
+          else data = [data];
+        }
+        if (!Array.isArray(data)) data = [];
+        renderEchoes(data);
+      }
+
+      function buildEchoObject() {
+        const text = inputText.value.trim();
+        if (!text) return null;
+        const author = inputAuthor.value.trim() || '匿名';
+        const tag = inputTag.value.trim();
+        const time = nowString();
+        const object = { text, author, time };
+        if (tag) object.tag = tag;
+        return object;
+      }
+
+      function setFormStatus(message, isError) {
+        copyStatus.textContent = message;
+        copyStatus.classList.toggle('is-error', Boolean(isError));
+      }
+
+      function updatePreview() {
+        const object = buildEchoObject();
+        if (!object) {
+          jsonPreview.innerHTML = '<span class="placeholder">填写内容后这里会显示自动生成的 JSON 片段</span>';
+          btnGoGithub.disabled = true;
+          return;
+        }
+        const jsonText = JSON.stringify(object, null, 2);
+        jsonPreview.innerHTML = jsonText
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"([^"]+)":/g, '<span class="kv-key">"$1"</span>:')
+          .replace(/: "([^"]*)"/g, ': <span class="kv-str">"$1"</span>');
+        btnGoGithub.disabled = false;
+      }
+
+      function openDialog() {
+        clearTimeout(copyResetTimer);
+        btnCopyLabel.textContent = '复制 JSON';
+        setFormStatus('');
+        dialog.showModal();
+        requestAnimationFrame(() => inputText.focus());
+      }
+
+      function closeDialog() {
+        if (dialog.open) dialog.close();
+      }
+
+      function buildGithubEditUrl() {
+        return `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/edit/${GITHUB_BRANCH}/${GITHUB_FILE_PATH}`;
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise((resolve, reject) => {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.left = '-9999px';
+          document.body.appendChild(area);
+          area.select();
+          try {
+            const ok = document.execCommand('copy');
+            document.body.removeChild(area);
+            if (ok) resolve();
+            else reject(new Error('execCommand copy failed'));
+          } catch (error) {
+            document.body.removeChild(area);
+            reject(error);
+          }
+        });
+      }
+
+      btnGoGithub.addEventListener('click', () => {
+        const object = buildEchoObject();
+        if (!object) return;
+        const jsonText = JSON.stringify(object, null, 2);
+        copyToClipboard(jsonText).then(() => {
+          window.open(buildGithubEditUrl(), '_blank', 'noopener');
+          renderNotice('📋 JSON 已复制！请在 GitHub 页面把内容粘贴到 echo.json 数组末尾（记得加逗号！）。');
+          setFormStatus('JSON 已复制，已为你打开 GitHub 编辑页面。');
+        }).catch(() => {
+          window.open(buildGithubEditUrl(), '_blank', 'noopener');
+          renderNotice('⚠️ 复制失败，请手动复制预览框中的 JSON 并粘贴到 GitHub。');
+          setFormStatus('复制失败，请手动复制预览框中的 JSON 再粘贴到 GitHub。', true);
+        });
+      });
+
+      btnCopy.addEventListener('click', () => {
+        const object = buildEchoObject();
+        if (!object) {
+          setFormStatus('请先填写回声内容。', true);
+          inputText.focus();
+          return;
+        }
+        const jsonText = JSON.stringify(object, null, 2);
+        copyToClipboard(jsonText).then(() => {
+          renderNotice('📋 JSON 已复制！可以粘贴到 echo.json 数组里了（记得加逗号！）。');
+          setFormStatus('JSON 已复制，可以粘贴到 echo.json 数组里了。');
+          btnCopyLabel.textContent = '已复制';
+          clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(() => { btnCopyLabel.textContent = '复制 JSON'; }, 1500);
+        }).catch(() => {
+          renderNotice('⚠️ 复制失败，请手动选中预览框内容复制。');
+          setFormStatus('复制失败，请手动选中预览框中的 JSON 复制。', true);
+        });
+      });
+
+      composeEcho.addEventListener('click', openDialog);
+      modalClose.addEventListener('click', closeDialog);
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) closeDialog();
+      });
+      inputText.addEventListener('input', updatePreview);
+      inputAuthor.addEventListener('input', updatePreview);
+      inputTag.addEventListener('input', updatePreview);
+
+      fetchEchoes();
+    })();
+  </script>
+  <script type="module" src="assets/ba/ba-effects-upstream.js"></script>
+</body>
+</html>

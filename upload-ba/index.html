@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#72daff">
+  <title>CZYZ腾骧一班官网</title>
+  <link rel="stylesheet" href="assets/ba/ba.css">
+  <link rel="stylesheet" href="assets/ba/ba-variants.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="ba-theme" data-ba-effects="3">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <div class="site-shell ba-shell ba-app-shell">
+    <header class="ba-topbar site-topbar">
+      <h1 class="site-brand">
+        <img data-ba-brand-logo src="assets/ba/brand-logo/site-title.png" alt="CZYZ腾骧一班官网" width="550" height="199">
+      </h1>
+      <div class="site-topbar__aside">
+        <span>CLASS 01 · RESOURCE HUB</span>
+        <strong><span class="site-topbar__dot" aria-hidden="true"></span>班级资源站</strong>
+      </div>
+    </header>
+
+    <main class="site-main" id="main-content">
+      <section class="page-intro" aria-labelledby="page-title">
+        <div class="ba-card site-hero">
+          <div class="site-hero__copy">
+            <p class="ba-eyebrow">CLASS 01 / RESOURCE LIBRARY</p>
+            <h2 class="ba-heading" id="page-title">班级资源库</h2>
+            <p class="site-hero__desc">班级资源自动同步 · 快乐学习每一天。按科目查找课件、学案与复习资料，点开就能阅读或下载。</p>
+          </div>
+          <div class="hero-stats" aria-label="资源库统计">
+            <div class="hero-stat"><b id="stat-resources">—</b><span>份资源</span></div>
+            <div class="hero-stat"><b id="stat-subjects">—</b><span>个科目</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-panel" aria-label="资源搜索与筛选">
+        <label class="search-field" for="search-input">
+          <span class="ba-icon ba-icon--search" aria-hidden="true"></span>
+          <span class="sr-only">搜索资源</span>
+          <input type="search" id="search-input" placeholder="搜索你要的科目或课件..." autocomplete="off" spellcheck="false">
+        </label>
+        <div class="chips-row" id="tabs-container" role="group" aria-label="按科目筛选">
+          <button class="ba-chip" type="button" data-cat="all" aria-pressed="true">全部资源</button>
+        </div>
+      </section>
+
+      <div class="notice-container" id="notice-container" aria-live="polite">
+        <div class="site-notice">
+          <span class="site-notice__label">NOTICE</span>
+          <span class="site-notice__text" id="custom-notice">正在同步班级资源…</span>
+        </div>
+      </div>
+
+      <section aria-labelledby="resource-heading">
+        <div class="list-header">
+          <div class="list-header__title">
+            <h2 class="ba-section-title" id="resource-heading">资源列表</h2>
+            <p class="list-summary" id="result-summary" aria-live="polite">正在同步</p>
+          </div>
+        </div>
+        <div class="resource-list" id="card-list" aria-busy="true">
+          <div class="site-state">
+            <span class="site-spinner" aria-hidden="true"></span>
+            <p class="site-state__title">正在整理班级资源…</p>
+            <p>正在从 GitHub 获取最新文件列表，请稍候。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">© 2026 CZYZ 腾骧一班 <span aria-hidden="true">/</span> 班级资源共享站</footer>
+  </div>
+
+  <nav class="ba-bottom-nav" aria-label="主导航">
+    <a class="ba-bottom-nav__item" href="index.html" aria-current="page">
+      <svg class="ba-bottom-nav__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ba/bottom-nav-icons.svg#nav-resources"></use></svg>
+      <span class="ba-bottom-nav__label">资源库</span>
+    </a>
+    <a class="ba-bottom-nav__item" href="useful_tools.html">
+      <svg class="ba-bottom-nav__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ba/bottom-nav-icons.svg#nav-settings"></use></svg>
+      <span class="ba-bottom-nav__label">实用工具</span>
+    </a>
+    <a class="ba-bottom-nav__item" href="echo.html">
+      <svg class="ba-bottom-nav__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ba/bottom-nav-icons.svg#nav-messages"></use></svg>
+      <span class="ba-bottom-nav__label">回声洞</span>
+    </a>
+    <a class="ba-bottom-nav__item" href="https://spinningrat.online/" target="_blank" rel="noopener noreferrer" title="千万不要点！">
+      <svg class="ba-bottom-nav__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ba/site-icons.svg#nav-gift"></use></svg>
+      <span class="ba-bottom-nav__label">彩蛋</span>
+    </a>
+    <div class="ba-bottom-nav__meta">
+      <time id="nav-clock">--:--</time>
+      <svg class="ba-motifs" viewBox="0 0 88 18" aria-hidden="true"><use href="assets/ba/navigation.svg#motifs"></use></svg>
+    </div>
+  </nav>
+
+  <script src="site.js"></script>
+  <script>
+    (function () {
+      const GITHUB_USER = 'morcggy';
+      const GITHUB_REPO = 'tengsoar';
+      const BRANCH = 'main';
+      const CF_DOMAIN = 'tengx.pages.dev';
+      const BIG_FILE_THRESHOLD_MB = 20;
+
+      const FILE_EXTENSIONS = [
+        '.pdf', '.docx', '.doc', '.pptx', '.ppt', '.xlsx', '.xls', '.txt', '.enbx',
+        '.mp3', '.wav', '.m4a', '.mp4', '.webm',
+        '.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg',
+        '.zip', '.rar', '.7z',
+        '.html', '.htm', '.css', '.js', '.json'
+      ];
+
+      const SUBJECTS = [
+        { id: 'chinese', name: '语文', keywords: ['yw', '语文', 'chinese'], notice: '📖 语文：故事开始，你的语文课还剩20%' },
+        { id: 'math', name: '数学', keywords: ['sx', '数学', 'math'], notice: '📐 数学：这是显然的' },
+        { id: 'english', name: '英语', keywords: ['yy', '英语', 'english'], notice: '🌍 英语：我们有全死角的监控' },
+        { id: 'physics', name: '物理', keywords: ['wl', '物理', 'physics'], notice: '🔭 物理：臭水平，一坨屎' },
+        { id: 'chemistry', name: '化学', keywords: ['hx', '化学', 'chemistry'], notice: '🧪 化学：现在才翻学案，晚了~！' },
+        { id: 'biology', name: '生物', keywords: ['sw', '生物', 'biology'], notice: '🌿 生物：课代表就应该拿国一' },
+        { id: 'presentation', name: '演讲', keywords: ['yj'], notice: '🎤 演讲：咕咕嘎嘎' },
+        { id: 'other', name: '其他', keywords: ['other'], notice: "📦 其他：I don't know what the hell it is" }
+      ];
+
+      const DEFAULT_NOTICE = '📢 欢迎来到一班资源站！咕咕嘎嘎！';
+      let allFiles = [];
+      let currentCategory = 'all';
+      let searchQuery = '';
+
+      const cardList = document.getElementById('card-list');
+      const tabsContainer = document.getElementById('tabs-container');
+      const searchInput = document.getElementById('search-input');
+      const customNotice = document.getElementById('custom-notice');
+      const resultSummary = document.getElementById('result-summary');
+      const statResources = document.getElementById('stat-resources');
+      const statSubjects = document.getElementById('stat-subjects');
+
+      const ICONS = {
+        search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/></svg>',
+        warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19H3z"/><path d="M12 9.5v4.2M12 16.5v.2"/></svg>',
+        folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v8.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 11h17"/></svg>'
+      };
+
+      function renderNotice(text) {
+        customNotice.textContent = text;
+      }
+
+      function createState(options) {
+        const state = document.createElement('div');
+        state.className = 'site-state' + (options.kind === 'error' ? ' site-state--error' : '');
+
+        if (options.kind === 'loading') {
+          const spinner = document.createElement('span');
+          spinner.className = 'site-spinner';
+          spinner.setAttribute('aria-hidden', 'true');
+          state.appendChild(spinner);
+        } else {
+          const icon = document.createElement('span');
+          icon.className = 'site-state__icon';
+          icon.innerHTML = options.kind === 'error' ? ICONS.warning : ICONS.search;
+          state.appendChild(icon);
+        }
+
+        const title = document.createElement('p');
+        title.className = 'site-state__title';
+        title.textContent = options.title;
+        state.appendChild(title);
+
+        const text = document.createElement('p');
+        text.textContent = options.text;
+        state.appendChild(text);
+
+        if (options.actionLabel && typeof options.onAction === 'function') {
+          const action = document.createElement('button');
+          action.type = 'button';
+          action.className = 'ba-button';
+          action.textContent = options.actionLabel;
+          action.addEventListener('click', options.onAction);
+          state.appendChild(action);
+        }
+        return state;
+      }
+
+      function renderLoading() {
+        cardList.setAttribute('aria-busy', 'true');
+        resultSummary.textContent = '正在同步';
+        cardList.replaceChildren(createState({
+          kind: 'loading',
+          title: '正在整理班级资源…',
+          text: '正在从 GitHub 获取最新文件列表，请稍候。'
+        }));
+      }
+
+      function findSubject(lowerName) {
+        let subject = SUBJECTS.find(item =>
+          item.keywords.some(keyword => lowerName.startsWith(keyword.toLowerCase()))
+        );
+        if (!subject) {
+          subject = SUBJECTS.find(item =>
+            item.keywords.some(keyword => lowerName.includes(keyword.toLowerCase()))
+          );
+        }
+        if (!subject || subject.id === 'other') {
+          subject = SUBJECTS.find(item => item.id === 'other');
+        }
+        return subject;
+      }
+
+      function formatFile(file) {
+        const originalName = file.name;
+        const lowerName = originalName.toLowerCase();
+        const subject = findSubject(lowerName);
+        const sizeMB = (file.size / 1024 / 1024).toFixed(1);
+        const isBigFile = file.size > BIG_FILE_THRESHOLD_MB * 1024 * 1024;
+        const rawGithubUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/blob/${BRANCH}/files/${encodeURIComponent(originalName)}`;
+
+        let displayName = originalName;
+        const matchingKeyword = subject.keywords.find(keyword =>
+          lowerName.startsWith(keyword.toLowerCase() + '_')
+        );
+        if (subject.id !== 'other' && matchingKeyword) {
+          displayName = originalName.substring(matchingKeyword.length + 1);
+        } else if (/^[a-zA-Z]+_/.test(originalName)) {
+          displayName = originalName.replace(/^[a-zA-Z]+_/, '');
+        }
+
+        const isHtml = lowerName.endsWith('.html') || lowerName.endsWith('.htm');
+        const isOnlineReading = isHtml && !isBigFile;
+        return {
+          name: displayName,
+          rawName: originalName,
+          extension: (originalName.split('.').pop() || 'FILE').toUpperCase().slice(0, 5),
+          sizeMB,
+          isBigFile,
+          isHtml,
+          isOnlineReading,
+          actionLabel: isOnlineReading ? '阅读' : '下载',
+          actionText: isHtml
+            ? (isBigFile ? `点击下载 (${sizeMB}MB)` : '点击阅读')
+            : `点击下载 (${sizeMB}MB)`,
+          href: isOnlineReading
+            ? `https://${CF_DOMAIN}/files/${encodeURIComponent(originalName)}`
+            : `https://gh-proxy.com/${rawGithubUrl}`,
+          subjectId: subject.id,
+          subjectName: subject.name
+        };
+      }
+
+      function rebuildChips() {
+        tabsContainer.replaceChildren();
+        const chips = [{ id: 'all', name: '全部资源' }].concat(SUBJECTS.filter(subject =>
+          allFiles.some(file => file.subjectId === subject.id)
+        ));
+        chips.forEach(chip => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'ba-chip';
+          button.dataset.cat = chip.id;
+          button.textContent = chip.name;
+          button.setAttribute('aria-pressed', String(chip.id === 'all'));
+          tabsContainer.appendChild(button);
+        });
+      }
+
+      function resetFilters() {
+        searchQuery = '';
+        searchInput.value = '';
+        currentCategory = 'all';
+        tabsContainer.querySelectorAll('.ba-chip').forEach(chip => {
+          chip.setAttribute('aria-pressed', String(chip.dataset.cat === 'all'));
+        });
+        renderNotice(DEFAULT_NOTICE);
+        renderCards();
+        searchInput.focus();
+      }
+
+      function createResourceRow(file, index) {
+        const row = document.createElement('a');
+        row.className = 'resource-row';
+        row.href = file.href;
+        row.style.setProperty('--enter-delay', `${Math.min(index * 32, 280)}ms`);
+        if (file.isOnlineReading) {
+          row.target = '_blank';
+          row.rel = 'noopener noreferrer';
+        } else {
+          row.setAttribute('download', file.rawName);
+        }
+
+        const mark = document.createElement('span');
+        mark.className = 'file-mark';
+        mark.setAttribute('aria-hidden', 'true');
+        const ext = document.createElement('span');
+        ext.className = 'file-mark__ext';
+        ext.textContent = file.extension;
+        mark.appendChild(ext);
+
+        const body = document.createElement('div');
+        body.className = 'resource-row__body';
+
+        const titleLine = document.createElement('div');
+        titleLine.className = 'resource-title-line';
+        const title = document.createElement('h3');
+        title.className = 'resource-title';
+        title.textContent = file.name;
+        const tag = document.createElement('span');
+        tag.className = 'subject-tag';
+        tag.textContent = file.subjectName;
+        titleLine.append(title, tag);
+
+        const meta = document.createElement('div');
+        meta.className = 'resource-meta';
+        const action = document.createElement('span');
+        action.textContent = file.actionText;
+        const separator = document.createElement('span');
+        separator.className = 'resource-meta__sep';
+        separator.setAttribute('aria-hidden', 'true');
+        separator.textContent = '/';
+        const size = document.createElement('span');
+        size.textContent = `${file.sizeMB} MB`;
+        meta.append(action, separator, size);
+        body.append(titleLine, meta);
+
+        const go = document.createElement('span');
+        go.className = 'ba-button resource-go';
+        go.setAttribute('aria-hidden', 'true');
+        go.innerHTML = `<span>${file.actionLabel}</span><svg class="inline-icon" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+        row.append(mark, body, go);
+        return row;
+      }
+
+      function renderCards() {
+        const query = searchQuery.toLowerCase();
+        const filtered = allFiles.filter(file => {
+          const matchCategory = currentCategory === 'all' || file.subjectId === currentCategory;
+          const matchSearch = !query || file.name.toLowerCase().includes(query) ||
+            file.subjectName.toLowerCase().includes(query);
+          return matchCategory && matchSearch;
+        });
+
+        cardList.setAttribute('aria-busy', 'false');
+        resultSummary.textContent = `共 ${filtered.length} 份资源`;
+
+        if (filtered.length === 0) {
+          const hasFilters = Boolean(searchQuery) || currentCategory !== 'all';
+          if (allFiles.length === 0) {
+            cardList.replaceChildren(createState({
+              kind: 'empty',
+              title: '资源库暂时是空的',
+              text: '还没有同步到可显示的文件。稍后可以重新同步一次。',
+              actionLabel: '重新同步',
+              onAction: fetchFiles
+            }));
+          } else if (hasFilters) {
+            cardList.replaceChildren(createState({
+              kind: 'empty',
+              title: '没有找到相关资源',
+              text: '换个关键词，或清除筛选后再看看。',
+              actionLabel: '清除筛选',
+              onAction: resetFilters
+            }));
+          } else {
+            cardList.replaceChildren(createState({
+              kind: 'empty',
+              title: '没有找到相关资源哦',
+              text: '换个词试试，或稍后再同步一次。',
+              actionLabel: '重新同步',
+              onAction: fetchFiles
+            }));
+          }
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        filtered.forEach((file, index) => fragment.appendChild(createResourceRow(file, index)));
+        cardList.replaceChildren(fragment);
+      }
+
+      function showLoadError(message) {
+        resultSummary.textContent = '同步失败';
+        cardList.setAttribute('aria-busy', 'false');
+        cardList.replaceChildren(createState({
+          kind: 'error',
+          title: '资源列表加载失败',
+          text: message,
+          actionLabel: '重新加载',
+          onAction: fetchFiles
+        }));
+        renderNotice('⚠️ 数据加载失败了...');
+      }
+
+      async function fetchFiles() {
+        renderLoading();
+        renderNotice('正在从 GitHub 拉取最新班级资源…');
+        try {
+          const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/files`;
+          const response = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
+          if (!response.ok) {
+            const message = response.status === 403
+              ? 'GitHub 请求次数暂时达到上限，请稍后再试。'
+              : '获取文件列表失败，请稍后再试。';
+            throw new Error(message);
+          }
+          const data = await response.json();
+          if (!Array.isArray(data)) throw new Error('文件列表格式不正确，请稍后再试。');
+
+          allFiles = data
+            .filter(file => file && typeof file.name === 'string' && file.type !== 'dir' &&
+              FILE_EXTENSIONS.some(extension => file.name.toLowerCase().endsWith(extension)))
+            .map(formatFile);
+
+          allFiles.sort((a, b) => {
+            const indexA = SUBJECTS.findIndex(subject => subject.id === a.subjectId);
+            const indexB = SUBJECTS.findIndex(subject => subject.id === b.subjectId);
+            if (indexA !== indexB) return indexA - indexB;
+            return a.name.localeCompare(b.name, 'zh-CN');
+          });
+
+          currentCategory = 'all';
+          rebuildChips();
+          statResources.textContent = String(allFiles.length);
+          statSubjects.textContent = String(new Set(allFiles.map(file => file.subjectId)).size);
+          renderNotice(DEFAULT_NOTICE);
+          renderCards();
+        } catch (error) {
+          allFiles = [];
+          statResources.textContent = '—';
+          statSubjects.textContent = '—';
+          showLoadError(error && error.message ? error.message : '获取文件列表失败，请稍后再试。');
+        }
+      }
+
+      searchInput.addEventListener('input', event => {
+        searchQuery = event.target.value.trim();
+        renderCards();
+      });
+      searchInput.addEventListener('search', event => {
+        searchQuery = event.target.value.trim();
+        renderCards();
+      });
+
+      tabsContainer.addEventListener('click', event => {
+        const chip = event.target.closest('button[data-cat]');
+        if (!chip || !tabsContainer.contains(chip)) return;
+        currentCategory = chip.dataset.cat;
+        tabsContainer.querySelectorAll('.ba-chip').forEach(button => {
+          button.setAttribute('aria-pressed', String(button === chip));
+        });
+        const selectedSubject = SUBJECTS.find(subject => subject.id === currentCategory);
+        renderNotice(selectedSubject ? selectedSubject.notice : DEFAULT_NOTICE);
+        renderCards();
+      });
+
+      fetchFiles();
+    })();
+  </script>
+  <script type="module" src="assets/ba/ba-effects-upstream.js"></script>
+</body>
+</html>

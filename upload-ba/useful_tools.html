@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#72daff">
+  <title>实用工具 · CZYZ腾骧一班</title>
+  <link rel="stylesheet" href="assets/ba/ba.css">
+  <link rel="stylesheet" href="assets/ba/ba-variants.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="ba-theme" data-ba-effects="3">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <div class="site-shell ba-shell ba-app-shell">
+    <header class="ba-topbar site-topbar">
+      <h1 class="site-brand">
+        <img data-ba-brand-logo src="assets/ba/brand-logo/site-title.png" alt="CZYZ腾骧一班官网" width="550" height="199">
+      </h1>
+      <div class="site-topbar__aside">
+        <span>CLASS 01 · TOOLBOX</span>
+        <strong><span class="site-topbar__dot" aria-hidden="true"></span>实用工具推荐</strong>
+      </div>
+    </header>
+
+    <main class="site-main" id="main-content">
+      <section class="page-intro" aria-labelledby="page-title">
+        <div class="ba-card site-hero">
+          <div class="site-hero__copy">
+            <p class="ba-eyebrow">CLASS 01 / TOOLBOX</p>
+            <h2 class="ba-heading" id="page-title">实用工具推荐</h2>
+            <p class="site-hero__desc">Windows · Android · Linux · GitHub 精选 · 一班出品。把真正顺手的工具，推荐给并肩学习的你。</p>
+          </div>
+          <div class="hero-stats" aria-label="工具清单统计">
+            <div class="hero-stat"><b id="stat-total">—</b><span>个工具</span></div>
+            <div class="hero-stat"><b id="stat-cats">—</b><span>个系统</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-panel control-panel--toolbar" aria-label="工具搜索与筛选">
+        <label class="search-field" for="search-input">
+          <span class="ba-icon ba-icon--search" aria-hidden="true"></span>
+          <span class="sr-only">搜索工具</span>
+          <input type="search" id="search-input" placeholder="搜索工具名称、描述或标签..." autocomplete="off" spellcheck="false">
+        </label>
+        <div class="chips-row" id="chips-container" role="group" aria-label="按系统筛选">
+          <button class="ba-chip" type="button" data-cat="all" aria-pressed="true">全部</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="tool-heading">
+        <div class="list-header">
+          <div class="list-header__title">
+            <h2 class="ba-section-title" id="tool-heading">工具清单</h2>
+            <p class="list-summary" id="tool-summary" aria-live="polite">正在读取</p>
+          </div>
+        </div>
+        <div class="tool-list" id="grid" aria-busy="true">
+          <div class="site-state">
+            <span class="site-spinner" aria-hidden="true"></span>
+            <p class="site-state__title">正在读取工具清单…</p>
+            <p>稍等片刻，一班精选的好工具马上就来。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">© 2026 CZYZ 腾骧一班 <span aria-hidden="true">/</span> 实用工具推荐</footer>
+  </div>
+
+  <nav class="ba-bottom-nav" aria-label="主导航">
+    <a class="ba-bottom-nav__item" href="index.html">
+      <svg class="ba-bottom-nav__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ba/bottom-nav-icons.svg#nav-resources"></use></svg>
+      <span class="ba-bottom-nav__label">资源库</span>
+    </a>
+    <a class="ba-bottom-nav__item" href="useful_tools.html" aria-current="page">
+      <svg class="ba-bottom-nav__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ba/bottom-nav-icons.svg#nav-settings"></use></svg>
+      <span class="ba-bottom-nav__label">实用工具</span>
+    </a>
+    <a class="ba-bottom-nav__item" href="echo.html">
+      <svg class="ba-bottom-nav__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ba/bottom-nav-icons.svg#nav-messages"></use></svg>
+      <span class="ba-bottom-nav__label">回声洞</span>
+    </a>
+    <a class="ba-bottom-nav__item" href="https://spinningrat.online/" target="_blank" rel="noopener noreferrer" title="千万不要点！">
+      <svg class="ba-bottom-nav__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/ba/site-icons.svg#nav-gift"></use></svg>
+      <span class="ba-bottom-nav__label">彩蛋</span>
+    </a>
+    <div class="ba-bottom-nav__meta">
+      <time id="nav-clock">--:--</time>
+      <svg class="ba-motifs" viewBox="0 0 88 18" aria-hidden="true"><use href="assets/ba/navigation.svg#motifs"></use></svg>
+    </div>
+  </nav>
+
+  <script src="site.js"></script>
+  <script>
+    (function () {
+      const OS_CATS = [
+        { id: 'windows', name: 'Windows' },
+        { id: 'android', name: 'Android' },
+        { id: 'linux', name: 'Linux' },
+        { id: 'all', name: '全平台' },
+        { id: 'other', name: '其他' }
+      ];
+      const SOURCES = {
+        github: { name: 'GitHub' },
+        official: { name: '官网' },
+        store: { name: '应用商店' },
+        foss: { name: 'F-Droid' },
+        other: { name: '来源' }
+      };
+      const DATA_URLS = [
+        'tools.json?t=' + Date.now(),
+        'https://raw.githubusercontent.com/morcggy/tengsoar/main/website/tools.json?t=' + Date.now()
+      ];
+      const ICONS = {
+        search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/></svg>',
+        warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19H3z"/><path d="M12 9.5v4.2M12 16.5v.2"/></svg>'
+      };
+
+      let allTools = [];
+      let currentCategory = 'all';
+      let searchQuery = '';
+
+      const grid = document.getElementById('grid');
+      const chipsContainer = document.getElementById('chips-container');
+      const searchInput = document.getElementById('search-input');
+      const toolSummary = document.getElementById('tool-summary');
+      const statTotal = document.getElementById('stat-total');
+      const statCats = document.getElementById('stat-cats');
+
+      function escapeHTML(value) {
+        if (typeof value !== 'string') return '';
+        return value.replace(/[&<>"]/g, character => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'
+        }[character])).replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(value) {
+        try {
+          const url = new URL(value, location.href);
+          return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '#';
+        } catch (error) {
+          return '#';
+        }
+      }
+
+      function normalizeRepo(repo) {
+        if (!repo) return null;
+        const text = String(repo).trim();
+        if (/^[\w.-]+\/[\w.-]+$/.test(text)) return text;
+        const match = text.match(/github\.com\/([\w.-]+)\/([\w.-]+)/i);
+        return match ? `${match[1]}/${match[2]}` : null;
+      }
+
+      function decodeTools(buffer) {
+        const bytes = new Uint8Array(buffer);
+        try {
+          return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+        } catch (utf8Error) {
+          try {
+            return new TextDecoder('gb18030').decode(bytes);
+          } catch (gbError) {
+            return new TextDecoder('utf-8').decode(bytes);
+          }
+        }
+      }
+
+      function fetchWithTimeout(url, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        return fetch(url, { signal: controller.signal, cache: 'no-store' })
+          .finally(() => clearTimeout(timer));
+      }
+
+      async function fetchToolsData() {
+        let lastError = null;
+        for (const url of DATA_URLS) {
+          try {
+            const response = await fetchWithTimeout(url, 10000);
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const text = decodeTools(await response.arrayBuffer());
+            const data = JSON.parse(text);
+            if (!Array.isArray(data)) throw new Error('数据格式不是数组');
+            return data;
+          } catch (error) {
+            lastError = error;
+          }
+        }
+        throw lastError || new Error('工具清单读取失败');
+      }
+
+      function createState(options) {
+        const state = document.createElement('div');
+        state.className = 'site-state' + (options.kind === 'error' ? ' site-state--error' : '');
+        if (options.kind === 'loading') {
+          const spinner = document.createElement('span');
+          spinner.className = 'site-spinner';
+          spinner.setAttribute('aria-hidden', 'true');
+          state.appendChild(spinner);
+        } else {
+          const icon = document.createElement('span');
+          icon.className = 'site-state__icon';
+          icon.innerHTML = options.kind === 'error' ? ICONS.warning : ICONS.search;
+          state.appendChild(icon);
+        }
+        const title = document.createElement('p');
+        title.className = 'site-state__title';
+        title.textContent = options.title;
+        const text = document.createElement('p');
+        text.textContent = options.text;
+        state.append(title, text);
+        if (options.actionLabel && typeof options.onAction === 'function') {
+          const action = document.createElement('button');
+          action.type = 'button';
+          action.className = 'ba-button';
+          action.textContent = options.actionLabel;
+          action.addEventListener('click', options.onAction);
+          state.appendChild(action);
+        }
+        return state;
+      }
+
+      function renderLoading() {
+        grid.setAttribute('aria-busy', 'true');
+        toolSummary.textContent = '正在读取';
+        grid.replaceChildren(createState({
+          kind: 'loading',
+          title: '正在读取工具清单…',
+          text: '稍等片刻，一班精选的好工具马上就来。'
+        }));
+      }
+
+      function resetFilters() {
+        searchQuery = '';
+        searchInput.value = '';
+        currentCategory = 'all';
+        chipsContainer.querySelectorAll('.ba-chip').forEach(chip => {
+          chip.setAttribute('aria-pressed', String(chip.dataset.cat === 'all'));
+        });
+        renderGrid();
+        searchInput.focus();
+      }
+
+      function rebuildChips(activeOs) {
+        chipsContainer.replaceChildren();
+        const categories = [{ id: 'all', name: '全部' }].concat(
+          OS_CATS.filter(category => activeOs.has(category.id))
+        );
+        categories.forEach(category => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'ba-chip';
+          button.dataset.cat = category.id;
+          button.textContent = category.name;
+          button.setAttribute('aria-pressed', String(category.id === currentCategory));
+          chipsContainer.appendChild(button);
+        });
+      }
+
+      async function enrichGitHubMeta() {
+        const tasks = allTools
+          .filter(tool => tool.source === 'github' && tool.repo && (tool.needFetchDesc || tool.needFetchCover))
+          .map(async tool => {
+            const repoPath = normalizeRepo(tool.repo);
+            if (!repoPath) return;
+            try {
+              const response = await fetchWithTimeout(`https://api.github.com/repos/${repoPath}`, 7000);
+              if (!response.ok) return;
+              const data = await response.json();
+              if (tool.needFetchDesc && data.description) {
+                tool.desc = data.description;
+                tool.needFetchDesc = false;
+              }
+              if (tool.needFetchCover && data.owner && data.owner.avatar_url) {
+                tool.cover = data.owner.avatar_url;
+                tool.needFetchCover = false;
+              }
+            } catch (error) {
+              // 补全失败时保留清单里的原始内容。
+            }
+          });
+        await Promise.all(tasks.map(task => task.catch(() => undefined)));
+      }
+
+      function renderGrid() {
+        const query = searchQuery.toLowerCase();
+        const filtered = allTools.filter(tool => {
+          const matchCategory = currentCategory === 'all' ||
+            tool.osCats.some(category => category.id === currentCategory);
+          const matchSearch = !query ||
+            tool.name.toLowerCase().includes(query) ||
+            Boolean(tool.desc && tool.desc.toLowerCase().includes(query)) ||
+            Boolean(tool.tags && tool.tags.some(tag => tag.toLowerCase().includes(query)));
+          return matchCategory && matchSearch;
+        });
+
+        grid.setAttribute('aria-busy', 'false');
+        toolSummary.textContent = `共 ${filtered.length} 个工具`;
+
+        if (filtered.length === 0) {
+          const hasFilters = Boolean(searchQuery) || currentCategory !== 'all';
+          if (hasFilters) {
+            grid.replaceChildren(createState({
+              kind: 'empty',
+              title: '没有找到相关工具',
+              text: '换个关键词，或清除筛选后再看看。',
+              actionLabel: '清除筛选',
+              onAction: resetFilters
+            }));
+          } else {
+            grid.replaceChildren(createState({
+              kind: 'empty',
+              title: '工具清单还是空的',
+              text: '清单里暂时没有可显示的条目，稍后可以重新读取。',
+              actionLabel: '重新读取',
+              onAction: loadTools
+            }));
+          }
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        filtered.forEach((tool, index) => {
+          const row = document.createElement('a');
+          row.className = 'tool-row';
+          row.href = safeUrl(tool.url);
+          row.target = '_blank';
+          row.rel = 'noopener noreferrer';
+          row.style.setProperty('--enter-delay', `${Math.min(index * 35, 280)}ms`);
+
+          const osTags = tool.osCats.map(category =>
+            `<span class="tool-tag tool-tag--${escapeHTML(category.id)}">${escapeHTML(category.name)}</span>`
+          ).join('');
+          const tags = (tool.tags || []).slice(0, 3).map(tag =>
+            `<span class="mini-tag">${escapeHTML(tag)}</span>`
+          ).join('');
+          const descText = tool.desc || (tool.needFetchDesc ? '正在获取简介…' : '暂无简介');
+          const cover = tool.cover ? `<img src="${escapeHTML(tool.cover)}" alt="" loading="lazy">` : '';
+
+          row.innerHTML = `
+            <span class="tile-icon ${tool.cover ? 'has-cover' : 'no-cover'}" aria-hidden="true">
+              ${cover}
+              <svg class="fallback-icon" viewBox="0 0 64 64"><use href="assets/ba/bottom-nav-icons.svg#nav-resources"></use></svg>
+            </span>
+            <div class="tool-body">
+              <div class="tool-head">
+                <h3 class="tool-name">${escapeHTML(tool.name)}</h3>
+                ${osTags}
+                <span class="tool-source">${escapeHTML(tool.srcName)}</span>
+              </div>
+              <p class="tool-desc">${escapeHTML(descText)}</p>
+            </div>
+            <div class="tile-tags" aria-hidden="true">${tags}</div>
+          `;
+
+          const image = row.querySelector('.tile-icon img');
+          if (image) {
+            image.addEventListener('error', () => {
+              const iconTile = image.parentElement;
+              iconTile.classList.remove('has-cover');
+              iconTile.classList.add('no-cover');
+              image.remove();
+            }, { once: true });
+          }
+          fragment.appendChild(row);
+        });
+        grid.replaceChildren(fragment);
+      }
+
+      async function loadTools() {
+        renderLoading();
+        try {
+          const data = await fetchToolsData();
+          allTools = data.map(item => {
+            const osList = Array.isArray(item.os) ? item.os : [item.os || 'other'];
+            const osCats = osList.map(id =>
+              OS_CATS.find(category => category.id === id) || OS_CATS.find(category => category.id === 'other')
+            );
+            const source = SOURCES[item.source] || SOURCES.other;
+            return {
+              ...item,
+              osCats,
+              srcName: source.name,
+              needFetchDesc: !item.desc,
+              needFetchCover: !item.cover
+            };
+          });
+
+          currentCategory = 'all';
+          const activeOs = new Set();
+          allTools.forEach(tool => tool.osCats.forEach(category => activeOs.add(category.id)));
+          statTotal.textContent = String(allTools.length);
+          statCats.textContent = String(activeOs.size);
+          rebuildChips(activeOs);
+          renderGrid();
+
+          await enrichGitHubMeta();
+          renderGrid();
+        } catch (error) {
+          statTotal.textContent = '—';
+          statCats.textContent = '—';
+          toolSummary.textContent = '读取失败';
+          grid.setAttribute('aria-busy', 'false');
+          grid.replaceChildren(createState({
+            kind: 'error',
+            title: '工具清单加载失败',
+            text: error && error.message ? `无法读取工具清单：${error.message}` : '无法读取工具清单，请稍后再试。',
+            actionLabel: '重新加载',
+            onAction: loadTools
+          }));
+        }
+      }
+
+      searchInput.addEventListener('input', event => {
+        searchQuery = event.target.value.trim();
+        renderGrid();
+      });
+      searchInput.addEventListener('search', event => {
+        searchQuery = event.target.value.trim();
+        renderGrid();
+      });
+      chipsContainer.addEventListener('click', event => {
+        const chip = event.target.closest('button[data-cat]');
+        if (!chip || !chipsContainer.contains(chip)) return;
+        currentCategory = chip.dataset.cat;
+        chipsContainer.querySelectorAll('.ba-chip').forEach(button => {
+          button.setAttribute('aria-pressed', String(button === chip));
+        });
+        renderGrid();
+      });
+
+      loadTools();
+    })();
+  </script>
+  <script type="module" src="assets/ba/ba-effects-upstream.js"></script>
+</body>
+</html>
