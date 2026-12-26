@@ -5,6 +5,9 @@
 ## 🔗 访问官网
 👉 **[tengx.pages.dev](https://tengx.pages.dev)** 
 
+👉 **[tengx-ba.pages.dev](https://tengx-ba.pages.dev)**  
+//这是副站 :D
+
 ---
 
 ## 📂 目录结构规范
@@ -17,13 +20,17 @@ tengsoar/
 ├── website/                # 🌐 前端代码目录 (由 Cloudflare Pages 托管)
 │   ├── index.html          # 官网主页面（包含动态渲染、搜索、分类功能）
 │   ├── useful_tools.html   # 实用工具交互页面
-│   ├── tools.json          # 实用工具内容文件
-│   ├── echo.html           # "回声洞"交互页面
-│   └── echo.json           # "回声洞"内容文件
+│   └── echo.html           # "回声洞"交互页面
+├── website-ba/
+│   ├── index.html
+│   ├── useful_tools.html
+│   └── echo.html
 ├── files/                  # 📦 核心资源库 (通过 GitHub 仓库存储)
 │   ├── yy_听力音频.mp3      # [科目前缀]_[文件名].[后缀]
 │   ├── hx_化学讲义.pdf
 │   └── ...
+├── tools.json          # 实用工具内容文件
+├── echo.json           # "回声洞"内容文件
 └── upload_to_github.bat    # 简易上传脚本 
 ```
 
@@ -35,7 +42,7 @@ tengsoar/
 2. **数据获取**：网页加载时，通过 `GitHub REST API` 动态读取 `files/` 目录下的全部文件数据（文件名、大小等）。
 3. **双通道下载策略**：
    - **小体积 HTML 课件**：至 Cloudflare 节点，实现在线预览。
-   - **大体积音视频/文档**：通过 `gh-proxy.com` 代理。
+   - **大体积音视频/文档**：通过 `gh-proxy.com` 等代理。
 
 ---
 
