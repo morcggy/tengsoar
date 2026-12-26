@@ -101,13 +101,43 @@
   </nav>
 
   <script src="site.js"></script>
-  <script>
+      <script>
     (function () {
       const GITHUB_USER = 'morcggy';
       const GITHUB_REPO = 'tengsoar';
       const BRANCH = 'main';
       const CF_DOMAIN = 'tengx.pages.dev';
       const BIG_FILE_THRESHOLD_MB = 20;
+
+      // 代理列表，空字符串代表直连 GitHub（兜底）
+      const GH_PROXIES = [
+        'https://gh-proxy.com/',
+        'https://ghfast.top/',
+        'https://ghproxy.net/',
+        'https://gh.ddlc.top/',
+        'https://github.moeyy.xyz/',
+        ''
+      ];
+      let activeProxy = 'https://gh-proxy.com/';
+
+      async function pickFastestProxy() {
+        const testFile = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${BRANCH}/README.md`;
+        for (const proxy of GH_PROXIES) {
+          if (!proxy) continue;
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 3000);
+            const start = Date.now();
+            await fetch(proxy + testFile, { method: 'HEAD', mode: 'no-cors', signal: controller.signal });
+            clearTimeout(timer);
+            if (Date.now() - start < 5000) {
+              activeProxy = proxy;
+              return;
+            }
+          } catch (e) {}
+        }
+        activeProxy = '';
+      }
 
       const FILE_EXTENSIONS = [
         '.pdf', '.docx', '.doc', '.pptx', '.ppt', '.xlsx', '.xls', '.txt', '.enbx',
@@ -124,7 +154,7 @@
         { id: 'physics', name: '物理', keywords: ['wl', '物理', 'physics'], notice: '🔭 物理：臭水平，一坨屎' },
         { id: 'chemistry', name: '化学', keywords: ['hx', '化学', 'chemistry'], notice: '🧪 化学：现在才翻学案，晚了~！' },
         { id: 'biology', name: '生物', keywords: ['sw', '生物', 'biology'], notice: '🌿 生物：课代表就应该拿国一' },
-        { id: 'presentation', name: '演讲', keywords: ['yj'], notice: '🎤 演讲：咕咕嘎嘎' },
+        { id: 'presentation', name: '演讲', keywords: ['yj', '演讲'], notice: '🎤 演讲：咕咕嘎嘎' },
         { id: 'other', name: '其他', keywords: ['other'], notice: "📦 其他：I don't know what the hell it is" }
       ];
 
@@ -218,7 +248,7 @@
         const subject = findSubject(lowerName);
         const sizeMB = (file.size / 1024 / 1024).toFixed(1);
         const isBigFile = file.size > BIG_FILE_THRESHOLD_MB * 1024 * 1024;
-        const rawGithubUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/blob/${BRANCH}/files/${encodeURIComponent(originalName)}`;
+        const rawGithubUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/raw/${BRANCH}/files/${encodeURIComponent(originalName)}`;
 
         let displayName = originalName;
         const matchingKeyword = subject.keywords.find(keyword =>
@@ -246,7 +276,7 @@
             : `点击下载 (${sizeMB}MB)`,
           href: isOnlineReading
             ? `https://${CF_DOMAIN}/files/${encodeURIComponent(originalName)}`
-            : `https://gh-proxy.com/${rawGithubUrl}`,
+            : `${activeProxy}${rawGithubUrl}`,
           subjectId: subject.id,
           subjectName: subject.name
         };
@@ -399,6 +429,7 @@
         renderLoading();
         renderNotice('正在从 GitHub 拉取最新班级资源…');
         try {
+          await pickFastestProxy();
           const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/files`;
           const response = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
           if (!response.ok) {

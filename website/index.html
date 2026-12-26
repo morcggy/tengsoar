@@ -328,12 +328,61 @@
     </a>
   </div>
 
-  <script>
+    <script>
     const GITHUB_USER = "morcggy"; 
     const GITHUB_REPO = "tengsoar"; 
     const BRANCH = "main"; 
     const CF_DOMAIN = "tengx.pages.dev"; 
     const BIG_FILE_THRESHOLD_MB = 20; 
+
+    // 💡 代理列表（按顺序尝试，最终兜底是直连 GitHub）
+    const GH_PROXIES = [
+      'https://gh-proxy.com/',
+      'https://ghfast.top/',
+      'https://ghproxy.net/',
+      'https://gh.ddlc.top/',
+      'https://github.moeyy.xyz/',
+      '' // 空字符串代表直连 GitHub
+    ];
+
+    // 全局变量：当前最优代理
+    let activeProxy = 'https://gh-proxy.com/';
+
+    // 测速：选择一个最快的可用代理
+    async function pickFastestProxy() {
+      const testFile = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${BRANCH}/README.md`;
+      
+      for (let i = 0; i < GH_PROXIES.length; i++) {
+        const proxy = GH_PROXIES[i];
+        // 直连留到最后兜底，不参与测速，避免浪费时间
+        if (proxy === '') continue;
+        
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 3000);
+          
+          const start = Date.now();
+          const res = await fetch(proxy + testFile, {
+            method: 'HEAD',
+            signal: controller.signal,
+            mode: 'no-cors'
+          });
+          clearTimeout(timeoutId);
+          
+          const cost = Date.now() - start;
+          if (cost < 5000) {
+            activeProxy = proxy;
+            console.log(`[代理测速] 使用: ${proxy} (${cost}ms)`);
+            return;
+          }
+        } catch (e) {
+          console.warn(`[代理测速] 失败: ${proxy}`);
+        }
+      }
+      // 所有代理都失败，使用直连
+      activeProxy = '';
+      console.warn('[代理测速] 全部失败，降级为直连 GitHub');
+    }
 
     const SUBJECTS = [
       { id: 'chinese', name: '语文', keywords: ['yw', '语文', 'chinese'], color: 'badge-red', titleColor: '#c62828', notice: "📖 语文：故事开始，你的语文课还剩20%" },
@@ -342,7 +391,7 @@
       { id: 'physics', name: '物理', keywords: ['wl', '物理', 'physics'], color: 'badge-purple', titleColor: '#8e24aa', notice: "🔭 物理：臭水平，一坨屎" },
       { id: 'chemistry', name: '化学', keywords: ['hx', '化学', 'chemistry'], color: 'badge-orange', titleColor: '#e65100', notice: "🧪 化学：现在才翻学案，晚了~！" },
       { id: 'biology', name: '生物', keywords: ['sw', '生物', 'biology'], color: 'badge-teal', titleColor: '#00695c', notice: "🌿 生物：课代表就应该拿国一" },
-      { id: 'presentation', name: '演讲', keywords: ['yj'], color: 'badge-gold', titleColor: '#b8860b', notice: "🎤 演讲：咕咕嘎嘎" },
+      { id: 'presentation', name: '演讲', keywords: ['yj', '演讲'], color: 'badge-gold', titleColor: '#b8860b', notice: "🎤 演讲：咕咕嘎嘎" },
       { id: 'other', name: '其他', keywords: ['other'], color: 'badge-gray', titleColor: '#64748b', notice: "📦 其他：I don't know what the hell it is" }
     ];
 
@@ -366,6 +415,10 @@
 
     async function fetchFiles() {
       try {
+        // 1. 先测速选代理
+        await pickFastestProxy();
+        
+        // 2. 拉取文件列表
         const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/files`;
         const response = await fetch(apiUrl);
         if (!response.ok) throw new Error("获取文件列表失败，请稍后再试");
@@ -399,7 +452,7 @@
             
             const sizeMB = (file.size / 1024 / 1024).toFixed(1);
             const isBigFile = file.size > BIG_FILE_THRESHOLD_MB * 1024 * 1024;
-            const rawGithubUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/blob/${BRANCH}/files/${file.name}`;
+            const rawGithubUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/raw/${BRANCH}/files/${file.name}`;
             
             let displayName = originalName;
             if (subject.id !== 'other' && subject.keywords.some(k => lowerName.startsWith(k.toLowerCase() + '_'))) {
@@ -414,7 +467,7 @@
               rawName: file.name,
               sizeMB: sizeMB,
               isBigFile: isBigFile,
-              ghProxyUrl: `https://gh-proxy.com/${rawGithubUrl}`,
+              rawGithubUrl: rawGithubUrl, // 保存原始链接，渲染时动态加代理
               subjectId: subject.id,
               subjectName: subject.name,
               colorClass: subject.color,
@@ -475,7 +528,7 @@
           if (file.isBigFile) {
             fileType = `点击下载 (${file.sizeMB}MB)`;
             icon = "⬇";
-            href = file.ghProxyUrl;
+            href = activeProxy + file.rawGithubUrl;
             a.setAttribute('download', file.rawName);
           } else {
             fileType = "点击阅读";
@@ -486,7 +539,7 @@
         } else {
           fileType = `点击下载 (${file.sizeMB}MB)`;
           icon = "⬇";
-          href = file.ghProxyUrl;
+          href = activeProxy + file.rawGithubUrl;
           a.setAttribute('download', file.rawName);
         }
 
