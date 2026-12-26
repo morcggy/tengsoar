@@ -48,7 +48,7 @@ git add .
 :: 5. 提交更改
 echo.
 set /p commit_msg="请输入本次更新的备注 (直接回车默认填 滚木): "
-if "%commit_msg%"=="" set commit_msg="滚木"
+if "%commit_msg%"=="" set commit_msg="."
 
 git diff --cached --quiet
 if %errorlevel%==0 (
